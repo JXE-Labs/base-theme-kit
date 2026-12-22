@@ -111,14 +111,23 @@ export function initVariantPickers() {
         paymentBtnWrap.hidden = !variant.available;
       }
 
-      // Swap PDP main gallery image when the selected variant has its own image
+      // Swap PDP main gallery image and sync active thumbnail when variant has its own image
       if (variant.featured_image) {
         const mainImg = root.querySelector('[data-gallery-main] img');
         if (mainImg) {
-          mainImg.src = variant.featured_image;
           mainImg.removeAttribute('srcset');
+          mainImg.removeAttribute('sizes');
+          mainImg.src = variant.featured_image;
           mainImg.alt = variant.title || mainImg.alt;
         }
+
+        const targetPath = variant.featured_image.split('?')[0];
+        root.querySelectorAll('[data-gallery-thumb]').forEach((thumb) => {
+          const isMatch = (thumb.dataset.src || '').split('?')[0] === targetPath;
+          thumb.setAttribute('aria-current', isMatch ? 'true' : 'false');
+          thumb.classList.toggle('border-ink', isMatch);
+          thumb.classList.toggle('border-border', !isMatch);
+        });
       }
 
       // Keep URL shareable without reloading

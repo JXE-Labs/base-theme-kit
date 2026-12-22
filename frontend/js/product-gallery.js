@@ -12,14 +12,15 @@ export function initProductGallery() {
         const src = thumb.dataset.src;
         const alt = thumb.dataset.alt || '';
         if (!src) return;
-        mainImg.src = src;
         mainImg.removeAttribute('srcset');
+        mainImg.removeAttribute('sizes');
+        mainImg.src = src;
         mainImg.alt = alt;
 
         thumbs.forEach((btn) => {
           btn.setAttribute('aria-current', btn === thumb ? 'true' : 'false');
-          btn.classList.toggle('border-neutral-900', btn === thumb);
-          btn.classList.toggle('border-neutral-200', btn !== thumb);
+          btn.classList.toggle('border-ink', btn === thumb);
+          btn.classList.toggle('border-border', btn !== thumb);
         });
       });
     });
