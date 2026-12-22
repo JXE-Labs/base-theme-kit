@@ -22,7 +22,7 @@
       type="button"
       data-dialog-close="jxe-search-drawer"
       aria-label="{{ 'search.close' | t }}"
-      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-border text-lg leading-none hover:bg-neutral-100"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-border text-lg leading-none hover:bg-surface-hover"
     >
       &times;
     </button>
@@ -35,8 +35,9 @@
         name="q"
         data-predictive-input
         autocomplete="off"
+        aria-label="{{ 'search.title' | t }}"
         placeholder="{{ 'search.placeholder' | t }}"
-        class="min-w-0 flex-1 rounded border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-ink"
+        class="min-w-0 flex-1 rounded border border-border px-3 py-2.5 text-sm outline-none focus:border-ink"
       >
       <button
         type="submit"

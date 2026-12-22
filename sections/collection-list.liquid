@@ -14,7 +14,7 @@
               class="group flex flex-col gap-2 text-inherit no-underline"
               {{ block.shopify_attributes }}
             >
-              <div class="aspect-square w-full overflow-hidden rounded-lg bg-neutral-100">
+              <div class="aspect-square w-full overflow-hidden rounded-lg bg-surface-subtle">
                 {% if col.featured_image %}
                   {% render 'image',
                     class: 'h-full w-full',
@@ -32,7 +32,7 @@
       {% else %}
         {% for col in collections limit: 4 %}
           <a href="{{ col.url }}" class="group flex flex-col gap-2 text-inherit no-underline">
-            <div class="aspect-square w-full overflow-hidden rounded-lg bg-neutral-100">
+            <div class="aspect-square w-full overflow-hidden rounded-lg bg-surface-subtle">
               {% if col.featured_image %}
                 {% render 'image',
                   class: 'h-full w-full',

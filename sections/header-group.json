@@ -6,7 +6,7 @@
       "type": "announcement-bar",
       "settings": {
         "show": true,
-        "text": "Cash on Delivery available · Free shipping on qualifying orders"
+        "text": "Free shipping · COD available"
       }
     },
     "header": {

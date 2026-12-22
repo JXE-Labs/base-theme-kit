@@ -12,6 +12,8 @@
     --page-margin: {{ settings.min_page_margin }}px;
     --color-background: {{ settings.background_color }};
     --color-foreground: {{ settings.foreground_color }};
+    --color-surface-subtle: color-mix(in srgb, {{ settings.foreground_color }} 4%, {{ settings.background_color }});
+    --color-surface-hover: color-mix(in srgb, {{ settings.foreground_color }} 7%, {{ settings.background_color }});
     --color-muted: {{ settings.muted_color | default: '#525252' }};
     --color-border: {{ settings.border_color | default: '#e5e7eb' }};
     --color-accent: {{ settings.accent_color | default: '#171717' }};

@@ -1,7 +1,7 @@
 <div class="block-container border-b border-border bg-surface">
   <header
     id="header-component"
-    class="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 bg-surface"
+    class="flex h-16 items-center justify-between gap-4 bg-surface"
   >
     <div class="flex items-center gap-3">
       <button
@@ -9,7 +9,7 @@
         data-dialog-open="jxe-mobile-menu"
         aria-controls="jxe-mobile-menu"
         aria-label="{{ 'header.menu' | t }}"
-        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded hover:bg-neutral-100 md:hidden"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded hover:bg-surface-hover md:hidden"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -42,7 +42,7 @@
         data-dialog-open="jxe-search-drawer"
         aria-controls="jxe-search-drawer"
         aria-label="{{ 'header.search' | t }}"
-        class="inline-flex h-10 w-10 items-center justify-center rounded text-inherit no-underline hover:bg-neutral-100"
+        class="inline-flex h-10 w-10 items-center justify-center rounded text-inherit no-underline hover:bg-surface-hover"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
@@ -52,7 +52,7 @@
 
       {% if shop.customer_accounts_enabled %}
         <shopify-account menu="{{ section.settings.customer_account_menu }}">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded hover:bg-neutral-100">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded hover:bg-surface-hover">
             <span class="block h-5 w-5">{{ 'icon-account.svg' | inline_asset_content }}</span>
           </span>
         </shopify-account>
@@ -63,7 +63,7 @@
         data-cart-drawer-trigger
         aria-controls="jxe-cart-drawer"
         aria-label="{{ 'cart.title' | t }}"
-        class="relative inline-flex h-10 w-10 items-center justify-center rounded text-inherit no-underline hover:bg-neutral-100"
+        class="relative inline-flex h-10 w-10 items-center justify-center rounded text-inherit no-underline hover:bg-surface-hover"
       >
         <span class="block h-5 w-5">{{ 'icon-cart.svg' | inline_asset_content }}</span>
         <span
@@ -84,6 +84,7 @@
 {% schema %}
 {
   "name": "t:general.header",
+  "class": "sticky top-0 z-30",
   "settings": [
     {
       "type": "link_list",

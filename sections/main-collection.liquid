@@ -19,7 +19,7 @@
             id="sort-by"
             name="sort_by"
             data-collection-sort
-            class="rounded border border-neutral-300 bg-surface px-3 py-2 text-sm"
+            class="rounded border border-border bg-surface px-3 py-2 text-sm"
           >
             {% assign current_sort = collection.sort_by | default: collection.default_sort_by %}
             {% for option in collection.sort_options %}
@@ -43,7 +43,7 @@
 
         {% for filter in collection.filters %}
           <details data-filter-details class="group relative">
-            <summary class="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded border border-neutral-300 bg-surface px-3.5 py-2 text-sm font-medium hover:border-ink">
+            <summary class="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-sm font-medium hover:border-ink">
               <span>{{ filter.label }}</span>
               {% if filter.active_values.size > 0 %}
                 <span class="rounded-full bg-accent px-1.5 text-[11px] text-accent-ink">{{ filter.active_values.size }}</span>
@@ -60,7 +60,7 @@
                       name="{{ filter.min_value.param_name }}"
                       value="{{ filter.min_value.value | divided_by: 100 }}"
                       min="0"
-                      class="w-full rounded border border-neutral-300 px-2 py-1 text-sm"
+                      class="min-h-10 w-full rounded border border-border px-2 py-1.5 text-sm"
                     >
                   </label>
                   <label class="flex-1 space-y-1">
@@ -70,7 +70,7 @@
                       name="{{ filter.max_value.param_name }}"
                       value="{{ filter.max_value.value | divided_by: 100 }}"
                       min="0"
-                      class="w-full rounded border border-neutral-300 px-2 py-1 text-sm"
+                      class="min-h-10 w-full rounded border border-border px-2 py-1.5 text-sm"
                     >
                   </label>
                 </div>

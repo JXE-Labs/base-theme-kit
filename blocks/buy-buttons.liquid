@@ -11,12 +11,12 @@
 
     <div class="space-y-1.5">
       <label for="quantity-{{ section.id }}" class="block text-sm font-medium">{{ 'product.quantity' | t }}</label>
-      <div data-qty-stepper class="inline-flex items-center rounded border border-neutral-300">
+      <div data-qty-stepper class="inline-flex items-center rounded border border-border">
         <button
           type="button"
           data-qty-step="-1"
           aria-label="{{ 'product.decrease_quantity' | t }}"
-          class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-neutral-100"
+          class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-surface-hover"
         >
           &minus;
         </button>
@@ -32,7 +32,7 @@
           type="button"
           data-qty-step="1"
           aria-label="{{ 'product.increase_quantity' | t }}"
-          class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-neutral-100"
+          class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-surface-hover"
         >
           +
         </button>

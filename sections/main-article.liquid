@@ -12,7 +12,7 @@
     </div>
 
     {% if article.image %}
-      <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-neutral-100">
+      <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-surface-subtle">
         {% render 'image',
           class: 'h-full w-full',
           img_class: 'h-full w-full object-cover',
@@ -43,21 +43,24 @@
             <input
               type="text"
               name="comment[author]"
+              aria-label="{{ 'blog.comment_form_name' | t }}"
               placeholder="{{ 'blog.comment_form_name' | t }}"
-              class="rounded border border-neutral-300 px-3 py-2 text-sm"
+              class="rounded border border-border px-3 py-2 text-sm"
             >
             <input
               type="email"
               name="comment[email]"
+              aria-label="{{ 'blog.comment_form_email' | t }}"
               placeholder="{{ 'blog.comment_form_email' | t }}"
-              class="rounded border border-neutral-300 px-3 py-2 text-sm"
+              class="rounded border border-border px-3 py-2 text-sm"
             >
           </div>
           <textarea
             name="comment[body]"
             rows="4"
+            aria-label="{{ 'blog.comment_form_body' | t }}"
             placeholder="{{ 'blog.comment_form_body' | t }}"
-            class="w-full rounded border border-neutral-300 px-3 py-2 text-sm"
+            class="w-full rounded border border-border px-3 py-2 text-sm"
           ></textarea>
           <button
             type="submit"

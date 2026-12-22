@@ -18,7 +18,7 @@
           {% for item in cart.items %}
             <div class="flex flex-wrap items-center gap-4 py-4">
               {% if item.image %}
-                <div class="h-24 w-20 shrink-0 overflow-hidden rounded bg-neutral-100">
+                <div class="h-24 w-20 shrink-0 overflow-hidden rounded bg-surface-subtle">
                   {% render 'image',
                     class: 'h-full w-full',
                     img_class: 'h-full w-full object-contain p-1.5 mix-blend-multiply',
@@ -48,7 +48,7 @@
                   value="{{ item.quantity }}"
                   min="0"
                   aria-label="{{ 'cart.quantity' | t }}"
-                  class="w-16 rounded border border-neutral-300 px-2 py-1.5 text-center text-sm"
+                  class="min-h-11 w-16 rounded border border-border px-2 py-2 text-center text-sm"
                 >
                 <span class="min-w-20 text-right text-sm font-medium tabular-nums">{{ item.final_line_price | money }}</span>
               </div>
@@ -59,7 +59,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
           <button
             type="submit"
-            class="min-h-11 cursor-pointer rounded border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-ink"
+            class="min-h-11 cursor-pointer rounded border border-border px-5 py-2.5 text-sm font-medium hover:border-ink"
           >
             {{ 'cart.update' | t }}
           </button>

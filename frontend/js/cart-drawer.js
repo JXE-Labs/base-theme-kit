@@ -93,7 +93,7 @@ export function initCartDrawer() {
     const row = el('div', 'flex gap-3 border-b border-neutral-200 py-3');
 
     if (item.image) {
-      const link = el('a', 'block h-20 w-16 shrink-0 overflow-hidden rounded bg-neutral-100');
+      const link = el('a', 'block h-20 w-16 shrink-0 overflow-hidden rounded bg-surface-subtle');
       link.href = item.url;
       const img = el('img', 'h-full w-full object-contain p-1 mix-blend-multiply');
       img.src = item.image;
@@ -121,16 +121,16 @@ export function initCartDrawer() {
     top.append(titles, price);
 
     const controls = el('div', 'flex items-center justify-between');
-    const qtyGroup = el('div', 'inline-flex items-center rounded border border-neutral-300');
+    const qtyGroup = el('div', 'inline-flex items-center rounded border border-border');
 
-    const decBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-neutral-100 disabled:opacity-40', '−');
+    const decBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-surface-hover disabled:opacity-40', '−');
     decBtn.type = 'button';
     decBtn.setAttribute('aria-label', msgDecrease);
     decBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity - 1));
 
     const qtyLabel = el('span', 'min-w-8 text-center text-sm tabular-nums', String(item.quantity));
 
-    const incBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-neutral-100 disabled:opacity-40', '+');
+    const incBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-surface-hover disabled:opacity-40', '+');
     incBtn.type = 'button';
     incBtn.setAttribute('aria-label', msgIncrease);
     incBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity + 1));

@@ -23,8 +23,10 @@ export function initRecommendations() {
       }
       const target = container.querySelector('[data-recommendations-body]');
       if (target) {
+        if (incoming.getAttribute('style')) {
+          target.setAttribute('style', incoming.getAttribute('style'));
+        }
         target.replaceChildren(...incoming.childNodes);
-        container.hidden = false;
       }
     } catch {
       container.hidden = true;

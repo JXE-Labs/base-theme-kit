@@ -64,6 +64,7 @@
     "policies": "Policies",
     "newsletter": "Stay updated",
     "newsletter_body": "Get updates on new launches and restocks.",
+    "newsletter_label": "Email address",
     "newsletter_placeholder": "you@example.com",
     "newsletter_submit": "Subscribe",
     "newsletter_success": "Thanks for subscribing.",
@@ -91,6 +92,7 @@
     "recommendations_title": "You may also like"
   },
   "product": {
+    "breadcrumb": "Breadcrumb",
     "add_to_cart": "Add to cart",
     "sold_out": "Sold out",
     "unavailable": "Unavailable",

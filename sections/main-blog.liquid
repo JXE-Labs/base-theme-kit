@@ -10,7 +10,7 @@
           {% for article in blog.articles %}
             <article class="flex flex-col gap-3">
               {% if article.image %}
-                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-neutral-100">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface-subtle">
                   {% render 'image',
                     class: 'h-full w-full',
                     img_class: 'h-full w-full object-cover',

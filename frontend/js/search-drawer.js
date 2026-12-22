@@ -45,7 +45,7 @@ export function initSearchDrawer() {
       frag.append(el('p', 'mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500', labelCollections));
       const list = el('div', 'mb-5 flex flex-wrap gap-2');
       collections.forEach((col) => {
-        const link = el('a', 'rounded-full border border-neutral-300 px-3 py-1 text-xs font-medium text-neutral-800 no-underline hover:border-neutral-900', col.title);
+        const link = el('a', 'rounded-full border border-border px-3 py-1 text-xs font-medium text-neutral-800 no-underline hover:border-neutral-900', col.title);
         link.href = col.url;
         list.append(link);
       });
@@ -56,10 +56,10 @@ export function initSearchDrawer() {
       frag.append(el('p', 'mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500', labelProducts));
       const list = el('div', 'divide-y divide-neutral-200');
       products.forEach((prod) => {
-        const row = el('a', 'flex items-center gap-3 py-2.5 text-inherit no-underline hover:bg-neutral-50');
+        const row = el('a', 'flex items-center gap-3 py-2.5 text-inherit no-underline hover:bg-surface-subtle');
         row.href = prod.url;
         if (prod.image) {
-          const img = el('img', 'h-14 w-12 shrink-0 rounded bg-neutral-100 object-contain p-1 mix-blend-multiply');
+          const img = el('img', 'h-14 w-12 shrink-0 rounded bg-surface-subtle object-contain p-1 mix-blend-multiply');
           img.src = prod.image;
           img.alt = prod.title || '';
           img.loading = 'lazy';

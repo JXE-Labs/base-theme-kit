@@ -10,6 +10,8 @@
 @theme inline {
   --font-sans: var(--font-primary--family);
   --color-surface: var(--color-background);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-surface-hover: var(--color-surface-hover);
   --color-ink: var(--color-foreground);
   --color-muted: var(--color-muted);
   --color-border: var(--color-border);
@@ -97,7 +99,7 @@
   }
 
   .shopify-payment-button__button--unbranded:hover:not([disabled]) {
-    background-color: #f3f4f6 !important;
+    background-color: var(--color-surface-hover) !important;
   }
 
   .shopify-payment-button__button--unbranded:focus-visible {
@@ -124,6 +126,8 @@
   .jxe-marquee {
     overflow: hidden;
     width: 100%;
+    mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
   }
 
   .jxe-marquee__track {
@@ -139,6 +143,8 @@
   @media (prefers-reduced-motion: reduce) {
     .jxe-marquee {
       overflow: visible;
+      mask-image: none;
+      -webkit-mask-image: none;
     }
 
     .jxe-marquee__track {
