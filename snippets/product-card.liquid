@@ -22,7 +22,11 @@
         image: product.featured_image,
         url: product.url,
         width: 600,
-        height: 750
+        height: 750,
+        widths: '240, 360, 480, 600',
+        sizes: '(min-width: 768px) 25vw, 50vw',
+        loading: 'lazy',
+        decoding: 'async'
       %}
     {% endif %}
 

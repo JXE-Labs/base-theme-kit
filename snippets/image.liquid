@@ -7,13 +7,19 @@
   @param {string} [img_class] - Optional class to be added to the <img> element
   @param {number} [width] - The highest resolution width of the image to be rendered
   @param {number} [height] - The highest resolution height of the image to be rendered
-  @param {string} [loading] - Optional loading attribute (eager or lazy)
+  @param {string} [sizes] - Optional responsive sizes attribute (e.g. '(min-width: 768px) 25vw, 50vw')
+  @param {string} [widths] - Optional comma-separated srcset widths (e.g. '300, 480, 600')
+  @param {string} [loading] - Optional loading attribute ('eager' or 'lazy')
+  @param {string} [decoding] - Optional decoding attribute ('async', 'sync', or 'auto')
 {% enddoc %}
 
 {% liquid
   unless height
     assign width = width | default: image.width
   endunless
+
+  assign img_loading = loading | default: 'lazy'
+  assign img_decoding = decoding | default: 'async'
 
   if url
     assign wrapper = 'a'
@@ -28,13 +34,11 @@
     href="{{ url }}"
   {% endif %}
 >
-  {% if loading and img_class %}
-    {{ image | image_url: width: width, height: height | image_tag: loading: loading, class: img_class }}
-  {% elsif loading %}
-    {{ image | image_url: width: width, height: height | image_tag: loading: loading }}
-  {% elsif img_class %}
-    {{ image | image_url: width: width, height: height | image_tag: class: img_class }}
+  {% if sizes and widths %}
+    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, class: img_class, widths: widths, sizes: sizes }}
+  {% elsif sizes %}
+    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, class: img_class, sizes: sizes }}
   {% else %}
-    {{ image | image_url: width: width, height: height | image_tag }}
+    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, class: img_class }}
   {% endif %}
 </{{ wrapper }}>

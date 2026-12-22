@@ -31,7 +31,10 @@
               img_class: 'h-full w-full object-contain p-4 mix-blend-multiply',
               image: main_image,
               width: 1000,
-              loading: 'eager'
+              widths: '400, 600, 800, 1000',
+              sizes: '(min-width: 768px) 50vw, 100vw',
+              loading: 'eager',
+              decoding: 'sync'
             %}
           </div>
         {% endif %}

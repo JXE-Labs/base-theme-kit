@@ -1,6 +1,7 @@
 /**
- * Lazy-loads Shopify's native Product Recommendations section
- * via Section Rendering API (?section_id=...) when scrolled near viewport.
+ * Loads Shopify's native Product Recommendations section immediately on PDP
+ * load via Section Rendering API (?section_id=...) so recommendations are
+ * ready by the time the shopper scrolls down.
  */
 export function initRecommendations() {
   const containers = document.querySelectorAll('[data-recommendations-url]');
@@ -11,42 +12,34 @@ export function initRecommendations() {
     if (!url || container.dataset.loaded === 'true') return;
     container.dataset.loaded = 'true';
 
+    const target = container.querySelector('[data-recommendations-body]');
+
     try {
       const res = await fetch(url);
-      if (!res.ok) return;
+      if (!res.ok) {
+        if (target) target.style.minHeight = '';
+        return;
+      }
       const html = await res.text();
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const incoming = doc.querySelector('[data-recommendations-body]');
+      if (!target) return;
+
       if (!incoming || !incoming.children.length) {
-        container.hidden = true;
+        target.style.minHeight = '';
+        target.replaceChildren();
         return;
       }
-      const target = container.querySelector('[data-recommendations-body]');
-      if (target) {
-        if (incoming.getAttribute('style')) {
-          target.setAttribute('style', incoming.getAttribute('style'));
-        }
-        target.replaceChildren(...incoming.childNodes);
+
+      if (incoming.getAttribute('style')) {
+        target.setAttribute('style', incoming.getAttribute('style'));
       }
+      target.style.minHeight = '';
+      target.replaceChildren(...incoming.childNodes);
     } catch {
-      container.hidden = true;
+      if (target) target.style.minHeight = '';
     }
   }
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            load(entry.target);
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: '250px' },
-    );
-    containers.forEach((node) => observer.observe(node));
-  } else {
-    containers.forEach(load);
-  }
+  containers.forEach(load);
 }

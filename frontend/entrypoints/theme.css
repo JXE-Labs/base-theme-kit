@@ -29,7 +29,6 @@
   :root {
     color-scheme: light;
     caret-color: var(--color-foreground);
-    scroll-behavior: smooth;
   }
 
   a {
