@@ -4,18 +4,12 @@
     {% # Inlined CSS Variables %}
     {% render 'css-variables' %}
 
-    {% comment %}
-      Font preloading:
-      1. Preconnect to font CDN for faster connection
-      2. Preload only the critical font variant (base weight)
-      3. Additional variants load on-demand via @font-face
-    {% endcomment %}
     {% unless settings.type_primary_font.system? %}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
       {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endunless %}
 
-    {% # Load and preload critical CSS, compiled Tailwind base CSS, and borrowed Horizon CSS %}
+    {% # Critical reset (@layer base), Vite-compiled Tailwind base, and borrowed Horizon CSS %}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'horizon-borrowed.css' | asset_url | stylesheet_tag }}
@@ -34,7 +28,6 @@
       })();
     </script>
 
-    {% # Social, title, etc. %}
     {% render 'meta-tags' %}
 
     {{ content_for_header }}
@@ -43,28 +36,20 @@
   <body>
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
     >
       {{ 'header.skip_to_content' | t }}
     </a>
 
-    {% block 'announcement-bar' -%}{%- endblock %}
+    {% sections 'header-group' %}
 
-    {% block 'container', tag: 'div' %}
-      {% block 'header' -%}{%- endblock %}
-    {% endblock %}
-
-    <main id="main-content" tabindex="-1" class="outline-none">
+    <main id="main-content" tabindex="-1" class="flex-1 outline-none">
       {{ content_for_layout }}
     </main>
 
-    {% block 'container', tag: 'div' %}
-      {% block 'footer' -%}{%- endblock %}
-    {% endblock %}
+    {% sections 'footer-group' %}
 
-    {% block 'mobile-menu' -%}{%- endblock %}
-    {% block 'search-drawer' -%}{%- endblock %}
-    {% block 'cart-drawer' -%}{%- endblock %}
+    {% section 'cart-drawer' %}
 
     <script src="{{ 'jxe-theme.js' | asset_url }}" type="module"></script>
   </body>

@@ -1,0 +1,29 @@
+{% if block.settings.image != blank %}
+  <div class="overflow-hidden rounded-lg bg-neutral-100" {{ block.shopify_attributes }}>
+    {% render 'image',
+      class: 'w-full',
+      img_class: 'w-full object-cover',
+      image: block.settings.image,
+      width: 1200,
+      loading: 'lazy'
+    %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.image"
+    }
+  ]
+}
+{% endschema %}

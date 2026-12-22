@@ -1,0 +1,37 @@
+<div class="divide-y divide-border border-y border-border text-sm" {{ block.shopify_attributes }}>
+  <details class="group">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 font-medium">
+      <span>{{ 'product.shipping_title' | t }}</span>
+      <span class="text-muted transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+    </summary>
+    <p class="pb-3 leading-relaxed text-muted">{{ 'product.shipping_body' | t }}</p>
+  </details>
+
+  <details class="group">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 font-medium">
+      <span>{{ 'product.returns_title' | t }}</span>
+      <span class="text-muted transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+    </summary>
+    <p class="pb-3 leading-relaxed text-muted">{{ 'product.returns_body' | t }}</p>
+  </details>
+
+  <details class="group">
+    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 font-medium">
+      <span>{{ 'product.support_title' | t }}</span>
+      <span class="text-muted transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+    </summary>
+    <p class="pb-3 leading-relaxed text-muted">{{ 'product.support_body' | t }}</p>
+  </details>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.product_accordions",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:general.product_accordions"
+    }
+  ]
+}
+{% endschema %}

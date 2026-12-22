@@ -1,0 +1,78 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<section class="block-container">
+  <div class="py-5 md:py-8">
+    <nav class="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}" class="text-inherit no-underline hover:text-ink hover:underline">
+        {{ 'header.home' | t }}
+      </a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ routes.all_products_collection_url }}" class="text-inherit no-underline hover:text-ink hover:underline">
+        {{ 'collection.all_products' | t }}
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="truncate text-ink">{{ product.title }}</span>
+    </nav>
+
+    <div
+      data-product-root
+      data-money-format="{{ shop.money_format | escape }}"
+      class="grid gap-8 md:grid-cols-2 md:gap-12"
+    >
+      <div data-product-gallery class="space-y-3">
+        {% assign main_image = current_variant.featured_image | default: product.featured_image %}
+        {% if main_image %}
+          <div
+            data-gallery-main
+            class="aspect-square w-full overflow-hidden rounded-xl bg-neutral-100"
+          >
+            {% render 'image',
+              class: 'h-full w-full',
+              img_class: 'h-full w-full object-contain p-4 mix-blend-multiply',
+              image: main_image,
+              width: 1000,
+              loading: 'eager'
+            %}
+          </div>
+        {% endif %}
+
+        {% if product.images.size > 1 %}
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            {% for image in product.images %}
+              <button
+                type="button"
+                data-gallery-thumb
+                data-src="{{ image | image_url: width: 1000 }}"
+                data-alt="{{ image.alt | default: product.title | escape }}"
+                aria-label="{{ 'product.thumbnail_alt' | t: index: forloop.index }}"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                class="h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded border bg-neutral-100 p-1 {% if forloop.first %}border-ink{% else %}border-border{% endif %}"
+              >
+                <img
+                  src="{{ image | image_url: width: 160 }}"
+                  alt="{{ image.alt | default: product.title | escape }}"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  class="h-full w-full object-contain mix-blend-multiply"
+                >
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="space-y-5">
+        {% content_for 'blocks' %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.main_product",
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,104 @@
+<section class="block-container">
+  <div style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+    {% if section.settings.heading != blank %}
+      <h2 class="mb-6 text-xl font-semibold tracking-tight md:text-2xl">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+      {% if section.blocks.size > 0 %}
+        {% for block in section.blocks %}
+          {% assign col = block.settings.collection %}
+          {% if col != blank %}
+            <a
+              href="{{ col.url }}"
+              class="group flex flex-col gap-2 text-inherit no-underline"
+              {{ block.shopify_attributes }}
+            >
+              <div class="aspect-square w-full overflow-hidden rounded-lg bg-neutral-100">
+                {% if col.featured_image %}
+                  {% render 'image',
+                    class: 'h-full w-full',
+                    img_class: 'h-full w-full object-contain p-3 mix-blend-multiply transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+                    image: col.featured_image,
+                    width: 500,
+                    height: 500
+                  %}
+                {% endif %}
+              </div>
+              <span class="text-sm font-medium group-hover:underline">{{ col.title }}</span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% for col in collections limit: 4 %}
+          <a href="{{ col.url }}" class="group flex flex-col gap-2 text-inherit no-underline">
+            <div class="aspect-square w-full overflow-hidden rounded-lg bg-neutral-100">
+              {% if col.featured_image %}
+                {% render 'image',
+                  class: 'h-full w-full',
+                  img_class: 'h-full w-full object-contain p-3 mix-blend-multiply transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+                  image: col.featured_image,
+                  width: 500,
+                  height: 500
+                %}
+              {% endif %}
+            </div>
+            <span class="text-sm font-medium group-hover:underline">{{ col.title }}</span>
+          </a>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.collection_list",
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:general.collection_item",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.collection_list"
+    }
+  ]
+}
+{% endschema %}

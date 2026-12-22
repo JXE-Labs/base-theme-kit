@@ -1,0 +1,26 @@
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<div class="flex items-baseline gap-2.5 tabular-nums" {{ block.shopify_attributes }}>
+  <span data-product-price class="text-lg font-semibold text-ink">{{ current_variant.price | money }}</span>
+  <span
+    data-product-compare-price
+    class="text-sm text-muted line-through"
+    {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+  >
+    {% if current_variant.compare_at_price > current_variant.price %}
+      {{ current_variant.compare_at_price | money }}
+    {% endif %}
+  </span>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.product_price",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:general.product_price"
+    }
+  ]
+}
+{% endschema %}

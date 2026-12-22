@@ -1,0 +1,43 @@
+{% if block.settings.label != blank %}
+  <a
+    href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+    class="inline-flex min-h-11 items-center rounded px-5 py-2.5 text-sm font-medium no-underline transition-colors {% if block.settings.style == 'secondary' %}border border-neutral-300 bg-surface text-ink hover:border-ink{% else %}bg-accent text-accent-ink hover:opacity-90{% endif %}"
+    {{ block.shopify_attributes }}
+  >
+    {{ block.settings.label }}
+  </a>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.button",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:labels.button_label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:labels.button_style",
+      "options": [
+        { "value": "primary", "label": "t:options.button_style.primary" },
+        { "value": "secondary", "label": "t:options.button_style.secondary" }
+      ],
+      "default": "primary"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.button"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+<dialog
+  id="jxe-cart-drawer"
+  class="jxe-drawer"
+  scroll-lock
+  aria-label="{{ 'cart.title' | t }}"
+  data-cart-json-url="{{ routes.cart_url }}.js"
+  data-cart-add-url="{{ routes.cart_add_url }}.js"
+  data-cart-change-url="{{ routes.cart_change_url }}.js"
+  data-shipping-threshold="{{ settings.free_shipping_threshold | default: 0 }}"
+  data-gift-threshold="{{ settings.free_gift_threshold | default: 0 }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-msg-shipping-remaining="{{ 'cart.drawer.shipping_remaining' | t | escape }}"
+  data-msg-shipping-unlocked="{{ 'cart.drawer.shipping_unlocked' | t | escape }}"
+  data-msg-gift-remaining="{{ 'cart.drawer.gift_remaining' | t | escape }}"
+  data-msg-gift-unlocked="{{ 'cart.drawer.gift_unlocked' | t | escape }}"
+  data-msg-remove="{{ 'cart.remove' | t | escape }}"
+  data-msg-decrease="{{ 'cart.drawer.decrease_quantity' | t | escape }}"
+  data-msg-increase="{{ 'cart.drawer.increase_quantity' | t | escape }}"
+  data-msg-error="{{ 'cart.drawer.update_error' | t | escape }}"
+>
+  <div class="flex items-center justify-between border-b border-border px-4 py-3">
+    <h2 class="text-base font-semibold">
+      {{ 'cart.title' | t }}
+      (<span data-cart-drawer-count>{{ cart.item_count }}</span>)
+    </h2>
+    <button
+      type="button"
+      data-cart-close
+      aria-label="{{ 'cart.drawer.close' | t }}"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-border text-lg leading-none hover:bg-neutral-100"
+    >
+      &times;
+    </button>
+  </div>
+
+  <div
+    data-cart-progress
+    class="border-b border-border bg-neutral-50 px-4 py-3"
+    {% if settings.free_shipping_threshold == 0 and settings.free_gift_threshold == 0 %}hidden{% endif %}
+  >
+    <p data-cart-progress-text aria-live="polite" class="mb-2 text-xs font-medium text-neutral-700"></p>
+    <div class="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+      <div data-cart-progress-bar class="h-full w-0 rounded-full bg-accent transition-[width] duration-200 motion-reduce:transition-none"></div>
+    </div>
+  </div>
+
+  <p data-cart-error role="alert" hidden class="mx-4 mt-3 rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"></p>
+
+  <div class="flex-1 overflow-y-auto px-4">
+    <div data-cart-items {% if cart.item_count == 0 %}hidden{% endif %}></div>
+
+    <div
+      data-cart-empty
+      class="flex flex-col items-center justify-center gap-3 py-16 text-center"
+      {% if cart.item_count > 0 %}hidden{% endif %}
+    >
+      <p class="text-sm text-muted">{{ 'cart.drawer.empty' | t }}</p>
+      <a
+        href="{{ routes.all_products_collection_url }}"
+        class="inline-flex min-h-11 items-center rounded border border-ink px-4 py-2 text-sm font-medium no-underline hover:bg-accent hover:text-accent-ink"
+      >
+        {{ 'cart.drawer.continue_shopping' | t }}
+      </a>
+    </div>
+  </div>
+
+  <div
+    data-cart-footer
+    class="space-y-3 border-t border-border bg-surface p-4"
+    {% if cart.item_count == 0 %}hidden{% endif %}
+  >
+    {% if settings.enable_upi_nudge and settings.upi_nudge_text != blank %}
+      <p class="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
+        {{ settings.upi_nudge_text }}
+      </p>
+    {% endif %}
+
+    <div class="flex items-center justify-between text-sm font-semibold">
+      <span>{{ 'cart.drawer.subtotal' | t }}</span>
+      <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+    </div>
+
+    <form action="{{ routes.cart_url }}" method="post">
+      <button
+        type="submit"
+        name="checkout"
+        class="min-h-11 w-full cursor-pointer rounded bg-accent px-4 py-3 text-sm font-medium text-accent-ink hover:opacity-90"
+      >
+        {{ 'cart.checkout' | t }}
+      </button>
+    </form>
+  </div>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:general.cart_drawer",
+  "settings": []
+}
+{% endschema %}

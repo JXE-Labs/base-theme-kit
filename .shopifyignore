@@ -1,10 +1,7 @@
-# This file contains a list of files that will be excluded from Shopify CLI
-# operations such as push, pull, dev, etc.
-
-# Tooling and source files (compiled outputs live in assets/)
-frontend/
+# Excluded from Shopify CLI operations (push, pull, dev)
+frontend/*
 vite.config.js
 package.json
 bun.lock
 bun.lockb
-node_modules/
+node_modules/*

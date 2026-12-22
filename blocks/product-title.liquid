@@ -1,0 +1,18 @@
+<div class="space-y-1.5" {{ block.shopify_attributes }}>
+  {% if product.vendor != blank %}
+    <p class="text-xs font-medium uppercase tracking-wider text-muted">{{ product.vendor }}</p>
+  {% endif %}
+  <h1 class="text-balance text-2xl font-semibold tracking-[-0.02em] text-ink md:text-3xl">{{ product.title }}</h1>
+</div>
+
+{% schema %}
+{
+  "name": "t:general.product_title",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:general.product_title"
+    }
+  ]
+}
+{% endschema %}

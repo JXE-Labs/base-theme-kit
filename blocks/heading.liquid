@@ -1,0 +1,48 @@
+{% liquid
+  assign size_class = 'text-2xl md:text-4xl'
+  if block.settings.size == 'sm'
+    assign size_class = 'text-lg md:text-xl'
+  elsif block.settings.size == 'md'
+    assign size_class = 'text-xl md:text-2xl'
+  elsif block.settings.size == 'xl'
+    assign size_class = 'text-3xl md:text-5xl'
+  endif
+%}
+
+<h2
+  class="text-balance font-semibold leading-tight tracking-[-0.03em] text-ink {{ size_class }}"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.heading }}
+</h2>
+
+{% schema %}
+{
+  "name": "t:general.heading",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Section heading"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:labels.size",
+      "options": [
+        { "value": "sm", "label": "t:options.size.sm" },
+        { "value": "md", "label": "t:options.size.md" },
+        { "value": "lg", "label": "t:options.size.lg" },
+        { "value": "xl", "label": "t:options.size.xl" }
+      ],
+      "default": "lg"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.heading"
+    }
+  ]
+}
+{% endschema %}

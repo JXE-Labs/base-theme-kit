@@ -1,10 +1,9 @@
 {% style %}
-  {% # Loads all font variantions with display: swap %}
+  {% # Loads primary font variations with display: swap %}
   {{ settings.type_primary_font | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-
   :root {
     --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
     --font-primary--style: {{ settings.type_primary_font.style }};
@@ -13,6 +12,10 @@
     --page-margin: {{ settings.min_page_margin }}px;
     --color-background: {{ settings.background_color }};
     --color-foreground: {{ settings.foreground_color }};
+    --color-muted: {{ settings.muted_color | default: '#525252' }};
+    --color-border: {{ settings.border_color | default: '#e5e7eb' }};
+    --color-accent: {{ settings.accent_color | default: '#171717' }};
+    --color-accent-foreground: {{ settings.accent_foreground_color | default: '#ffffff' }};
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
   }
 {% endstyle %}

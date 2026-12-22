@@ -8,13 +8,17 @@
     "label": "Store announcement"
   },
   "blog": {
+    "title": "Journal",
+    "empty": "No articles yet.",
     "article_comments": "Comments",
     "article_metadata_html": "{{ date }} by {{ author }}",
     "comment_form_body": "Comment",
     "comment_form_email": "Email",
     "comment_form_name": "Name",
     "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment"
+    "comment_form_title": "Add a comment",
+    "read_more": "Read article",
+    "back_to_blog": "Back to blog"
   },
   "cart": {
     "checkout": "Checkout",
@@ -77,7 +81,6 @@
     "home": "Home"
   },
   "home": {
-    "hero_eyebrow": "New collection",
     "hero_title": "Thoughtfully made essentials for everyday rituals",
     "hero_body": "Built for fast mobile browsing, clear product choices, and frictionless checkout.",
     "hero_cta_primary": "Shop all",
@@ -85,12 +88,7 @@
     "featured_title": "Featured products",
     "view_all": "View all",
     "collections_title": "Shop by collection",
-    "value_1_title": "Fast dispatch",
-    "value_1_body": "Orders ship quickly with tracking sent directly to you.",
-    "value_2_title": "Secure checkout",
-    "value_2_body": "Trusted prepaid payments and Cash on Delivery support.",
-    "value_3_title": "Simple support",
-    "value_3_body": "Clear return policy and direct help whenever you need it."
+    "recommendations_title": "You may also like"
   },
   "product": {
     "add_to_cart": "Add to cart",
@@ -112,14 +110,6 @@
     "free_shipping_above": "Free shipping above {{ amount }}",
     "whatsapp_help": "Chat on WhatsApp"
   },
-  "customers": {
-    "login": {
-      "email": "Email",
-      "password": "Password",
-      "submit": "Sign in",
-      "title": "Login"
-    }
-  },
   "collections": {
     "title": "Collections"
   },
@@ -129,25 +119,6 @@
     "expired": "This gift card has expired",
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
-  },
-  "hello_world": {
-    "title": "Hello, World!",
-    "intro": "The Skeleton theme is a minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.",
-    "description": "Themes shape the online store experience for merchants and their customers. Build fast, flexible themes at scale using Liquid, Shopify's theme templating language, along with HTML, CSS, JavaScript, and JSON.",
-    "key_concepts_title": "Key Concepts",
-    "key_concepts_body": "Shopify themes are a package of template files, building blocks, and supporting assets. Use these building blocks to create modular, customizable themes.",
-    "key_concepts_link": "Learn more about key concepts",
-    "liquid_title": "Liquid",
-    "liquid_body": "The Liquid templating language is the backbone of Shopify themes, and is used to load dynamic content on storefronts. Extend Liquid objects to store and present custom data using metafields.",
-    "liquid_link": "View the Liquid reference",
-    "best_practices_title": "Best Practices",
-    "best_practices_body": "To optimize your theme development experience, Shopify has established a set of best practices that you can refer to when developing your theme and setting up your toolchains and processes.",
-    "best_practices_link": "Follow best practices",
-    "liquid_tips_title": "Liquid tips",
-    "liquid_tips_refresh": "Show another tip",
-    "liquid_tips_1": "Prefer whitespace control with {%- -%} to keep rendered markup clean",
-    "liquid_tips_2": "Reach for the render tag instead of include so each snippet gets its own scope",
-    "liquid_tips_3": "Assign expensive lookups to a variable once and reuse it across the template"
   },
   "password": {
     "title": "This shop is private",

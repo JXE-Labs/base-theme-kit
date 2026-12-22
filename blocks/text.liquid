@@ -1,0 +1,25 @@
+<div
+  class="max-w-[65ch] space-y-3 text-sm leading-relaxed text-muted md:text-base"
+  {{ block.shopify_attributes }}
+>
+  {{ block.settings.content }}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:labels.content",
+      "default": "<p>Add concise copy here.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.text"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,108 @@
+<section class="block-container">
+  <div
+    class="grid gap-8 md:grid-cols-2 md:items-center md:gap-12"
+    style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-neutral-100 {% if section.settings.image_position == 'right' %}md:order-2{% endif %}">
+      {% if section.settings.image != blank %}
+        {% render 'image',
+          class: 'h-full w-full',
+          img_class: 'h-full w-full object-cover',
+          image: section.settings.image,
+          width: 1000,
+          loading: 'lazy'
+        %}
+      {% endif %}
+    </div>
+
+    <div class="space-y-4 {% if section.settings.image_position == 'right' %}md:order-1{% endif %}">
+      {% if section.settings.heading != blank %}
+        <h2 class="text-balance text-2xl font-semibold tracking-tight md:text-3xl">{{ section.settings.heading }}</h2>
+      {% endif %}
+      {% if section.settings.content != blank %}
+        <div class="max-w-[60ch] space-y-3 text-sm leading-relaxed text-muted md:text-base">
+          {{ section.settings.content }}
+        </div>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <a
+          href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+          class="inline-flex min-h-11 items-center rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink no-underline hover:opacity-90"
+        >
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.media_with_content",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:labels.image_position",
+      "options": [
+        { "value": "left", "label": "t:options.image_position.left" },
+        { "value": "right", "label": "t:options.image_position.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Designed for daily use"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:labels.content",
+      "default": "<p>Pair a clear product story with real imagery and one decisive call to action.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "Explore collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.media_with_content"
+    }
+  ]
+}
+{% endschema %}

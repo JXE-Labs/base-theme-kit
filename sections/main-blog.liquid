@@ -1,0 +1,54 @@
+<section class="block-container">
+  <div class="py-8 md:py-12">
+    <h1 class="mb-8 text-2xl font-semibold tracking-tight md:text-3xl">{{ blog.title | default: 'Journal' }}</h1>
+
+    {% paginate blog.articles by 12 %}
+      {% if blog.articles.size == 0 %}
+        <p class="text-sm text-muted">{{ 'blog.empty' | t }}</p>
+      {% else %}
+        <div class="grid gap-8 md:grid-cols-3">
+          {% for article in blog.articles %}
+            <article class="flex flex-col gap-3">
+              {% if article.image %}
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-neutral-100">
+                  {% render 'image',
+                    class: 'h-full w-full',
+                    img_class: 'h-full w-full object-cover',
+                    image: article.image,
+                    url: article.url,
+                    width: 600,
+                    height: 450,
+                    loading: 'lazy'
+                  %}
+                </div>
+              {% endif %}
+              <div class="space-y-1.5 text-sm">
+                <h2 class="text-base font-semibold tracking-tight">
+                  <a href="{{ article.url }}" class="text-ink no-underline hover:underline">{{ article.title }}</a>
+                </h2>
+                <p class="text-xs text-muted">
+                  {% assign date = article.published_at | date: format: 'abbreviated_date' %}
+                  {{ 'blog.article_metadata_html' | t: date: date, author: article.author }}
+                </p>
+                {% if article.excerpt_or_content != blank %}
+                  <p class="line-clamp-3 text-muted">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        <div class="mt-10 flex justify-center gap-3 text-sm">
+          {{ paginate | default_pagination }}
+        </div>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.blog",
+  "settings": []
+}
+{% endschema %}

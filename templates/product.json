@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "product-title" },
+        "price": { "type": "product-price" },
+        "variant-picker": { "type": "variant-picker" },
+        "buy-buttons": { "type": "buy-buttons" },
+        "description": { "type": "product-description" },
+        "accordions": { "type": "product-accordions" }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "variant-picker",
+        "buy-buttons",
+        "description",
+        "accordions"
+      ]
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

@@ -7,20 +7,20 @@
 
 :root {
   --color-variant-background: var(--color-background, #ffffff);
-  --color-variant-text: var(--color-foreground, #111111);
+  --color-variant-text: var(--color-foreground, #171717);
   --color-variant-text-rgb: 51 51 51;
-  --color-variant-border: #d1d5db;
+  --color-variant-border: var(--color-border, #e5e7eb);
   --color-variant-hover-background: #f3f4f6;
-  --color-variant-hover-text: var(--color-foreground, #111111);
-  --color-variant-hover-border: #9ca3af;
-  --color-selected-variant-background: var(--color-foreground, #111111);
-  --color-selected-variant-text: var(--color-background, #ffffff);
+  --color-variant-hover-text: var(--color-foreground, #171717);
+  --color-variant-hover-border: var(--color-muted, #525252);
+  --color-selected-variant-background: var(--color-accent, #171717);
+  --color-selected-variant-text: var(--color-accent-foreground, #ffffff);
   --color-selected-variant-text-rgb: 255 255 255;
-  --color-selected-variant-border: var(--color-foreground, #111111);
-  --color-selected-variant-hover-background: var(--color-foreground, #111111);
-  --color-selected-variant-hover-text: var(--color-background, #ffffff);
-  --color-selected-variant-hover-border: var(--color-foreground, #111111);
-  --color-foreground-subdued: #6b7280;
+  --color-selected-variant-border: var(--color-accent, #171717);
+  --color-selected-variant-hover-background: var(--color-accent, #171717);
+  --color-selected-variant-hover-text: var(--color-accent-foreground, #ffffff);
+  --color-selected-variant-hover-border: var(--color-accent, #171717);
+  --color-foreground-subdued: var(--color-muted, #525252);
   --style-border-width: 1px;
   --style-border-width-inputs: 1px;
   --variant-picker-button-radius: var(--style-border-radius-inputs, 4px);

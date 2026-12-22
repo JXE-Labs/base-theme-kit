@@ -1,0 +1,79 @@
+<section class="block-container">
+  <article class="mx-auto w-full max-w-3xl space-y-6 py-8 md:py-12">
+    <div class="space-y-2">
+      <a href="{{ blog.url }}" class="text-xs font-medium text-muted underline hover:text-ink">
+        {{ 'blog.back_to_blog' | t }}
+      </a>
+      <h1 class="text-2xl font-semibold tracking-tight md:text-4xl">{{ article.title }}</h1>
+      <p class="text-xs text-muted">
+        {% assign date = article.published_at | date: format: 'abbreviated_date' %}
+        {{ 'blog.article_metadata_html' | t: date: date, author: article.author }}
+      </p>
+    </div>
+
+    {% if article.image %}
+      <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-neutral-100">
+        {% render 'image',
+          class: 'h-full w-full',
+          img_class: 'h-full w-full object-cover',
+          image: article.image,
+          width: 1200,
+          loading: 'eager'
+        %}
+      </div>
+    {% endif %}
+
+    <div class="space-y-4 text-sm leading-relaxed text-neutral-700 md:text-base">
+      {{ article.content }}
+    </div>
+
+    {% if blog.comments_enabled? %}
+      <div class="space-y-4 border-t border-border pt-8">
+        <h2 class="text-lg font-semibold">{{ 'blog.article_comments' | t }}</h2>
+        {% for comment in article.comments %}
+          <div class="rounded border border-border p-4 text-sm">
+            <p class="mb-1 text-xs font-medium text-muted">{{ comment.author }}</p>
+            <p>{{ comment.content }}</p>
+          </div>
+        {% endfor %}
+
+        {% form 'new_comment', article, class: 'space-y-3 pt-2' %}
+          <h3 class="text-sm font-semibold">{{ 'blog.comment_form_title' | t }}</h3>
+          <div class="grid gap-3 md:grid-cols-2">
+            <input
+              type="text"
+              name="comment[author]"
+              placeholder="{{ 'blog.comment_form_name' | t }}"
+              class="rounded border border-neutral-300 px-3 py-2 text-sm"
+            >
+            <input
+              type="email"
+              name="comment[email]"
+              placeholder="{{ 'blog.comment_form_email' | t }}"
+              class="rounded border border-neutral-300 px-3 py-2 text-sm"
+            >
+          </div>
+          <textarea
+            name="comment[body]"
+            rows="4"
+            placeholder="{{ 'blog.comment_form_body' | t }}"
+            class="w-full rounded border border-neutral-300 px-3 py-2 text-sm"
+          ></textarea>
+          <button
+            type="submit"
+            class="min-h-11 cursor-pointer rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink hover:opacity-90"
+          >
+            {{ 'blog.comment_form_submit' | t }}
+          </button>
+        {% endform %}
+      </div>
+    {% endif %}
+  </article>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.article",
+  "settings": []
+}
+{% endschema %}

@@ -1,8 +1,6 @@
 {% doc %}
   Radio-backed variant / fixed-SKU combo selector using borrowed Horizon CSS.
-  Always maps to real Shopify product.variants for checkout-app compatibility.
-
-  @param {object} product - The current Shopify product object.
+  Maps directly to real Shopify product.variants for checkout-app compatibility.
 {% enddoc %}
 
 <div class="variant-picker" data-variant-picker {{ block.shopify_attributes }}>
@@ -11,7 +9,7 @@
       <fieldset class="variant-option variant-option--buttons" data-option-position="{{ option.position }}">
         <legend>{{ option.name }}</legend>
         {% for value in option.values %}
-          {% assign option_id = 'option-' | append: product.id | append: '-' | append: option.position | append: '-' | append: forloop.index %}
+          {% assign option_id = 'option-' | append: section.id | append: '-' | append: option.position | append: '-' | append: forloop.index %}
           <label class="variant-option__button-label" for="{{ option_id }}">
             <input
               id="{{ option_id }}"
@@ -37,7 +35,8 @@
           "options": {{ variant.options | json }},
           "available": {{ variant.available | json }},
           "price": {{ variant.price | json }},
-          "compare_at_price": {{ variant.compare_at_price | json }}
+          "compare_at_price": {{ variant.compare_at_price | json }},
+          "featured_image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1000 | json }}{% else %}null{% endif %}
         }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     ]
@@ -47,6 +46,11 @@
 {% schema %}
 {
   "name": "t:general.variant_picker",
-  "settings": []
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:general.variant_picker"
+    }
+  ]
 }
 {% endschema %}

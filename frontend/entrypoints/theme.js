@@ -4,6 +4,7 @@ import { initVariantPickers } from '../js/variant-picker.js';
 import { initStickyAtc } from '../js/sticky-atc.js';
 import { initSearchDrawer } from '../js/search-drawer.js';
 import { initProductGallery } from '../js/product-gallery.js';
+import { initRecommendations } from '../js/recommendations.js';
 
 initHeaderHeight();
 const cartDrawer = initCartDrawer();
@@ -11,6 +12,7 @@ initVariantPickers();
 initStickyAtc();
 initSearchDrawer();
 initProductGallery();
+initRecommendations();
 
 // Generic native <dialog> triggers (mobile nav, search drawer)
 document.addEventListener('click', (event) => {

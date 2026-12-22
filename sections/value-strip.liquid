@@ -1,0 +1,93 @@
+<section class="block-container">
+  <div
+    class="grid gap-6 border-y border-border md:grid-cols-3 md:gap-8"
+    style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    {% for block in section.blocks %}
+      <div class="space-y-1" {{ block.shopify_attributes }}>
+        {% if block.settings.title != blank %}
+          <h3 class="text-sm font-semibold text-ink">{{ block.settings.title }}</h3>
+        {% endif %}
+        {% if block.settings.text != blank %}
+          <p class="text-sm text-muted">{{ block.settings.text }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.value_strip",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:general.value_item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "Fast dispatch"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "Orders ship quickly with tracking sent directly to you."
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.value_strip",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "title": "Fast dispatch",
+            "text": "Orders ship quickly with tracking sent directly to you."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Secure checkout",
+            "text": "Trusted prepaid payments and Cash on Delivery support."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "title": "Simple support",
+            "text": "Clear return policy and direct help whenever you need it."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+{% if product.description != blank %}
+  <div class="border-t border-border pt-5 text-sm leading-relaxed text-muted" {{ block.shopify_attributes }}>
+    {{ product.description }}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.product_description",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:general.product_description"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading": "Thoughtfully made essentials for everyday rituals",
+        "body": "Built for fast mobile browsing, clear product choices, and frictionless checkout.",
+        "primary_label": "Shop all",
+        "secondary_label": "Browse collections"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Featured products",
+        "limit": 8,
+        "columns_desktop": 4,
+        "show_view_all": true
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "item-1": { "type": "item", "settings": { "text": "Cash on Delivery available" } },
+        "item-2": { "type": "item", "settings": { "text": "Fast dispatch across India" } },
+        "item-3": { "type": "item", "settings": { "text": "Easy 7-day support" } },
+        "item-4": { "type": "item", "settings": { "text": "Prepaid & COD checkout" } }
+      },
+      "block_order": ["item-1", "item-2", "item-3", "item-4"],
+      "settings": {
+        "speed": 28
+      }
+    },
+    "value-strip": {
+      "type": "value-strip",
+      "blocks": {
+        "val-1": {
+          "type": "item",
+          "settings": {
+            "title": "Fast dispatch",
+            "text": "Orders ship quickly with tracking sent directly to you."
+          }
+        },
+        "val-2": {
+          "type": "item",
+          "settings": {
+            "title": "Secure checkout",
+            "text": "Trusted prepaid payments and Cash on Delivery support."
+          }
+        },
+        "val-3": {
+          "type": "item",
+          "settings": {
+            "title": "Simple support",
+            "text": "Clear return policy and direct help whenever you need it."
+          }
+        }
+      },
+      "block_order": ["val-1", "val-2", "val-3"]
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "settings": {
+        "heading": "Shop by collection"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "featured-collection",
+    "value-strip",
+    "collection-list"
+  ]
+}

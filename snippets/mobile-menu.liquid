@@ -1,0 +1,50 @@
+{% doc %}
+  Native <dialog> mobile navigation drawer mirroring the header's assigned menu.
+
+  @param {object} [menu] - Linklist passed directly from sections/header.liquid.
+{% enddoc %}
+
+<dialog
+  id="jxe-mobile-menu"
+  class="jxe-drawer jxe-drawer--left"
+  scroll-lock
+  aria-label="{{ 'header.menu' | t }}"
+>
+  <div class="flex items-center justify-between border-b border-border px-4 py-3">
+    <span class="text-base font-semibold">{{ shop.name }}</span>
+    <button
+      type="button"
+      data-dialog-close="jxe-mobile-menu"
+      aria-label="{{ 'header.close_menu' | t }}"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-border text-lg leading-none hover:bg-neutral-100"
+    >
+      &times;
+    </button>
+  </div>
+
+  <nav class="flex flex-1 flex-col gap-1 p-4 text-base font-medium">
+    {% if menu.links.size > 0 %}
+      {% for link in menu.links %}
+        <a
+          href="{{ link.url }}"
+          class="rounded px-3 py-2.5 text-ink no-underline hover:bg-neutral-100"
+        >
+          {{ link.title }}
+        </a>
+      {% endfor %}
+    {% else %}
+      <a href="{{ routes.root_url }}" class="rounded px-3 py-2.5 text-ink no-underline hover:bg-neutral-100">
+        {{ 'header.home' | t }}
+      </a>
+      <a href="{{ routes.all_products_collection_url }}" class="rounded px-3 py-2.5 text-ink no-underline hover:bg-neutral-100">
+        {{ 'header.shop_all' | t }}
+      </a>
+      <a href="{{ routes.collections_url }}" class="rounded px-3 py-2.5 text-ink no-underline hover:bg-neutral-100">
+        {{ 'header.collections' | t }}
+      </a>
+      <a href="{{ routes.search_url }}" class="rounded px-3 py-2.5 text-ink no-underline hover:bg-neutral-100">
+        {{ 'header.search' | t }}
+      </a>
+    {% endif %}
+  </nav>
+</dialog>

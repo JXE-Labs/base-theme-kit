@@ -1,0 +1,62 @@
+{% if section.blocks.size > 0 %}
+  <section
+    class="jxe-marquee border-y border-border py-3.5 text-xs font-medium uppercase tracking-widest text-ink"
+    style="--jxe-marquee-speed: {{ section.settings.speed }}s;"
+  >
+    <div class="jxe-marquee__track">
+      <div class="flex shrink-0 items-center gap-10 pr-10">
+        {% for block in section.blocks %}
+          <span class="whitespace-nowrap" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+        {% endfor %}
+      </div>
+      <div class="jxe-marquee__dup flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
+        {% for block in section.blocks %}
+          <span class="whitespace-nowrap">{{ block.settings.text }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.marquee",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:general.marquee_item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "Cash on Delivery available"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:labels.speed",
+      "min": 12,
+      "max": 60,
+      "step": 2,
+      "unit": "s",
+      "default": 28
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Cash on Delivery available" } },
+        { "type": "item", "settings": { "text": "Fast dispatch across India" } },
+        { "type": "item", "settings": { "text": "Easy 7-day support" } },
+        { "type": "item", "settings": { "text": "Prepaid & COD checkout" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

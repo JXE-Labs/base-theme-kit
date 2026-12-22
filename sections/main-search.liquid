@@ -1,0 +1,61 @@
+<section class="block-container">
+  <div class="space-y-6 py-8 md:py-12">
+    <h1 class="text-2xl font-semibold tracking-tight md:text-3xl">{{ 'search.title' | t }}</h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="flex max-w-xl gap-2">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'search.placeholder' | t }}"
+        class="min-w-0 flex-1 rounded border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-ink"
+      >
+      <button
+        type="submit"
+        class="shrink-0 cursor-pointer rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink hover:opacity-90"
+      >
+        {{ 'search.submit' | t }}
+      </button>
+    </form>
+
+    {% if search.performed %}
+      {% if search.results_count == 0 %}
+        <p class="text-sm text-muted">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+      {% else %}
+        <p class="text-sm text-muted">
+          {{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}
+        </p>
+
+        {% paginate search.results by 20 %}
+          <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {% for result in search.results %}
+              {% if result.object_type == 'product' %}
+                {% render 'product-card', product: result %}
+              {% else %}
+                <article class="flex flex-col gap-2 rounded-lg border border-border p-4 text-sm">
+                  <a href="{{ result.url }}" class="font-medium text-ink no-underline hover:underline">
+                    {{ result.title }}
+                  </a>
+                  {% if result.content != blank %}
+                    <p class="text-muted">{{ result.content | strip_html | truncatewords: 20 }}</p>
+                  {% endif %}
+                </article>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div class="mt-8 flex justify-center gap-3 text-sm">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endpaginate %}
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.search",
+  "settings": []
+}
+{% endschema %}

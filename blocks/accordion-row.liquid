@@ -1,0 +1,34 @@
+<details class="group border-b border-border text-sm" {{ block.shopify_attributes }}>
+  <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between py-2.5 font-medium text-ink">
+    <span>{{ block.settings.title }}</span>
+    <span class="text-muted transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+  </summary>
+  <div class="pb-3.5 leading-relaxed text-muted">
+    {{ block.settings.content }}
+  </div>
+</details>
+
+{% schema %}
+{
+  "name": "t:general.accordion_row",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Question title"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:labels.content",
+      "default": "<p>Answer copy goes here.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.accordion_row"
+    }
+  ]
+}
+{% endschema %}

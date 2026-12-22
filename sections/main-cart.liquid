@@ -1,0 +1,93 @@
+<section class="block-container">
+  <div class="py-8 md:py-12">
+    <h1 class="mb-6 text-2xl font-semibold tracking-tight md:text-3xl">{{ 'cart.title' | t }}</h1>
+
+    {% if cart.item_count == 0 %}
+      <div class="rounded-lg border border-border py-16 text-center">
+        <p class="mb-4 text-sm text-muted">{{ 'cart.empty' | t }}</p>
+        <a
+          href="{{ routes.all_products_collection_url }}"
+          class="inline-flex min-h-11 items-center rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink no-underline hover:opacity-90"
+        >
+          {{ 'cart.drawer.continue_shopping' | t }}
+        </a>
+      </div>
+    {% else %}
+      <form action="{{ routes.cart_url }}" method="post" class="space-y-6">
+        <div class="divide-y divide-border border-y border-border">
+          {% for item in cart.items %}
+            <div class="flex flex-wrap items-center gap-4 py-4">
+              {% if item.image %}
+                <div class="h-24 w-20 shrink-0 overflow-hidden rounded bg-neutral-100">
+                  {% render 'image',
+                    class: 'h-full w-full',
+                    img_class: 'h-full w-full object-contain p-1.5 mix-blend-multiply',
+                    image: item.image,
+                    url: item.url,
+                    width: 160
+                  %}
+                </div>
+              {% endif %}
+
+              <div class="min-w-0 flex-1 space-y-1">
+                <a href="{{ item.url }}" class="text-sm font-medium text-ink no-underline hover:underline">
+                  {{ item.product.title }}
+                </a>
+                {% unless item.variant.title == 'Default Title' %}
+                  <p class="text-xs text-muted">{{ item.variant.title }}</p>
+                {% endunless %}
+                <a href="{{ item.url_to_remove }}" class="inline-block text-xs text-muted underline hover:text-ink">
+                  {{ 'cart.remove' | t }}
+                </a>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <input
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  aria-label="{{ 'cart.quantity' | t }}"
+                  class="w-16 rounded border border-neutral-300 px-2 py-1.5 text-center text-sm"
+                >
+                <span class="min-w-20 text-right text-sm font-medium tabular-nums">{{ item.final_line_price | money }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="submit"
+            class="min-h-11 cursor-pointer rounded border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-ink"
+          >
+            {{ 'cart.update' | t }}
+          </button>
+
+          <div class="flex items-center gap-4">
+            <span class="text-base font-semibold tabular-nums">
+              {{ 'cart.drawer.subtotal' | t }}: {{ cart.total_price | money }}
+            </span>
+            <button
+              type="submit"
+              name="checkout"
+              class="min-h-11 cursor-pointer rounded bg-accent px-6 py-3 text-sm font-medium text-accent-ink hover:opacity-90"
+            >
+              {{ 'cart.checkout' | t }}
+            </button>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+
+    {% content_for 'blocks' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "blocks": [{ "type": "@app" }],
+  "settings": []
+}
+{% endschema %}

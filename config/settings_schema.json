@@ -1,8 +1,8 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "JXE Base Theme",
-    "theme_version": "0.1.0",
+    "theme_name": "JXE Base",
+    "theme_version": "0.2.0",
     "theme_author": "JXE Labs",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
@@ -65,14 +65,38 @@
       {
         "type": "color",
         "id": "foreground_color",
-        "default": "#333333",
+        "default": "#171717",
         "label": "t:labels.foreground"
+      },
+      {
+        "type": "color",
+        "id": "muted_color",
+        "default": "#525252",
+        "label": "t:labels.muted"
+      },
+      {
+        "type": "color",
+        "id": "border_color",
+        "default": "#E5E7EB",
+        "label": "t:labels.border"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "default": "#171717",
+        "label": "t:labels.accent"
+      },
+      {
+        "type": "color",
+        "id": "accent_foreground_color",
+        "default": "#FFFFFF",
+        "label": "t:labels.accent_foreground"
       },
       {
         "type": "range",
         "id": "input_corner_radius",
         "min": 0,
-        "max": 10,
+        "max": 16,
         "step": 1,
         "unit": "px",
         "label": "t:labels.input_corner_radius",
@@ -100,23 +124,6 @@
   {
     "name": "t:general.trust_and_upi",
     "settings": [
-      {
-        "type": "checkbox",
-        "id": "show_announcement_bar",
-        "label": "t:labels.show_announcement_bar",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "announcement_text",
-        "label": "t:labels.announcement_text",
-        "default": "COD available · Free shipping on orders above threshold"
-      },
-      {
-        "type": "url",
-        "id": "announcement_link",
-        "label": "t:labels.announcement_link"
-      },
       {
         "type": "checkbox",
         "id": "enable_upi_nudge",

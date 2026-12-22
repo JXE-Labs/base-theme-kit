@@ -111,6 +111,16 @@ export function initVariantPickers() {
         paymentBtnWrap.hidden = !variant.available;
       }
 
+      // Swap PDP main gallery image when the selected variant has its own image
+      if (variant.featured_image) {
+        const mainImg = root.querySelector('[data-gallery-main] img');
+        if (mainImg) {
+          mainImg.src = variant.featured_image;
+          mainImg.removeAttribute('srcset');
+          mainImg.alt = variant.title || mainImg.alt;
+        }
+      }
+
       // Keep URL shareable without reloading
       if (variant.id) {
         const url = new URL(window.location.href);
