@@ -95,7 +95,7 @@ export function initCartDrawer() {
     if (item.image) {
       const link = el('a', 'block h-20 w-16 shrink-0 overflow-hidden rounded bg-neutral-100');
       link.href = item.url;
-      const img = el('img', 'h-full w-full object-cover');
+      const img = el('img', 'h-full w-full object-contain p-1 mix-blend-multiply');
       img.src = item.image;
       img.alt = item.product_title || '';
       img.loading = 'lazy';
@@ -114,7 +114,7 @@ export function initCartDrawer() {
     titles.append(titleLink);
 
     if (item.variant_title && item.variant_title !== 'Default Title') {
-      titles.append(el('p', 'truncate text-xs text-neutral-500', item.variant_title));
+      titles.append(el('p', 'truncate text-xs text-neutral-600', item.variant_title));
     }
 
     const price = el('span', 'shrink-0 text-sm font-medium', formatMoney(item.final_line_price, moneyFormat));
@@ -123,21 +123,21 @@ export function initCartDrawer() {
     const controls = el('div', 'flex items-center justify-between');
     const qtyGroup = el('div', 'inline-flex items-center rounded border border-neutral-300');
 
-    const decBtn = el('button', 'h-8 w-8 text-base leading-none hover:bg-neutral-100 disabled:opacity-40', '−');
+    const decBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-neutral-100 disabled:opacity-40', '−');
     decBtn.type = 'button';
     decBtn.setAttribute('aria-label', msgDecrease);
     decBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity - 1));
 
-    const qtyLabel = el('span', 'min-w-8 text-center text-sm', String(item.quantity));
+    const qtyLabel = el('span', 'min-w-8 text-center text-sm tabular-nums', String(item.quantity));
 
-    const incBtn = el('button', 'h-8 w-8 text-base leading-none hover:bg-neutral-100 disabled:opacity-40', '+');
+    const incBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-neutral-100 disabled:opacity-40', '+');
     incBtn.type = 'button';
     incBtn.setAttribute('aria-label', msgIncrease);
     incBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity + 1));
 
     qtyGroup.append(decBtn, qtyLabel, incBtn);
 
-    const removeBtn = el('button', 'text-xs text-neutral-500 underline hover:text-neutral-900 disabled:opacity-40', msgRemove);
+    const removeBtn = el('button', 'min-h-10 cursor-pointer px-2 text-xs text-neutral-600 underline hover:text-neutral-950 disabled:opacity-40', msgRemove);
     removeBtn.type = 'button';
     removeBtn.addEventListener('click', () => changeQuantity(item.key, 0));
 

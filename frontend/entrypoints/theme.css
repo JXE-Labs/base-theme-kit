@@ -13,8 +13,57 @@
   --radius-input: var(--style-border-radius-inputs);
 }
 
+@layer base {
+  /* Theme browser surfaces from the base palette instead of leaving UA defaults */
+  ::selection {
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  :root {
+    color-scheme: light;
+    caret-color: var(--color-foreground);
+    scroll-behavior: smooth;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  [data-product-price],
+  [data-product-compare-price],
+  [data-cart-subtotal],
+  [data-sticky-atc-price],
+  [data-cart-count],
+  input[type='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hide native number input spinners where custom steppers exist */
+  [data-qty-stepper] input[type='number']::-webkit-inner-spin-button,
+  [data-qty-stepper] input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  [data-qty-stepper] input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+  }
+}
+
 @layer components {
-  /* Upstream Skeleton block styles (kept so index hello-world/liquid-tips keep working) */
+  /* Upstream Skeleton block styles (kept so hello-world/liquid-tips remain intact) */
   .welcome {
     display: grid;
     grid-template-columns: var(--content-grid);
@@ -145,24 +194,6 @@
     grid-column: 1 / -1;
   }
 
-  footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 2rem;
-    padding-block: 1.5rem;
-  }
-  footer a {
-    text-decoration: none;
-    color: var(--color-foreground);
-  }
-  footer .footer__links,
-  footer .footer__payment {
-    display: flex;
-    gap: 1rem;
-  }
-
   .image {
     display: block;
     position: relative;
@@ -189,17 +220,31 @@
     font-size: 0.875rem !important;
     font-weight: 500 !important;
     min-height: 2.75rem !important;
-    transition: background-color 150ms ease, color 150ms ease;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   .shopify-payment-button__button--unbranded:hover:not([disabled]) {
     background-color: #f3f4f6 !important;
   }
 
+  .shopify-payment-button__button--unbranded:focus-visible {
+    outline: 2px solid var(--color-foreground, #111111) !important;
+    outline-offset: 2px !important;
+  }
+
   .shopify-payment-button__more-options {
     font-size: 0.75rem !important;
     color: #525252 !important;
     margin-top: 0.5rem !important;
+  }
+
+  /* Clean pagination styling */
+  .pagination,
+  nav[role='navigation'] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .template-gift-card main {

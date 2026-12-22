@@ -1,34 +1,138 @@
 {% block 'container' %}
   <div class="py-6 md:py-10">
-    <h1 class="mb-6 text-2xl font-semibold tracking-tight">{{ collection.title }}</h1>
-
-    {% paginate collection.products by 20 %}
-      <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-        {% for product in collection.products %}
-          <article class="space-y-2">
-            {% if product.featured_image %}
-              {% render 'image',
-                class: 'aspect-[4/5] w-full overflow-hidden rounded-lg bg-neutral-100',
-                img_class: 'h-full w-full object-contain p-3',
-                image: product.featured_image,
-                url: product.url,
-                width: 600,
-                height: 750
-              %}
-            {% endif %}
-            <div class="space-y-0.5 text-sm">
-              <p class="font-medium">
-                <a class="text-inherit no-underline hover:underline" href="{{ product.url }}">
-                  {{ product.title | escape }}
-                </a>
-              </p>
-              <p class="text-neutral-600">{{ product.price | money }}</p>
-            </div>
-          </article>
-        {% endfor %}
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-4">
+      <div class="space-y-1">
+        <h1 class="text-2xl font-semibold tracking-tight md:text-3xl">{{ collection.title }}</h1>
+        <p class="text-sm text-neutral-500">
+          {% if collection.products_count == 1 %}
+            {{ 'collection.product_count_one' | t: count: collection.products_count }}
+          {% else %}
+            {{ 'collection.product_count_other' | t: count: collection.products_count }}
+          {% endif %}
+        </p>
       </div>
 
-      <div class="mt-8 flex justify-center gap-3 text-sm">
+      {% if collection.sort_options.size > 0 %}
+        <div class="flex items-center gap-2 text-sm">
+          <label for="sort-by" class="text-neutral-600">{{ 'collection.sort_by' | t }}</label>
+          <select
+            id="sort-by"
+            name="sort_by"
+            data-collection-sort
+            class="rounded border border-neutral-300 bg-white px-3 py-2 text-sm"
+          >
+            {% assign current_sort = collection.sort_by | default: collection.default_sort_by %}
+            {% for option in collection.sort_options %}
+              <option
+                value="{{ option.value | escape }}"
+                {% if option.value == current_sort %}selected{% endif %}
+              >
+                {{ option.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+    </div>
+
+    {% if collection.filters.size > 0 %}
+      <form method="get" action="{{ collection.url }}" class="mb-6 flex flex-wrap items-center gap-2">
+        {% if collection.sort_by != blank %}
+          <input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">
+        {% endif %}
+
+        {% for filter in collection.filters %}
+          <details data-filter-details class="group relative">
+            <summary class="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded border border-neutral-300 bg-white px-3.5 py-2 text-sm font-medium hover:border-neutral-900">
+              <span>{{ filter.label }}</span>
+              {% if filter.active_values.size > 0 %}
+                <span class="rounded-full bg-neutral-900 px-1.5 text-[11px] text-white">{{ filter.active_values.size }}</span>
+              {% endif %}
+            </summary>
+
+            <div class="absolute left-0 z-20 mt-2 w-64 space-y-3 rounded-lg border border-neutral-200 bg-white p-3 shadow-md">
+              {% if filter.type == 'price_range' %}
+                <div class="flex items-center gap-2 text-sm">
+                  <label class="flex-1 space-y-1">
+                    <span class="text-xs text-neutral-500">{{ 'collection.price_from' | t }}</span>
+                    <input
+                      type="number"
+                      name="{{ filter.min_value.param_name }}"
+                      value="{{ filter.min_value.value | divided_by: 100 }}"
+                      min="0"
+                      class="w-full rounded border border-neutral-300 px-2 py-1 text-sm"
+                    >
+                  </label>
+                  <label class="flex-1 space-y-1">
+                    <span class="text-xs text-neutral-500">{{ 'collection.price_to' | t }}</span>
+                    <input
+                      type="number"
+                      name="{{ filter.max_value.param_name }}"
+                      value="{{ filter.max_value.value | divided_by: 100 }}"
+                      min="0"
+                      class="w-full rounded border border-neutral-300 px-2 py-1 text-sm"
+                    >
+                  </label>
+                </div>
+              {% else %}
+                <ul class="max-h-56 space-y-2 overflow-y-auto text-sm">
+                  {% for value in filter.values %}
+                    <li>
+                      <label class="flex cursor-pointer items-center gap-2">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value | escape }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        >
+                        <span class="flex-1 truncate">{{ value.label }}</span>
+                        <span class="text-xs text-neutral-500">({{ value.count }})</span>
+                      </label>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+
+              <button
+                type="submit"
+                class="min-h-10 w-full cursor-pointer rounded bg-neutral-900 px-3 py-2 text-xs font-medium text-white hover:bg-neutral-800"
+              >
+                {{ 'collection.apply' | t }}
+              </button>
+            </div>
+          </details>
+        {% endfor %}
+
+        {% assign active_filters = false %}
+        {% for filter in collection.filters %}
+          {% if filter.active_values.size > 0 or filter.min_value.value or filter.max_value.value %}
+            {% assign active_filters = true %}
+          {% endif %}
+        {% endfor %}
+
+        {% if active_filters %}
+          <a href="{{ collection.url }}" class="px-2 text-xs font-medium text-neutral-600 underline hover:text-neutral-950">
+            {{ 'collection.clear_all' | t }}
+          </a>
+        {% endif %}
+      </form>
+    {% endif %}
+
+    {% paginate collection.products by 20 %}
+      {% if collection.products.size == 0 %}
+        <div class="rounded-lg border border-neutral-200 py-16 text-center text-sm text-neutral-600">
+          {{ 'collection.empty' | t }}
+        </div>
+      {% else %}
+        <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          {% for product in collection.products %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="mt-10 flex justify-center gap-3 text-sm">
         {{ paginate | default_pagination }}
       </div>
     {% endpaginate %}

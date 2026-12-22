@@ -1,0 +1,71 @@
+{% doc %}
+  Reusable product card with consistent 4:5 image frame, sale/sold-out
+  badges, price/compare-at price, and quick-add for available single-variant items.
+
+  @param {object} product - The Shopify product object.
+{% enddoc %}
+
+{% liquid
+  assign first_variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+%}
+
+<article class="group flex flex-col gap-2.5">
+  <div class="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-neutral-100">
+    {% if product.featured_image %}
+      {% render 'image',
+        class: 'h-full w-full',
+        img_class: 'h-full w-full object-contain p-3 mix-blend-multiply transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+        image: product.featured_image,
+        url: product.url,
+        width: 600,
+        height: 750
+      %}
+    {% endif %}
+
+    {% unless product.available %}
+      <span class="absolute left-2 top-2 rounded bg-neutral-900 px-2 py-0.5 text-[11px] font-medium text-white">
+        {{ 'collection.sold_out' | t }}
+      </span>
+    {% elsif on_sale %}
+      <span class="absolute left-2 top-2 rounded bg-white px-2 py-0.5 text-[11px] font-medium text-neutral-900 shadow-xs">
+        {{ 'collection.sale' | t }}
+      </span>
+    {% endunless %}
+
+    {% if product.available and product.has_only_default_variant %}
+      <form
+        action="{{ routes.cart_add_url }}"
+        method="post"
+        data-quick-add-form
+        class="absolute inset-x-2 bottom-2"
+      >
+        <input type="hidden" name="id" value="{{ first_variant.id }}">
+        <button
+          type="submit"
+          data-quick-add-submit
+          class="min-h-10 w-full cursor-pointer rounded bg-white/95 px-3 py-2 text-xs font-medium text-neutral-900 shadow-xs transition-colors hover:bg-neutral-900 hover:text-white disabled:opacity-50"
+        >
+          {{ 'collection.quick_add' | t }}
+        </button>
+      </form>
+    {% endif %}
+  </div>
+
+  <div class="space-y-0.5 text-sm">
+    <p class="font-medium leading-snug">
+      <a class="text-neutral-900 no-underline hover:underline" href="{{ product.url }}">
+        {{ product.title | escape }}
+      </a>
+    </p>
+    <div class="flex items-baseline gap-2 text-sm tabular-nums">
+      <span class="text-neutral-700">{{ product.price | money }}</span>
+      {% if on_sale %}
+        <span class="text-xs text-neutral-500 line-through">{{ product.compare_at_price | money }}</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -7,7 +7,6 @@
   @param {string} [img_class] - Optional class to be added to the <img> element
   @param {number} [width] - The highest resolution width of the image to be rendered
   @param {number} [height] - The highest resolution height of the image to be rendered
-  @param {string} [crop] - The crop position of the image
   @param {string} [loading] - Optional loading attribute (eager or lazy)
 {% enddoc %}
 
@@ -30,12 +29,12 @@
   {% endif %}
 >
   {% if loading and img_class %}
-    {{ image | image_url: width: width, height: height, crop: crop | image_tag: loading: loading, class: img_class }}
+    {{ image | image_url: width: width, height: height | image_tag: loading: loading, class: img_class }}
   {% elsif loading %}
-    {{ image | image_url: width: width, height: height, crop: crop | image_tag: loading: loading }}
+    {{ image | image_url: width: width, height: height | image_tag: loading: loading }}
   {% elsif img_class %}
-    {{ image | image_url: width: width, height: height, crop: crop | image_tag: class: img_class }}
+    {{ image | image_url: width: width, height: height | image_tag: class: img_class }}
   {% else %}
-    {{ image | image_url: width: width, height: height, crop: crop | image_tag }}
+    {{ image | image_url: width: width, height: height | image_tag }}
   {% endif %}
 </{{ wrapper }}>

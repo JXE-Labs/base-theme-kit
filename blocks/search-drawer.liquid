@@ -1,0 +1,59 @@
+{% doc %}
+  Native <dialog> predictive search drawer powered by Shopify's
+  /search/suggest.json endpoint with full /search fallback.
+{% enddoc %}
+
+<dialog
+  id="jxe-search-drawer"
+  class="jxe-drawer"
+  scroll-lock
+  aria-label="{{ 'search.title' | t }}"
+  data-suggest-url="{{ routes.predictive_search_url }}.json"
+  data-search-url="{{ routes.search_url }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-label-products="{{ 'search.products' | t | escape }}"
+  data-label-collections="{{ 'search.collections' | t | escape }}"
+  data-label-empty="{{ 'search.empty_suggest' | t | escape }}"
+  data-label-view-all="{{ 'search.view_all_results' | t | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="flex items-center justify-between border-b border-neutral-200 px-4 py-3">
+    <h2 class="text-base font-semibold">{{ 'search.title' | t }}</h2>
+    <button
+      type="button"
+      data-dialog-close="jxe-search-drawer"
+      aria-label="{{ 'search.close' | t }}"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-neutral-200 text-lg leading-none hover:bg-neutral-100"
+    >
+      &times;
+    </button>
+  </div>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="border-b border-neutral-200 p-4">
+    <div class="flex gap-2">
+      <input
+        type="search"
+        name="q"
+        data-predictive-input
+        autocomplete="off"
+        placeholder="{{ 'search.placeholder' | t }}"
+        class="min-w-0 flex-1 rounded border border-neutral-300 px-3 py-2.5 text-sm outline-none focus:border-neutral-900"
+      >
+      <button
+        type="submit"
+        class="shrink-0 cursor-pointer rounded bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
+      >
+        {{ 'search.submit' | t }}
+      </button>
+    </div>
+  </form>
+
+  <div data-predictive-results aria-live="polite" class="flex-1 overflow-y-auto p-4 text-sm"></div>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:general.search_drawer",
+  "settings": []
+}
+{% endschema %}

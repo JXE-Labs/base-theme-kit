@@ -102,6 +102,23 @@
     "settings": [
       {
         "type": "checkbox",
+        "id": "show_announcement_bar",
+        "label": "t:labels.show_announcement_bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "t:labels.announcement_text",
+        "default": "COD available · Free shipping on orders above threshold"
+      },
+      {
+        "type": "url",
+        "id": "announcement_link",
+        "label": "t:labels.announcement_link"
+      },
+      {
+        "type": "checkbox",
         "id": "enable_upi_nudge",
         "label": "t:labels.enable_upi_nudge",
         "default": false

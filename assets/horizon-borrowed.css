@@ -38,8 +38,11 @@
   --opacity-subdued-text: 0.65;
   --focus-outline-width: 2px;
   --focus-outline-offset: 2px;
-  --animation-speed: 180ms;
-  --animation-easing: cubic-bezier(0.2, 0, 0, 1);
+  /* Directional easing: crisp accelerate on exit, emphasized decelerate on enter */
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --drawer-enter-duration: 280ms;
+  --drawer-exit-duration: 180ms;
 }
 
 .variant-picker {
@@ -98,9 +101,9 @@
   background-color: var(--color-variant-background);
   color: var(--color-variant-text);
   font-size: 0.875rem;
-  transition: background-color var(--animation-speed) var(--animation-easing),
-    border-color var(--animation-speed) var(--animation-easing),
-    color var(--animation-speed) var(--animation-easing);
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .variant-option__button-label:hover {
@@ -165,15 +168,18 @@
   background-color: var(--color-background, #ffffff);
   color: var(--color-foreground, #111111);
   transform: translateX(100%);
-  transition: transform 220ms var(--animation-easing),
-    overlay 220ms allow-discrete,
-    display 220ms allow-discrete;
+  transition: transform var(--drawer-exit-duration) var(--ease-exit),
+    overlay var(--drawer-exit-duration) allow-discrete,
+    display var(--drawer-exit-duration) allow-discrete;
 }
 
 .jxe-drawer[open] {
   display: flex;
   flex-direction: column;
   transform: translateX(0);
+  transition: transform var(--drawer-enter-duration) var(--ease-enter),
+    overlay var(--drawer-enter-duration) allow-discrete,
+    display var(--drawer-enter-duration) allow-discrete;
 }
 
 @starting-style {
@@ -183,19 +189,62 @@
 }
 
 .jxe-drawer::backdrop {
-  background-color: rgb(0 0 0 / 0.4);
+  background-color: rgb(0 0 0 / 0.45);
   opacity: 0;
-  transition: opacity 220ms var(--animation-easing),
-    overlay 220ms allow-discrete,
-    display 220ms allow-discrete;
+  transition: opacity var(--drawer-exit-duration) var(--ease-exit),
+    overlay var(--drawer-exit-duration) allow-discrete,
+    display var(--drawer-exit-duration) allow-discrete;
 }
 
 .jxe-drawer[open]::backdrop {
   opacity: 1;
+  transition: opacity var(--drawer-enter-duration) var(--ease-enter),
+    overlay var(--drawer-enter-duration) allow-discrete,
+    display var(--drawer-enter-duration) allow-discrete;
 }
 
 @starting-style {
   .jxe-drawer[open]::backdrop {
     opacity: 0;
+  }
+}
+
+.jxe-drawer--left {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  border-inline-start: 0;
+  border-inline-end: 1px solid #e5e7eb;
+  transform: translateX(-100%);
+}
+
+@starting-style {
+  .jxe-drawer--left[open] {
+    transform: translateX(-100%);
+  }
+}
+
+/* Preserve state clarity with subtle opacity fade under reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .jxe-drawer,
+  .jxe-drawer--left {
+    transform: none;
+    opacity: 0;
+    transition: opacity 150ms ease,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+
+  .jxe-drawer[open],
+  .jxe-drawer--left[open] {
+    transform: none;
+    opacity: 1;
+  }
+
+  @starting-style {
+    .jxe-drawer[open],
+    .jxe-drawer--left[open] {
+      transform: none;
+      opacity: 0;
+    }
   }
 }

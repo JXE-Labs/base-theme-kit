@@ -1,104 +1,194 @@
 {% block 'container' %}
   {% assign current_variant = product.selected_or_first_available_variant %}
 
-  <div
-    data-product-root
-    data-money-format="{{ shop.money_format | escape }}"
-    class="grid gap-8 py-6 md:grid-cols-2 md:gap-12 md:py-10"
-  >
-    <div class="flex gap-3 overflow-x-auto md:grid md:grid-cols-1 md:overflow-visible">
-      {% for image in product.images %}
-        {% assign img_loading = 'lazy' %}
-        {% if forloop.first %}
-          {% assign img_loading = 'eager' %}
-        {% endif %}
-        <div class="w-4/5 shrink-0 md:w-full">
-          {% render 'image',
-            class: 'w-full rounded bg-neutral-100',
-            image: image,
-            loading: img_loading
-          %}
-        </div>
-      {% endfor %}
-    </div>
+  <div class="py-5 md:py-8">
+    <nav class="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-neutral-500" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}" class="text-inherit no-underline hover:text-neutral-900 hover:underline">
+        {{ 'header.home' | t }}
+      </a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ routes.all_products_collection_url }}" class="text-inherit no-underline hover:text-neutral-900 hover:underline">
+        {{ 'collection.all_products' | t }}
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="truncate text-neutral-900">{{ product.title }}</span>
+    </nav>
 
-    <div class="space-y-5">
-      <div class="space-y-2">
-        <h1 class="text-2xl font-semibold tracking-tight md:text-3xl">{{ product.title }}</h1>
-        <div class="flex items-baseline gap-2">
-          <span data-product-price class="text-lg font-medium">{{ current_variant.price | money }}</span>
-          <span
-            data-product-compare-price
-            class="text-sm text-neutral-500 line-through"
-            {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+    <div
+      data-product-root
+      data-money-format="{{ shop.money_format | escape }}"
+      class="grid gap-8 md:grid-cols-2 md:gap-12"
+    >
+      <div data-product-gallery class="space-y-3">
+        {% assign main_image = current_variant.featured_image | default: product.featured_image %}
+        {% if main_image %}
+          <div
+            data-gallery-main
+            class="aspect-square w-full overflow-hidden rounded-xl bg-neutral-100"
           >
-            {% if current_variant.compare_at_price > current_variant.price %}
-              {{ current_variant.compare_at_price | money }}
-            {% endif %}
-          </span>
+            {% render 'image',
+              class: 'h-full w-full',
+              img_class: 'h-full w-full object-contain p-4 mix-blend-multiply',
+              image: main_image,
+              width: 1000,
+              loading: 'eager'
+            %}
+          </div>
+        {% endif %}
+
+        {% if product.images.size > 1 %}
+          <div class="flex gap-2 overflow-x-auto pb-1">
+            {% for image in product.images %}
+              <button
+                type="button"
+                data-gallery-thumb
+                data-src="{{ image | image_url: width: 1000 }}"
+                data-alt="{{ image.alt | default: product.title | escape }}"
+                aria-label="{{ 'product.thumbnail_alt' | t: index: forloop.index }}"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                class="h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded border bg-neutral-100 p-1 {% if forloop.first %}border-neutral-900{% else %}border-neutral-200{% endif %}"
+              >
+                <img
+                  src="{{ image | image_url: width: 160 }}"
+                  alt="{{ image.alt | default: product.title | escape }}"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  class="h-full w-full object-contain mix-blend-multiply"
+                >
+              </button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="space-y-5">
+        <div class="space-y-2">
+          {% if product.vendor != blank %}
+            <p class="text-xs font-medium uppercase tracking-wider text-neutral-500">{{ product.vendor }}</p>
+          {% endif %}
+          <h1 class="text-2xl font-semibold tracking-tight md:text-3xl">{{ product.title }}</h1>
+          <div class="flex items-baseline gap-2.5">
+            <span data-product-price class="text-lg font-semibold">{{ current_variant.price | money }}</span>
+            <span
+              data-product-compare-price
+              class="text-sm text-neutral-500 line-through"
+              {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+            >
+              {% if current_variant.compare_at_price > current_variant.price %}
+                {{ current_variant.compare_at_price | money }}
+              {% endif %}
+            </span>
+          </div>
+        </div>
+
+        {% form 'product', product, data-product-form: '', class: 'space-y-4' %}
+          <input
+            type="hidden"
+            name="id"
+            value="{{ current_variant.id }}"
+            data-variant-id-input
+          >
+
+          {% block 'variant-picker', product: product %}{% endblock %}
+
+          <div class="space-y-1.5">
+            <label for="quantity-{{ product.id }}" class="block text-sm font-medium">{{ 'product.quantity' | t }}</label>
+            <div data-qty-stepper class="inline-flex items-center rounded border border-neutral-300">
+              <button
+                type="button"
+                data-qty-step="-1"
+                aria-label="{{ 'product.decrease_quantity' | t }}"
+                class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-neutral-100"
+              >
+                &minus;
+              </button>
+              <input
+                id="quantity-{{ product.id }}"
+                type="number"
+                name="quantity"
+                min="1"
+                value="1"
+                class="h-11 w-12 border-0 bg-transparent text-center text-sm outline-none"
+              >
+              <button
+                type="button"
+                data-qty-step="1"
+                aria-label="{{ 'product.increase_quantity' | t }}"
+                class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-neutral-100"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <p data-product-form-error role="alert" hidden class="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"></p>
+
+          <div class="space-y-2.5 pt-1">
+            <button
+              type="submit"
+              data-product-submit
+              data-label-add="{{ 'product.add_to_cart' | t | escape }}"
+              data-label-sold-out="{{ 'product.sold_out' | t | escape }}"
+              data-label-unavailable="{{ 'product.unavailable' | t | escape }}"
+              class="min-h-11 w-full cursor-pointer rounded bg-neutral-900 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {% if current_variant.available %}
+                {{ 'product.add_to_cart' | t }}
+              {% else %}
+                {{ 'product.sold_out' | t }}
+              {% endif %}
+            </button>
+
+            <div data-payment-button-wrap {% unless current_variant.available %}hidden{% endunless %}>
+              {{ form | payment_button }}
+            </div>
+          </div>
+        {% endform %}
+
+        {% if settings.enable_upi_nudge and settings.upi_nudge_text != blank %}
+          <p class="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
+            {{ settings.upi_nudge_text }}
+          </p>
+        {% endif %}
+
+        {% render 'trust-strip' %}
+
+        {% if product.description != blank %}
+          <div class="border-t border-neutral-200 pt-5 text-sm leading-relaxed text-neutral-700">
+            {{ product.description }}
+          </div>
+        {% endif %}
+
+        <div class="divide-y divide-neutral-200 border-y border-neutral-200 text-sm">
+          <details class="group">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 font-medium">
+              <span>{{ 'product.shipping_title' | t }}</span>
+              <span class="text-neutral-600 transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+            </summary>
+            <p class="pb-3 leading-relaxed text-neutral-600">{{ 'product.shipping_body' | t }}</p>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 font-medium">
+              <span>{{ 'product.returns_title' | t }}</span>
+              <span class="text-neutral-600 transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+            </summary>
+            <p class="pb-3 leading-relaxed text-neutral-600">{{ 'product.returns_body' | t }}</p>
+          </details>
+
+          <details class="group">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between py-2 font-medium">
+              <span>{{ 'product.support_title' | t }}</span>
+              <span class="text-neutral-600 transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+            </summary>
+            <p class="pb-3 leading-relaxed text-neutral-600">{{ 'product.support_body' | t }}</p>
+          </details>
         </div>
       </div>
 
-      {% form 'product', product, data-product-form: '', class: 'space-y-4' %}
-        <input
-          type="hidden"
-          name="id"
-          value="{{ current_variant.id }}"
-          data-variant-id-input
-        >
-
-        {% block 'variant-picker', product: product %}{% endblock %}
-
-        <div class="flex items-center gap-3">
-          <label for="quantity-{{ product.id }}" class="text-sm font-medium">{{ 'product.quantity' | t }}</label>
-          <input
-            id="quantity-{{ product.id }}"
-            type="number"
-            name="quantity"
-            min="1"
-            value="1"
-            class="w-20 border border-neutral-300 px-3 py-2 text-sm"
-          >
-        </div>
-
-        <p data-product-form-error hidden class="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"></p>
-
-        <button
-          type="submit"
-          data-product-submit
-          data-label-add="{{ 'product.add_to_cart' | t | escape }}"
-          data-label-sold-out="{{ 'product.sold_out' | t | escape }}"
-          data-label-unavailable="{{ 'product.unavailable' | t | escape }}"
-          class="w-full cursor-pointer rounded bg-neutral-900 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
-          {% unless current_variant.available %}disabled{% endunless %}
-        >
-          {% if current_variant.available %}
-            {{ 'product.add_to_cart' | t }}
-          {% else %}
-            {{ 'product.sold_out' | t }}
-          {% endif %}
-        </button>
-
-        <div data-payment-button-wrap {% unless current_variant.available %}hidden{% endunless %}>
-          {{ form | payment_button }}
-        </div>
-      {% endform %}
-
-      {% if settings.enable_upi_nudge and settings.upi_nudge_text != blank %}
-        <p class="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
-          {{ settings.upi_nudge_text }}
-        </p>
-      {% endif %}
-
-      {% render 'trust-strip' %}
-
-      {% if product.description != blank %}
-        <div class="prose prose-sm max-w-none border-t border-neutral-200 pt-5 text-sm leading-relaxed text-neutral-700">
-          {{ product.description }}
-        </div>
-      {% endif %}
+      {% block 'sticky-atc', product: product %}{% endblock %}
     </div>
-
-    {% block 'sticky-atc', product: product %}{% endblock %}
   </div>
 {% endblock %}
