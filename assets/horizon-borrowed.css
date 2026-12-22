@@ -1,0 +1,201 @@
+/**
+ * Borrowed Horizon CSS + native drawer styling kept as-is for Pass 1.
+ * Port to Tailwind utilities in Pass 2 once base core flows are verified.
+ *
+ * Variant picker source: experiments/tmp/horizon/snippets/variant-picker-styles.liquid
+ */
+
+:root {
+  --color-variant-background: var(--color-background, #ffffff);
+  --color-variant-text: var(--color-foreground, #111111);
+  --color-variant-text-rgb: 51 51 51;
+  --color-variant-border: #d1d5db;
+  --color-variant-hover-background: #f3f4f6;
+  --color-variant-hover-text: var(--color-foreground, #111111);
+  --color-variant-hover-border: #9ca3af;
+  --color-selected-variant-background: var(--color-foreground, #111111);
+  --color-selected-variant-text: var(--color-background, #ffffff);
+  --color-selected-variant-text-rgb: 255 255 255;
+  --color-selected-variant-border: var(--color-foreground, #111111);
+  --color-selected-variant-hover-background: var(--color-foreground, #111111);
+  --color-selected-variant-hover-text: var(--color-background, #ffffff);
+  --color-selected-variant-hover-border: var(--color-foreground, #111111);
+  --color-foreground-subdued: #6b7280;
+  --style-border-width: 1px;
+  --style-border-width-inputs: 1px;
+  --variant-picker-button-radius: var(--style-border-radius-inputs, 4px);
+  --variant-picker-button-border-width: 1px;
+  --variant-picker-swatch-radius: 9999px;
+  --padding-xs: 0.25rem;
+  --padding-sm: 0.5rem;
+  --padding-md: 0.75rem;
+  --padding-lg: 1rem;
+  --margin-2xs: 0.25rem;
+  --margin-xs: 0.5rem;
+  --gap-sm: 0.5rem;
+  --icon-size-2xs: 0.875rem;
+  --opacity-60: 0.6;
+  --opacity-subdued-text: 0.65;
+  --focus-outline-width: 2px;
+  --focus-outline-offset: 2px;
+  --animation-speed: 180ms;
+  --animation-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.variant-picker {
+  width: 100%;
+}
+
+.variant-picker__form {
+  width: 100%;
+}
+
+.variant-option {
+  --options-border-radius: var(--variant-picker-button-radius);
+  --options-border-width: var(--variant-picker-button-border-width);
+  --variant-option-padding-inline: var(--padding-md);
+}
+
+.variant-option + .variant-option {
+  margin-top: var(--padding-lg);
+}
+
+.variant-option--buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.variant-option--buttons legend {
+  padding: 0;
+  margin-block-end: var(--margin-xs);
+  color: var(--variant-option-label-color, var(--color-foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.variant-option__button-label {
+  --variant-picker-stroke-color: var(--color-variant-border);
+
+  cursor: pointer;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-block: var(--padding-sm);
+  padding-inline: var(--padding-lg);
+  border: var(--options-border-width) solid var(--color-variant-border);
+  border-radius: var(--options-border-radius);
+  overflow: clip;
+  contain: paint;
+  min-height: 2.75rem;
+  min-width: fit-content;
+  white-space: nowrap;
+  background-color: var(--color-variant-background);
+  color: var(--color-variant-text);
+  font-size: 0.875rem;
+  transition: background-color var(--animation-speed) var(--animation-easing),
+    border-color var(--animation-speed) var(--animation-easing),
+    color var(--animation-speed) var(--animation-easing);
+}
+
+.variant-option__button-label:hover {
+  --variant-picker-stroke-color: var(--color-variant-hover-border);
+  background-color: var(--color-variant-hover-background);
+  border-color: var(--color-variant-hover-border);
+  color: var(--color-variant-hover-text);
+}
+
+.variant-option__button-label:has(:focus-visible) {
+  outline: var(--focus-outline-width) solid var(--color-foreground);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.variant-option__button-label:has(:checked) {
+  --variant-picker-stroke-color: var(--color-selected-variant-border);
+  background-color: var(--color-selected-variant-background);
+  border-color: var(--color-selected-variant-border);
+  color: var(--color-selected-variant-text);
+}
+
+.variant-option__button-label:has([data-option-available='false']) {
+  color: rgb(var(--color-variant-text-rgb) / var(--opacity-60));
+  text-decoration: line-through;
+}
+
+.variant-option__button-label:has([data-option-available='false']):has(:checked) {
+  background-color: var(--color-selected-variant-background);
+  color: rgb(var(--color-selected-variant-text-rgb) / var(--opacity-subdued-text));
+}
+
+.variant-option__button-label input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.variant-option__button-label__text {
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Native <dialog> slide-out cart drawer */
+.jxe-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-inline-start: 1px solid #e5e7eb;
+  width: min(100vw, 26rem);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  background-color: var(--color-background, #ffffff);
+  color: var(--color-foreground, #111111);
+  transform: translateX(100%);
+  transition: transform 220ms var(--animation-easing),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.jxe-drawer[open] {
+  display: flex;
+  flex-direction: column;
+  transform: translateX(0);
+}
+
+@starting-style {
+  .jxe-drawer[open] {
+    transform: translateX(100%);
+  }
+}
+
+.jxe-drawer::backdrop {
+  background-color: rgb(0 0 0 / 0.4);
+  opacity: 0;
+  transition: opacity 220ms var(--animation-easing),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+
+.jxe-drawer[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .jxe-drawer[open]::backdrop {
+    opacity: 0;
+  }
+}

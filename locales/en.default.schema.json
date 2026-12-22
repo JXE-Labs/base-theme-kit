@@ -5,6 +5,8 @@
     "block": "Block",
     "blog": "Blog",
     "cart": "Cart",
+    "cart_drawer": "Cart drawer",
+    "cart_thresholds": "Cart thresholds",
     "collection": "Collection",
     "collections": "Collections",
     "collection_card": "Collection card",
@@ -30,13 +32,20 @@
     "secondary": "Secondary",
     "settings": "Settings",
     "sidebar": "Sidebar",
+    "sticky_atc": "Sticky add to cart",
     "theme": "Theme",
-    "typography": "Typography"
+    "trust_and_upi": "Trust and prepaid nudge",
+    "typography": "Typography",
+    "variant_picker": "Variant picker"
   },
   "labels": {
     "alignment": "Alignment",
     "background": "Background",
+    "cod_available": "Show Cash on Delivery badge",
+    "enable_upi_nudge": "Enable prepaid UPI nudge (enable only when active at checkout)",
     "foreground": "Foreground",
+    "free_gift_threshold": "Free mini threshold (₹, 0 disables)",
+    "free_shipping_threshold": "Free shipping threshold (₹)",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
     "input_corner_radius": "Input corner radius",
@@ -46,7 +55,9 @@
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
-    "show_payment_icons": "Show payment icons"
+    "show_payment_icons": "Show payment icons",
+    "upi_nudge_text": "Prepaid UPI nudge text",
+    "whatsapp_number": "WhatsApp number (digits with country code, e.g. 919876543210)"
   },
   "options": {
     "alignment": {

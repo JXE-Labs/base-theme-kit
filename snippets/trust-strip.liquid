@@ -1,0 +1,52 @@
+{% doc %}
+  Minimal reassurance bar below Add to Cart (COD, free shipping threshold, WhatsApp).
+{% enddoc %}
+
+{% assign has_shipping = false %}
+{% if settings.free_shipping_threshold and settings.free_shipping_threshold > 0 %}
+  {% assign has_shipping = true %}
+{% endif %}
+{% assign wa_digits = settings.whatsapp_number | strip | remove: '+' | remove: ' ' | remove: '-' %}
+
+{% if settings.cod_available or has_shipping or wa_digits != blank %}
+  <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-200 pt-3 text-xs text-neutral-700">
+    {% if settings.cod_available %}
+      <li class="inline-flex items-center gap-1.5">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <rect x="2" y="6" width="20" height="12" rx="2" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg>
+        <span>{{ 'trust.cod_available' | t }}</span>
+      </li>
+    {% endif %}
+
+    {% if has_shipping %}
+      {% assign threshold_amount = settings.free_shipping_threshold | times: 100 | money_without_trailing_zeros %}
+      <li class="inline-flex items-center gap-1.5">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M1 3h15v13H1z" />
+          <path d="M16 8h4l3 3v5h-7z" />
+          <circle cx="5.5" cy="18.5" r="2" />
+          <circle cx="18.5" cy="18.5" r="2" />
+        </svg>
+        <span>{{ 'trust.free_shipping_above' | t: amount: threshold_amount }}</span>
+      </li>
+    {% endif %}
+
+    {% if wa_digits != blank %}
+      <li class="inline-flex items-center gap-1.5">
+        <a
+          href="https://wa.me/{{ wa_digits }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 underline hover:text-neutral-950"
+        >
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z" />
+          </svg>
+          <span>{{ 'trust.whatsapp_help' | t }}</span>
+        </a>
+      </li>
+    {% endif %}
+  </ul>
+{% endif %}

@@ -17,7 +17,31 @@
     "checkout": "Checkout",
     "title": "Cart",
     "update": "Update",
-    "remove": "Remove"
+    "remove": "Remove",
+    "drawer": {
+      "close": "Close cart",
+      "empty": "Your cart is empty.",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "decrease_quantity": "Decrease quantity",
+      "increase_quantity": "Increase quantity",
+      "update_error": "Could not update cart. Please try again.",
+      "shipping_remaining": "Add __AMOUNT__ more for free shipping",
+      "shipping_unlocked": "Free shipping unlocked",
+      "gift_remaining": "Add __AMOUNT__ more for a free mini",
+      "gift_unlocked": "Free shipping and free mini unlocked"
+    }
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "quantity": "Quantity"
+  },
+  "trust": {
+    "cod_available": "Cash on Delivery available",
+    "free_shipping_above": "Free shipping above {{ amount }}",
+    "whatsapp_help": "Chat on WhatsApp"
   },
   "customers": {
     "login": {

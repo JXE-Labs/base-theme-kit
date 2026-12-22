@@ -1,28 +1,36 @@
 {% block 'container' %}
-  <h1>{{ collection.title }}</h1>
+  <div class="py-6 md:py-10">
+    <h1 class="mb-6 text-2xl font-semibold tracking-tight">{{ collection.title }}</h1>
 
-  <div class="collection-products">
     {% paginate collection.products by 20 %}
-      {% for product in collection.products %}
-        <div class="collection-product">
-          {% if product.featured_image %}
-            {% render 'image',
-              class: 'collection-product__image',
-              image: product.featured_image,
-              url: product.url,
-              width: 400,
-              height: 400,
-              crop: 'center'
-            %}
-          {% endif %}
-          <div class="collection-product__content">
-            <p>{{ product.title | escape | link_to: product.url }}</p>
-            <p>{{ product.price | money }}</p>
-          </div>
-        </div>
-      {% endfor %}
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        {% for product in collection.products %}
+          <article class="space-y-2">
+            {% if product.featured_image %}
+              {% render 'image',
+                class: 'aspect-[4/5] w-full overflow-hidden rounded-lg bg-neutral-100',
+                img_class: 'h-full w-full object-contain p-3',
+                image: product.featured_image,
+                url: product.url,
+                width: 600,
+                height: 750
+              %}
+            {% endif %}
+            <div class="space-y-0.5 text-sm">
+              <p class="font-medium">
+                <a class="text-inherit no-underline hover:underline" href="{{ product.url }}">
+                  {{ product.title | escape }}
+                </a>
+              </p>
+              <p class="text-neutral-600">{{ product.price | money }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
 
-      {{ paginate | default_pagination }}
+      <div class="mt-8 flex justify-center gap-3 text-sm">
+        {{ paginate | default_pagination }}
+      </div>
     {% endpaginate %}
   </div>
 {% endblock %}

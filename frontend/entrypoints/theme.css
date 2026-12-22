@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Scan only Liquid directories so Tailwind v4 never watches assets/ or loops */
+@source "../../layout/**/*.liquid";
+@source "../../templates/**/*.liquid";
+@source "../../blocks/**/*.liquid";
+@source "../../snippets/**/*.liquid";
+
+@theme inline {
+  --font-sans: var(--font-primary--family);
+  --color-surface: var(--color-background);
+  --color-ink: var(--color-foreground);
+  --radius-input: var(--style-border-radius-inputs);
+}
+
+@layer components {
+  /* Upstream Skeleton block styles (kept so index hello-world/liquid-tips keep working) */
+  .welcome {
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    background-color: #f6f6f7;
+    padding: 72px 0;
+  }
+
+  .welcome-content {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  .welcome-description {
+    max-width: 80ch;
+    line-height: 1.4;
+    margin-top: 1.5rem;
+  }
+
+  .icon {
+    width: 300px;
+  }
+
+  .highlights {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 50px;
+  }
+
+  @media (max-width: 1100px) {
+    .highlights {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .highlight {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    border-radius: 8px;
+    background-color: #eef3ff;
+    color: rgb(92, 95, 98);
+    line-height: 1.4;
+  }
+
+  .highlight > * + * {
+    margin-top: 1rem;
+  }
+
+  .highlight h3 {
+    font-size: 1rem;
+    color: rgb(32, 34, 35);
+  }
+
+  .highlight-description {
+    flex: 1 1;
+  }
+
+  @keyframes highlight-flash {
+    from {
+      background-color: #c9d9ff;
+    }
+    to {
+      background-color: transparent;
+    }
+  }
+
+  .highlight-description--flash {
+    animation: highlight-flash 0.6s ease-out;
+    border-radius: 4px;
+  }
+
+  .highlight a,
+  .welcome-content a {
+    display: flex;
+    width: fit-content;
+    background-color: rgb(250, 251, 251);
+    box-shadow: rgba(0, 0, 0, 0.2) 0px -3px 0px 0px inset, rgba(255, 255, 255, 0.9) 0px 2px 0px 0px inset;
+    border: 1px solid rgb(140, 145, 150);
+    border-radius: 4px;
+    color: rgb(92, 95, 98);
+    padding: 3px 10px 5px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .text {
+    text-align: var(--text-align);
+  }
+  .text--title {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  .text--subtitle {
+    font-size: 1.5rem;
+  }
+
+  .collections {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--collection-card-size), 100%), 1fr));
+    gap: var(--grid-gap);
+  }
+  .collections--compact {
+    --collection-card-size: 160px;
+  }
+  .collections--full {
+    --collection-card-size: 280px;
+  }
+  .collection-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  .search-results .prev,
+  .search-results .page,
+  .search-results .next {
+    grid-column: 1 / -1;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-block: 1.5rem;
+  }
+  footer a {
+    text-decoration: none;
+    color: var(--color-foreground);
+  }
+  footer .footer__links,
+  footer .footer__payment {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .image {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .image > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .image > img.h-full {
+    height: 100%;
+  }
+
+  /* Match Shopify dynamic checkout button to base theme aesthetic */
+  .shopify-payment-button__button--unbranded {
+    background-color: transparent !important;
+    color: var(--color-foreground, #111111) !important;
+    border: 1px solid var(--color-foreground, #111111) !important;
+    border-radius: var(--style-border-radius-inputs, 4px) !important;
+    font-size: 0.875rem !important;
+    font-weight: 500 !important;
+    min-height: 2.75rem !important;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .shopify-payment-button__button--unbranded:hover:not([disabled]) {
+    background-color: #f3f4f6 !important;
+  }
+
+  .shopify-payment-button__more-options {
+    font-size: 0.75rem !important;
+    color: #525252 !important;
+    margin-top: 0.5rem !important;
+  }
+
+  .template-gift-card main {
+    text-align: center;
+  }
+
+  .template-gift-card main img {
+    display: unset;
+  }
+}

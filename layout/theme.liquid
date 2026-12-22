@@ -12,14 +12,27 @@
     {% endcomment %}
     {% unless settings.type_primary_font.system? %}
       <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-
-      {% comment %} Preload the base font variant for initial page render {% endcomment %}
       {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endunless %}
 
-    {% # Load and preload the critical CSS %}
+    {% # Load and preload critical CSS, compiled Tailwind base CSS, and borrowed Horizon CSS %}
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'horizon-borrowed.css' | asset_url | stylesheet_tag }}
+
+    {% # Pre-paint header height measurement pattern borrowed from Horizon %}
+    <script>
+      window.measureHeaderHeights = (function () {
+        let measured = false;
+        return function measureHeaderHeights() {
+          if (measured) return;
+          const header = document.querySelector('#header-component');
+          if (!header) return;
+          measured = true;
+          document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+        };
+      })();
+    </script>
 
     {% # Social, title, etc. %}
     {% render 'meta-tags' %}
@@ -39,5 +52,9 @@
     {% block 'container', tag: 'div' %}
       {% block 'footer' -%}{%- endblock %}
     {% endblock %}
+
+    {% block 'cart-drawer' -%}{%- endblock %}
+
+    <script src="{{ 'jxe-theme.js' | asset_url }}" type="module"></script>
   </body>
 </html>
