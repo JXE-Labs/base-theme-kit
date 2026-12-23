@@ -16,7 +16,7 @@
       <form action="{{ routes.cart_url }}" method="post" class="space-y-6">
         <div class="divide-y divide-border border-y border-border">
           {% for item in cart.items %}
-            <div class="flex flex-wrap items-center gap-4 py-4">
+            <div class="flex gap-4 py-4">
               {% if item.image %}
                 <div class="jxe-media-frame w-20 shrink-0 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
                   {% render 'image',
@@ -29,28 +29,37 @@
                 </div>
               {% endif %}
 
-              <div class="min-w-0 flex-1 space-y-1">
-                <a href="{{ item.url }}" class="text-sm font-medium text-ink no-underline hover:underline">
-                  {{ item.product.title }}
-                </a>
-                {% unless item.variant.title == 'Default Title' %}
-                  <p class="text-xs text-muted">{{ item.variant.title }}</p>
-                {% endunless %}
-                <a href="{{ item.url_to_remove }}" class="inline-block text-xs text-muted underline hover:text-ink">
-                  {{ 'cart.remove' | t }}
-                </a>
-              </div>
+              <div class="flex min-w-0 flex-1 flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0 space-y-0.5">
+                    <a href="{{ item.url }}" class="block text-sm font-medium text-ink no-underline hover:underline">
+                      {{ item.product.title }}
+                    </a>
+                    {% unless item.variant.title == 'Default Title' %}
+                      <p class="text-xs text-muted">{{ item.variant.title }}</p>
+                    {% endunless %}
+                  </div>
+                  <span class="shrink-0 text-right text-sm font-medium tabular-nums">
+                    {{ item.final_line_price | money }}
+                  </span>
+                </div>
 
-              <div class="flex items-center gap-3">
-                <input
-                  type="number"
-                  name="updates[]"
-                  value="{{ item.quantity }}"
-                  min="0"
-                  aria-label="{{ 'cart.quantity' | t }}"
-                  class="min-h-11 w-16 rounded border border-border px-2 py-2 text-center text-sm"
-                >
-                <span class="min-w-20 text-right text-sm font-medium tabular-nums">{{ item.final_line_price | money }}</span>
+                <div class="flex items-center justify-between gap-3">
+                  <input
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    aria-label="{{ 'cart.quantity' | t }}"
+                    class="min-h-11 w-16 rounded-[var(--radius-input)] border border-border bg-surface px-2 py-2 text-center text-sm text-ink tabular-nums outline-none focus:border-ink [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  >
+                  <a
+                    href="{{ item.url_to_remove }}"
+                    class="-mr-2 inline-flex min-h-10 items-center px-2 text-xs text-muted underline hover:text-ink"
+                  >
+                    {{ 'cart.remove' | t }}
+                  </a>
+                </div>
               </div>
             </div>
           {% endfor %}
