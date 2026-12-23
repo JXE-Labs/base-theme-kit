@@ -1,16 +1,32 @@
 {% assign current_variant = product.selected_or_first_available_variant %}
 
-<div class="flex items-baseline gap-2.5 tabular-nums" {{ block.shopify_attributes }}>
-  <span data-product-price class="text-lg font-semibold text-ink">{{ current_variant.price | money }}</span>
-  <span
-    data-product-compare-price
-    class="text-sm text-muted line-through"
-    {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+<div class="space-y-1 tabular-nums" {{ block.shopify_attributes }}>
+  <div class="flex items-baseline gap-2.5">
+    <span data-product-price class="text-lg font-semibold text-ink">{{ current_variant.price | money }}</span>
+    <span
+      data-product-compare-price
+      class="text-sm text-muted line-through"
+      {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+    >
+      {% if current_variant.compare_at_price > current_variant.price %}
+        {{ current_variant.compare_at_price | money }}
+      {% endif %}
+    </span>
+  </div>
+
+  <p
+    data-product-unit-price
+    class="text-xs text-muted"
+    {% unless current_variant.unit_price_measurement %}hidden{% endunless %}
   >
-    {% if current_variant.compare_at_price > current_variant.price %}
-      {{ current_variant.compare_at_price | money }}
+    {% if current_variant.unit_price_measurement %}
+      {{ current_variant.unit_price | money }} /
+      {%- if current_variant.unit_price_measurement.reference_value != 1 -%}
+        {{ current_variant.unit_price_measurement.reference_value }}
+      {%- endif -%}
+      {{ current_variant.unit_price_measurement.reference_unit }}
     {% endif %}
-  </span>
+  </p>
 </div>
 
 {% schema %}

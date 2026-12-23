@@ -40,11 +40,7 @@
       "order_note_placeholder": "Delivery instructions or gift note...",
       "decrease_quantity": "Decrease quantity",
       "increase_quantity": "Increase quantity",
-      "update_error": "Could not update cart. Please try again.",
-      "shipping_remaining": "Add __AMOUNT__ more for free shipping",
-      "shipping_unlocked": "Free shipping unlocked",
-      "gift_remaining": "Add __AMOUNT__ more for a free mini",
-      "gift_unlocked": "Free shipping and free mini unlocked"
+      "update_error": "Could not update cart. Please try again."
     }
   },
   "collection": {
@@ -102,18 +98,7 @@
     "quantity": "Quantity",
     "decrease_quantity": "Decrease quantity",
     "increase_quantity": "Increase quantity",
-    "thumbnail_alt": "View image {{ index }}",
-    "shipping_title": "Shipping & delivery",
-    "shipping_body": "Orders are dispatched within 1–2 business days. Free shipping applies automatically once your cart crosses the store threshold.",
-    "returns_title": "Returns & exchanges",
-    "returns_body": "Damaged or incorrect items can be reported within 7 days of delivery for a quick replacement or refund.",
-    "support_title": "Need help choosing?",
-    "support_body": "Reach out using the contact or WhatsApp link above and we will help you pick the right option."
-  },
-  "trust": {
-    "cod_available": "Cash on Delivery available",
-    "free_shipping_above": "Free shipping above {{ amount }}",
-    "whatsapp_help": "Chat on WhatsApp"
+    "thumbnail_alt": "View image {{ index }}"
   },
   "collections": {
     "title": "Collections"

@@ -11,6 +11,7 @@ export function initVariantPickers() {
     const idInput = root.querySelector('[data-variant-id-input]');
     const priceEl = root.querySelector('[data-product-price]');
     const compareEl = root.querySelector('[data-product-compare-price]');
+    const unitPriceEl = root.querySelector('[data-product-unit-price]');
     const submitBtn = root.querySelector('[data-product-submit]');
     const paymentBtnWrap = root.querySelector('[data-payment-button-wrap]');
     const picker = root.querySelector('[data-variant-picker]');
@@ -25,7 +26,7 @@ export function initVariantPickers() {
     }
     if (!variants.length) return;
 
-    const moneyFormat = root.dataset.moneyFormat || '₹{{amount}}';
+    const moneyFormat = root.dataset.moneyFormat || '{{amount}}';
     const labelAdd = submitBtn?.dataset.labelAdd || 'Add to cart';
     const labelSoldOut = submitBtn?.dataset.labelSoldOut || 'Sold out';
     const labelUnavailable = submitBtn?.dataset.labelUnavailable || 'Unavailable';
@@ -99,6 +100,16 @@ export function initVariantPickers() {
         } else {
           compareEl.textContent = '';
           compareEl.hidden = true;
+        }
+      }
+
+      if (unitPriceEl) {
+        if (variant.unit_price != null && variant.unit_price_label) {
+          unitPriceEl.textContent = `${formatMoney(variant.unit_price, moneyFormat)} / ${variant.unit_price_label}`;
+          unitPriceEl.hidden = false;
+        } else {
+          unitPriceEl.textContent = '';
+          unitPriceEl.hidden = true;
         }
       }
 

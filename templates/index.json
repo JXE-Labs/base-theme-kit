@@ -21,10 +21,10 @@
     "marquee": {
       "type": "marquee",
       "blocks": {
-        "item-1": { "type": "item", "settings": { "text": "Cash on Delivery available" } },
-        "item-2": { "type": "item", "settings": { "text": "Fast dispatch across India" } },
-        "item-3": { "type": "item", "settings": { "text": "Easy 7-day support" } },
-        "item-4": { "type": "item", "settings": { "text": "Prepaid & COD checkout" } }
+        "item-1": { "type": "item", "settings": { "text": "Fast dispatch" } },
+        "item-2": { "type": "item", "settings": { "text": "Secure checkout" } },
+        "item-3": { "type": "item", "settings": { "text": "Easy returns" } },
+        "item-4": { "type": "item", "settings": { "text": "Direct support" } }
       },
       "block_order": ["item-1", "item-2", "item-3", "item-4"],
       "settings": {
@@ -45,7 +45,7 @@
           "type": "item",
           "settings": {
             "title": "Secure checkout",
-            "text": "Trusted prepaid payments and Cash on Delivery support."
+            "text": "Protected payments through your configured checkout providers."
           }
         },
         "val-3": {

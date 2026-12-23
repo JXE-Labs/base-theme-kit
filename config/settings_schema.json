@@ -248,50 +248,5 @@
         "label": "t:labels.social_share_image"
       }
     ]
-  },
-  {
-    "name": "t:general.cart_thresholds",
-    "settings": [
-      {
-        "type": "number",
-        "id": "free_shipping_threshold",
-        "label": "t:labels.free_shipping_threshold",
-        "default": 499
-      },
-      {
-        "type": "number",
-        "id": "free_gift_threshold",
-        "label": "t:labels.free_gift_threshold",
-        "default": 999
-      }
-    ]
-  },
-  {
-    "name": "t:general.trust_and_upi",
-    "settings": [
-      {
-        "type": "checkbox",
-        "id": "enable_upi_nudge",
-        "label": "t:labels.enable_upi_nudge",
-        "default": false
-      },
-      {
-        "type": "text",
-        "id": "upi_nudge_text",
-        "label": "t:labels.upi_nudge_text",
-        "default": "Pay via UPI & get ₹100 off + priority dispatch"
-      },
-      {
-        "type": "checkbox",
-        "id": "cod_available",
-        "label": "t:labels.cod_available",
-        "default": true
-      },
-      {
-        "type": "text",
-        "id": "whatsapp_number",
-        "label": "t:labels.whatsapp_number"
-      }
-    ]
   }
 ]

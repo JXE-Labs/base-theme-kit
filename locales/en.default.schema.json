@@ -9,9 +9,9 @@
     "brand_and_social": "Brand and social sharing",
     "button": "Button",
     "buy_buttons": "Buy buttons",
+    "callout": "Callout",
     "cart": "Cart",
     "cart_drawer": "Cart drawer",
-    "cart_thresholds": "Cart thresholds",
     "collection": "Collection",
     "collection_item": "Collection item",
     "collection_list": "Collection list",
@@ -27,6 +27,7 @@
     "header": "Header",
     "heading": "Heading",
     "hero": "Hero",
+    "icon_text": "Icon with text",
     "image": "Image",
     "layout": "Layout",
     "main_product": "Product information",
@@ -36,7 +37,6 @@
     "page": "Page",
     "password": "Password",
     "primary": "Primary",
-    "product_accordions": "Product accordions",
     "product_description": "Product description",
     "product_price": "Product price",
     "product_recommendations": "Product recommendations",
@@ -46,7 +46,6 @@
     "section": "Custom section",
     "spacer": "Spacer",
     "text": "Text",
-    "trust_and_upi": "Trust and prepaid nudge",
     "typography": "Typography",
     "value_item": "Value item",
     "value_strip": "Value strip",
@@ -65,7 +64,6 @@
     "button_link": "Button link",
     "button_style": "Button style",
     "card_corner_radius": "Card corner radius",
-    "cod_available": "Show Cash on Delivery badge",
     "collection": "Collection",
     "color_scheme": "Color scheme",
     "columns_desktop": "Columns on desktop",
@@ -73,18 +71,17 @@
     "customer_account_menu": "Customer account menu",
     "default_color_scheme": "Default color scheme",
     "direction": "Direction",
-    "enable_upi_nudge": "Enable prepaid UPI nudge (enable only when active at checkout)",
+    "enable_sticky_atc": "Show sticky add-to-cart bar on mobile",
     "error_color": "Error color",
     "favicon": "Favicon",
     "font_1": "Font 1",
     "font_2": "Font 2",
     "font_body": "Body and paragraphs",
     "foreground": "Foreground",
-    "free_gift_threshold": "Free mini threshold (₹, 0 disables)",
-    "free_shipping_threshold": "Free shipping threshold (₹)",
     "gap": "Gap",
     "heading": "Heading",
     "height": "Height",
+    "icon": "Icon",
     "image": "Image",
     "image_position": "Image position",
     "input_corner_radius": "Input corner radius",
@@ -102,6 +99,7 @@
     "secondary_label": "Secondary button label",
     "secondary_link": "Secondary button link",
     "show_announcement_bar": "Show announcement bar",
+    "show_order_note": "Show order note",
     "show_payment_icons": "Show payment icons",
     "show_view_all": "Show View all link",
     "size": "Size",
@@ -110,8 +108,7 @@
     "success_color": "Success color",
     "text": "Text",
     "title": "Title",
-    "upi_nudge_text": "Prepaid UPI nudge text",
-    "whatsapp_number": "WhatsApp number (digits with country code, e.g. 919876543210)"
+    "tone": "Tone"
   },
   "options": {
     "alignment": {
@@ -144,6 +141,20 @@
       "md": "Medium",
       "lg": "Large",
       "xl": "Extra large"
+    },
+    "tone": {
+      "neutral": "Neutral",
+      "success": "Success",
+      "accent": "Accent"
+    },
+    "icon": {
+      "none": "None",
+      "truck": "Truck",
+      "shield": "Shield",
+      "chat": "Chat",
+      "refresh": "Returns",
+      "sparkles": "Sparkles",
+      "card": "Card"
     }
   }
 }

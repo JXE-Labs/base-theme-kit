@@ -1,0 +1,64 @@
+{% doc %}
+  Generic composable notice block for offers, dispatch notes, or announcements.
+  Renders nothing when text is blank. Compatible with Dynamic Sources.
+{% enddoc %}
+
+{% if block.settings.text != blank %}
+  {% liquid
+    case block.settings.tone
+      when 'success'
+        assign tone_classes = 'border-success/25 bg-success-bg text-success'
+      when 'accent'
+        assign tone_classes = 'border-ink/15 bg-accent text-accent-ink'
+      else
+        assign tone_classes = 'border-border bg-surface-subtle text-ink'
+    endcase
+  %}
+
+  <div
+    class="rounded-[var(--radius-input)] border px-3 py-2 text-xs font-medium {{ tone_classes }}"
+    {{ block.shopify_attributes }}
+  >
+    {% if block.settings.link != blank %}
+      <a href="{{ block.settings.link }}" class="text-inherit underline hover:opacity-85">
+        {{ block.settings.text }}
+      </a>
+    {% else %}
+      {{ block.settings.text }}
+    {% endif %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:general.callout",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "t:labels.tone",
+      "options": [
+        { "value": "neutral", "label": "t:options.tone.neutral" },
+        { "value": "success", "label": "t:options.tone.success" },
+        { "value": "accent", "label": "t:options.tone.accent" }
+      ],
+      "default": "neutral"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:labels.link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.callout"
+    }
+  ]
+}
+{% endschema %}

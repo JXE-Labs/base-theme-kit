@@ -23,7 +23,7 @@ shopify theme dev --store <store-name>.myshopify.com
 layout/       Page wrappers (theme.liquid, password.liquid)
 sections/     Drag-and-drop merchandising + main-* page sections + header/footer groups
 blocks/       Public @theme reusable blocks
-snippets/     Internal Liquid utilities (css-variables, image, product-card, trust-strip, drawers)
+snippets/     Internal Liquid utilities (css-variables, image, product-card, meta-tags, drawers, sticky-atc)
 templates/    Online Store 2.0 JSON compositions (gift_card.liquid stays .liquid)
 frontend/     Vite 8 + Tailwind v4 source (ignored on Shopify upload)
 assets/       Compiled base.css, jxe-theme.js, and static SVGs

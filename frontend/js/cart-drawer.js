@@ -9,7 +9,7 @@ function el(tag, className, text) {
 
 /**
  * Native <dialog> slide-out Cart Drawer backed by Shopify's standard
- * /cart.js, /cart/add.js, and /cart/change.js endpoints (zero sections/).
+ * /cart.js, /cart/add.js, /cart/change.js, and /cart/update.js endpoints.
  */
 export function initCartDrawer() {
   const drawer = document.querySelector('#jxe-cart-drawer');
@@ -19,9 +19,7 @@ export function initCartDrawer() {
   const cartAddUrl = drawer.dataset.cartAddUrl || '/cart/add.js';
   const cartChangeUrl = drawer.dataset.cartChangeUrl || '/cart/change.js';
   const cartUpdateUrl = drawer.dataset.cartUpdateUrl || '/cart/update.js';
-  const shippingThreshold = Number(drawer.dataset.shippingThreshold) || 0;
-  const giftThreshold = Number(drawer.dataset.giftThreshold) || 0;
-  const moneyFormat = drawer.dataset.moneyFormat || '₹{{amount}}';
+  const moneyFormat = drawer.dataset.moneyFormat || '{{amount}}';
 
   const itemsEl = drawer.querySelector('[data-cart-items]');
   const emptyEl = drawer.querySelector('[data-cart-empty]');
@@ -31,14 +29,7 @@ export function initCartDrawer() {
   const noteEl = drawer.querySelector('[data-cart-note]');
   const drawerCountEl = drawer.querySelector('[data-cart-drawer-count]');
   const errorEl = drawer.querySelector('[data-cart-error]');
-  const progressTextEl = drawer.querySelector('[data-cart-progress-text]');
-  const progressBarEl = drawer.querySelector('[data-cart-progress-bar]');
-  const progressWrapEl = drawer.querySelector('[data-cart-progress]');
 
-  const msgShippingRemaining = drawer.dataset.msgShippingRemaining || 'Add __AMOUNT__ more for free shipping';
-  const msgShippingUnlocked = drawer.dataset.msgShippingUnlocked || 'Free shipping unlocked';
-  const msgGiftRemaining = drawer.dataset.msgGiftRemaining || 'Add __AMOUNT__ more for a free mini';
-  const msgGiftUnlocked = drawer.dataset.msgGiftUnlocked || 'Free shipping and free mini unlocked';
   const msgRemove = drawer.dataset.msgRemove || 'Remove';
   const msgDecrease = drawer.dataset.msgDecrease || 'Decrease quantity';
   const msgIncrease = drawer.dataset.msgIncrease || 'Increase quantity';
@@ -59,36 +50,6 @@ export function initCartDrawer() {
     });
     if (drawerCountEl) {
       drawerCountEl.textContent = String(itemCount);
-    }
-  }
-
-  function updateProgress(totalPriceCents) {
-    if (!progressWrapEl || !progressTextEl || !progressBarEl) return;
-
-    const totalRupees = totalPriceCents / 100;
-    const hasShipping = shippingThreshold > 0;
-    const hasGift = giftThreshold > 0 && giftThreshold > shippingThreshold;
-
-    if (!hasShipping && !hasGift) {
-      progressWrapEl.hidden = true;
-      return;
-    }
-
-    progressWrapEl.hidden = false;
-    const maxTarget = hasGift ? giftThreshold : shippingThreshold;
-    const pct = Math.min(100, Math.max(0, (totalRupees / maxTarget) * 100));
-    progressBarEl.style.width = `${pct}%`;
-
-    if (hasShipping && totalRupees < shippingThreshold) {
-      const rem = formatMoney(Math.ceil((shippingThreshold - totalRupees) * 100), moneyFormat);
-      progressTextEl.textContent = msgShippingRemaining.replace('__AMOUNT__', rem);
-    } else if (hasGift && totalRupees < giftThreshold) {
-      const rem = formatMoney(Math.ceil((giftThreshold - totalRupees) * 100), moneyFormat);
-      progressTextEl.textContent = msgGiftRemaining.replace('__AMOUNT__', rem);
-    } else if (hasGift) {
-      progressTextEl.textContent = msgGiftUnlocked;
-    } else {
-      progressTextEl.textContent = msgShippingUnlocked;
     }
   }
 
@@ -152,7 +113,6 @@ export function initCartDrawer() {
 
   function render(cart) {
     updateHeaderBadges(cart.item_count);
-    updateProgress(cart.total_price);
 
     if (subtotalEl) {
       subtotalEl.textContent = formatMoney(cart.total_price, moneyFormat);

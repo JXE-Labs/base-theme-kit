@@ -7,13 +7,7 @@
   data-cart-add-url="{{ routes.cart_add_url }}.js"
   data-cart-change-url="{{ routes.cart_change_url }}.js"
   data-cart-update-url="{{ routes.cart_update_url }}.js"
-  data-shipping-threshold="{{ settings.free_shipping_threshold | default: 0 }}"
-  data-gift-threshold="{{ settings.free_gift_threshold | default: 0 }}"
   data-money-format="{{ shop.money_format | escape }}"
-  data-msg-shipping-remaining="{{ 'cart.drawer.shipping_remaining' | t | escape }}"
-  data-msg-shipping-unlocked="{{ 'cart.drawer.shipping_unlocked' | t | escape }}"
-  data-msg-gift-remaining="{{ 'cart.drawer.gift_remaining' | t | escape }}"
-  data-msg-gift-unlocked="{{ 'cart.drawer.gift_unlocked' | t | escape }}"
   data-msg-remove="{{ 'cart.remove' | t | escape }}"
   data-msg-decrease="{{ 'cart.drawer.decrease_quantity' | t | escape }}"
   data-msg-increase="{{ 'cart.drawer.increase_quantity' | t | escape }}"
@@ -32,17 +26,6 @@
     >
       &times;
     </button>
-  </div>
-
-  <div
-    data-cart-progress
-    class="border-b border-border bg-surface-subtle px-4 py-3"
-    {% if settings.free_shipping_threshold == 0 and settings.free_gift_threshold == 0 %}hidden{% endif %}
-  >
-    <p data-cart-progress-text aria-live="polite" class="mb-2 text-xs font-medium text-ink"></p>
-    <div class="h-1.5 w-full overflow-hidden rounded-full bg-border">
-      <div data-cart-progress-bar class="h-full w-0 rounded-full bg-accent transition-[width] duration-200 motion-reduce:transition-none"></div>
-    </div>
   </div>
 
   <p data-cart-error role="alert" hidden class="mx-4 mt-3 rounded-[var(--radius-input)] border border-error/25 bg-error-bg px-3 py-2 text-xs text-error"></p>
@@ -70,26 +53,24 @@
     class="space-y-3 border-t border-border bg-surface p-4"
     {% if cart.item_count == 0 %}hidden{% endif %}
   >
-    {% if settings.enable_upi_nudge and settings.upi_nudge_text != blank %}
-      <p class="rounded-[var(--radius-input)] border border-success/25 bg-success-bg px-3 py-2 text-xs font-medium text-success">
-        {{ settings.upi_nudge_text }}
-      </p>
-    {% endif %}
+    {% content_for 'blocks' %}
 
-    <details class="group text-xs">
-      <summary class="flex min-h-9 cursor-pointer list-none items-center justify-between font-medium text-muted hover:text-ink">
-        <span>{{ 'cart.drawer.order_note' | t }}</span>
-        <span class="transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
-      </summary>
-      <textarea
-        data-cart-note
-        name="note"
-        rows="2"
-        aria-label="{{ 'cart.drawer.order_note' | t }}"
-        placeholder="{{ 'cart.drawer.order_note_placeholder' | t }}"
-        class="mt-2 w-full rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-xs text-ink outline-none focus:border-ink"
-      >{{ cart.note }}</textarea>
-    </details>
+    {% if section.settings.show_order_note %}
+      <details class="group text-xs">
+        <summary class="flex min-h-9 cursor-pointer list-none items-center justify-between font-medium text-muted hover:text-ink">
+          <span>{{ 'cart.drawer.order_note' | t }}</span>
+          <span class="transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+        </summary>
+        <textarea
+          data-cart-note
+          name="note"
+          rows="2"
+          aria-label="{{ 'cart.drawer.order_note' | t }}"
+          placeholder="{{ 'cart.drawer.order_note_placeholder' | t }}"
+          class="mt-2 w-full rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-xs text-ink outline-none focus:border-ink"
+        >{{ cart.note }}</textarea>
+      </details>
+    {% endif %}
 
     <div data-cart-discounts {% if cart.total_discount == 0 %}hidden{% endif %} class="space-y-1 text-xs text-success"></div>
 
@@ -113,6 +94,14 @@
 {% schema %}
 {
   "name": "t:general.cart_drawer",
-  "settings": []
+  "blocks": [{ "type": "@theme" }, { "type": "@app" }],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_order_note",
+      "label": "t:labels.show_order_note",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

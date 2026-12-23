@@ -1,4 +1,4 @@
-# JXE Base v0.3.1 — Agent Guide (Online Store 2.0)
+# JXE Base v0.4.0 — Agent Guide (Online Store 2.0)
 
 Lean, feature-rich Online Store 2.0 Shopify base theme used as the foundation for JXE Labs
 D2C templates. Uses `sections/`, `templates/*.json`, `@theme` Theme Blocks,
@@ -7,13 +7,14 @@ D2C templates. Uses `sections/`, `templates/*.json`, `@theme` Theme Blocks,
 ## Architecture
 
 ```
-layout/theme.liquid      → {% sections 'header-group' %} + <main> + {% sections 'footer-group' %} + cart-drawer + menu/search snippets
+layout/theme.liquid      → {% sections 'header-group' %} + <main> + {% sections 'footer-group' %} + {% sections 'overlay-group' %}
 sections/header-group.json  → announcement-bar + header
 sections/footer-group.json  → footer
+sections/overlay-group.json → cart-drawer (accepts @theme and @app blocks)
 sections/*.liquid        → drag-and-drop merchandising + main-* page sections (all with presets where addable)
 sections/_blocks.liquid  → Sidekick AI-generated block wrapper
-blocks/*.liquid          → public @theme reusable blocks (zero _*.liquid micro-wrapper bloat)
-snippets/*.liquid        → internal Liquid utilities (css-variables, image, product-card, trust-strip, mobile-menu, search-drawer, sticky-atc)
+blocks/*.liquid          → public @theme reusable blocks (callout, icon-text, group, accordion-row, buy-buttons, etc.)
+snippets/*.liquid        → internal Liquid utilities (css-variables, image, product-card, meta-tags, mobile-menu, search-drawer, sticky-atc)
 templates/*.json         → Online Store 2.0 page compositions (gift_card.liquid stays .liquid)
 frontend/                → Vite 8 + Tailwind v4 source (ignored on upload)
 assets/                  → single compiled base.css + jxe-theme.js, SVGs
@@ -21,9 +22,10 @@ assets/                  → single compiled base.css + jxe-theme.js, SVGs
 
 ## Non-negotiable conventions
 
+- **Zero business logic or regional defaults:** Never add merchant business rules (shipping thresholds, gift tiers, COD toggles, UPI nudges, WhatsApp numbers, currency symbols) to `config/settings_schema.json` or base templates. Keep Shopify Admin as source of truth, expose generic composable blocks (`callout`, `icon-text`, `accordion-row`, `@app`), and put vertical/regional copy only in template presets.
 - **Online Store 2.0 drag-and-drop:** Every page template (except `gift_card.liquid`) is a `templates/*.json`. Merchandising sections carry `presets` so merchants can add/reorder them in Theme Editor.
 - **Keep `blocks/` lean and public:** Add reusable `@theme` blocks in `blocks/`; do not create private `_*.liquid` micro-wrappers unless nesting genuinely requires one.
-- **Enable `@app` slots:** `main-product`, `main-collection`, `main-cart`, `main-page`, `section`, `hero`, and `footer` accept `@app` blocks for reviews, checkout, and WhatsApp widgets.
+- **Enable `@app` slots:** `main-product`, `main-collection`, `main-cart`, `main-page`, `section`, `hero`, `footer`, and `cart-drawer` accept `@app` blocks for reviews, checkout, upsells, and support widgets.
 - **All CSS/JS through Vite 8:** Source lives in `frontend/entrypoints/` and `frontend/js/`. Compile to `assets/base.css` and `assets/jxe-theme.js` (`bun run build` / `bun run dev`). Load assets with native Shopify `asset_url` tags.
 - **Reset stays inside `@layer base`:** Never add unlayered `* { margin: 0 }` rules — they override Tailwind v4 `@layer utilities`.
 - **Naming:** Skip BEM on Tailwind markup. Use the `jxe-` prefix strictly for JS DOM IDs, custom events (`jxe:variant-change`), compiled bundle (`jxe-theme.js`), and non-Tailwind CSS classes (`.jxe-drawer`, `.jxe-marquee`).

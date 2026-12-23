@@ -63,15 +63,6 @@
       </div>
     </div>
   {% endform %}
-
-  {% if settings.enable_upi_nudge and settings.upi_nudge_text != blank %}
-    <p class="rounded border border-success/25 bg-success-bg px-3 py-2 text-xs font-medium text-success">
-      {{ settings.upi_nudge_text }}
-    </p>
-  {% endif %}
-
-  {% render 'trust-strip' %}
-  {% render 'sticky-atc', product: product %}
 </div>
 
 {% schema %}

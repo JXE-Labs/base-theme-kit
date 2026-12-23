@@ -2,13 +2,29 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "settings": {
+        "enable_sticky_atc": true
+      },
       "blocks": {
         "title": { "type": "product-title" },
         "price": { "type": "product-price" },
         "variant-picker": { "type": "variant-picker" },
         "buy-buttons": { "type": "buy-buttons" },
         "description": { "type": "product-description" },
-        "accordions": { "type": "product-accordions" }
+        "shipping-row": {
+          "type": "accordion-row",
+          "settings": {
+            "title": "Shipping & delivery",
+            "content": "<p>Add your dispatch timeline and shipping policy here.</p>"
+          }
+        },
+        "returns-row": {
+          "type": "accordion-row",
+          "settings": {
+            "title": "Returns & exchanges",
+            "content": "<p>Add your return window and exchange process here.</p>"
+          }
+        }
       },
       "block_order": [
         "title",
@@ -16,7 +32,8 @@
         "variant-picker",
         "buy-buttons",
         "description",
-        "accordions"
+        "shipping-row",
+        "returns-row"
       ]
     },
     "recommendations": {

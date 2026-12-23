@@ -21,7 +21,7 @@ export function initSearchDrawer() {
 
   const suggestUrl = drawer.dataset.suggestUrl || '/search/suggest.json';
   const searchUrl = drawer.dataset.searchUrl || '/search';
-  const moneyFormat = drawer.dataset.moneyFormat || '₹{{amount}}';
+  const moneyFormat = drawer.dataset.moneyFormat || '{{amount}}';
   const labelProducts = drawer.dataset.labelProducts || 'Products';
   const labelCollections = drawer.dataset.labelCollections || 'Collections';
   const labelEmpty = drawer.dataset.labelEmpty || 'No matching products found.';

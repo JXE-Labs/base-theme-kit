@@ -1,0 +1,15 @@
+{
+  "type": "custom.overlay",
+  "name": "Overlay group",
+  "sections": {
+    "cart-drawer": {
+      "type": "cart-drawer",
+      "settings": {
+        "show_order_note": true
+      }
+    }
+  },
+  "order": [
+    "cart-drawer"
+  ]
+}
