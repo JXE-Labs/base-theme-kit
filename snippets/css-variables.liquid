@@ -38,6 +38,8 @@
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
     --radius-button: {{ settings.button_corner_radius | default: 4 }}px;
     --radius-card: {{ settings.card_corner_radius | default: 8 }}px;
+    --image-ratio: {{ settings.image_ratio | default: '4 / 5' }};
+    --image-fit: {{ settings.image_fit | default: 'cover' }};
 
     --color-background: {{ default_scheme.settings.background | default: '#ffffff' }};
     --color-foreground: {{ default_scheme.settings.text | default: '#171717' }};

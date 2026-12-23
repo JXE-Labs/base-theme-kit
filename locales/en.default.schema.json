@@ -36,6 +36,7 @@
     "main_product": "Product information",
     "marquee": "Marquee ticker",
     "marquee_item": "Ticker item",
+    "media": "Media",
     "media_with_content": "Media with content",
     "page": "Page",
     "password": "Password",
@@ -85,7 +86,9 @@
     "height": "Height",
     "icon": "Icon",
     "image": "Image",
+    "image_fit": "Image fit",
     "image_position": "Image position",
+    "image_ratio": "Image ratio",
     "input_corner_radius": "Input corner radius",
     "limit": "Limit",
     "link": "Link",
@@ -137,9 +140,18 @@
       "font_1": "Font 1",
       "font_2": "Font 2"
     },
+    "image_fit": {
+      "cover": "Fill (cover)",
+      "contain": "Fit (contain)"
+    },
     "image_position": {
       "left": "Left",
       "right": "Right"
+    },
+    "image_ratio": {
+      "portrait": "Portrait (4:5)",
+      "square": "Square (1:1)",
+      "landscape": "Landscape (4:3)"
     },
     "page_width": {
       "narrow": "Narrow",

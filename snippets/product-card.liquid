@@ -16,15 +16,14 @@
 %}
 
 <article class="group flex h-full flex-col gap-2.5">
-  <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle transition-colors duration-200 group-hover:border-ink/40">
+  <div class="jxe-media-frame relative w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle transition-colors duration-200 group-hover:border-ink/40">
     {% if product.featured_image %}
       {% render 'image',
         class: 'h-full w-full',
-        img_class: 'h-full w-full object-cover brightness-[0.96] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+        img_class: 'jxe-media-img h-full w-full brightness-[0.96] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
         image: product.featured_image,
         url: product.url,
         width: 720,
-        height: 900,
         widths: '360, 480, 640, 800',
         sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
         loading: 'lazy',

@@ -273,6 +273,31 @@
         "unit": "px",
         "label": "t:labels.card_corner_radius",
         "default": 8
+      },
+      {
+        "type": "header",
+        "content": "t:general.media"
+      },
+      {
+        "type": "select",
+        "id": "image_ratio",
+        "label": "t:labels.image_ratio",
+        "options": [
+          { "value": "4 / 5", "label": "t:options.image_ratio.portrait" },
+          { "value": "1 / 1", "label": "t:options.image_ratio.square" },
+          { "value": "4 / 3", "label": "t:options.image_ratio.landscape" }
+        ],
+        "default": "4 / 5"
+      },
+      {
+        "type": "select",
+        "id": "image_fit",
+        "label": "t:labels.image_fit",
+        "options": [
+          { "value": "cover", "label": "t:options.image_fit.cover" },
+          { "value": "contain", "label": "t:options.image_fit.contain" }
+        ],
+        "default": "cover"
       }
     ]
   },

@@ -17,14 +17,13 @@
               class="group flex flex-col gap-2 text-inherit no-underline"
               {{ block.shopify_attributes }}
             >
-              <div class="aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle transition-colors duration-200 group-hover:border-ink/40">
+              <div class="jxe-media-frame w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle transition-colors duration-200 group-hover:border-ink/40">
                 {% if col.featured_image %}
                   {% render 'image',
                     class: 'h-full w-full',
-                    img_class: 'h-full w-full object-cover brightness-[0.96] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+                    img_class: 'jxe-media-img h-full w-full brightness-[0.96] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
                     image: col.featured_image,
-                    width: 640,
-                    height: 800
+                    width: 720
                   %}
                 {% endif %}
               </div>
@@ -35,14 +34,13 @@
       {% else %}
         {% for col in collections limit: 4 %}
           <a href="{{ col.url }}" class="group flex flex-col gap-2 text-inherit no-underline">
-            <div class="aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle transition-colors duration-200 group-hover:border-ink/40">
+            <div class="jxe-media-frame w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle transition-colors duration-200 group-hover:border-ink/40">
               {% if col.featured_image %}
                 {% render 'image',
                   class: 'h-full w-full',
-                  img_class: 'h-full w-full object-cover brightness-[0.96] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+                  img_class: 'jxe-media-img h-full w-full brightness-[0.96] transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
                   image: col.featured_image,
-                  width: 640,
-                  height: 800
+                  width: 720
                 %}
               {% endif %}
             </div>

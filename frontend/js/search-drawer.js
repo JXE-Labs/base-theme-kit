@@ -54,12 +54,12 @@ export function initSearchDrawer() {
 
     if (products.length) {
       frag.append(el('p', 'mb-2 text-xs font-semibold uppercase tracking-wide text-muted', labelProducts));
-      const list = el('div', 'divide-y divide-neutral-200');
+      const list = el('div', 'divide-y divide-border');
       products.forEach((prod) => {
         const row = el('a', 'flex items-center gap-3 py-2.5 text-inherit no-underline hover:bg-surface-subtle');
         row.href = prod.url;
         if (prod.image) {
-          const img = el('img', 'h-14 w-12 shrink-0 rounded bg-surface-subtle object-contain p-1');
+          const img = el('img', 'jxe-media-frame jxe-media-img w-12 shrink-0 rounded-[var(--radius-card)] border border-border bg-surface-subtle brightness-[0.96]');
           img.src = prod.image;
           img.alt = prod.title || '';
           img.loading = 'lazy';

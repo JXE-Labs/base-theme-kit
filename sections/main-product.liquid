@@ -24,11 +24,11 @@
         {% if main_image %}
           <div
             data-gallery-main
-            class="aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle"
+            class="jxe-media-frame w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle"
           >
             {% render 'image',
               class: 'h-full w-full',
-              img_class: 'h-full w-full object-cover brightness-[0.96]',
+              img_class: 'jxe-media-img h-full w-full brightness-[0.96]',
               image: main_image,
               width: 1000,
               widths: '400, 600, 800, 1000',
@@ -49,15 +49,15 @@
                 data-alt="{{ image.alt | default: product.title | escape }}"
                 aria-label="{{ 'product.thumbnail_alt' | t: index: forloop.index }}"
                 aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
-                class="h-20 w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-card)] border bg-surface-subtle transition-colors duration-150 aria-[current=false]:hover:border-ink/40 {% if forloop.first %}border-ink{% else %}border-border{% endif %}"
+                class="jxe-media-frame w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-card)] border bg-surface-subtle transition-colors duration-150 aria-[current=false]:hover:border-ink/40 {% if forloop.first %}border-ink{% else %}border-border{% endif %}"
               >
                 <img
-                  src="{{ image | image_url: width: 160, height: 200 }}"
+                  src="{{ image | image_url: width: 160 }}"
                   alt="{{ image.alt | default: product.title | escape }}"
                   width="64"
                   height="80"
                   loading="lazy"
-                  class="h-full w-full object-cover brightness-[0.96]"
+                  class="jxe-media-img h-full w-full brightness-[0.96]"
                 >
               </button>
             {% endfor %}

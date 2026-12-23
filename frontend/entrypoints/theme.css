@@ -197,6 +197,14 @@
     height: 100%;
   }
 
+  .jxe-media-frame {
+    aspect-ratio: var(--image-ratio, 4 / 5);
+  }
+
+  .jxe-media-img {
+    object-fit: var(--image-fit, cover);
+  }
+
   /* Variant picker (consolidated from Horizon; consumes css-variables.liquid tokens directly) */
   .variant-picker,
   .variant-picker__form {

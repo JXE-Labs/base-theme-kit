@@ -57,9 +57,9 @@ export function initCartDrawer() {
     const row = el('div', 'flex gap-3 border-b border-border py-3');
 
     if (item.image) {
-      const link = el('a', 'block h-20 w-16 shrink-0 overflow-hidden rounded-[var(--radius-card)] bg-surface-subtle');
+      const link = el('a', 'jxe-media-frame block w-16 shrink-0 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle');
       link.href = item.url;
-      const img = el('img', 'h-full w-full object-contain p-1');
+      const img = el('img', 'jxe-media-img h-full w-full brightness-[0.96]');
       img.src = item.image;
       img.alt = item.product_title || '';
       img.loading = 'lazy';

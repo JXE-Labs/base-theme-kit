@@ -18,13 +18,13 @@
           {% for item in cart.items %}
             <div class="flex flex-wrap items-center gap-4 py-4">
               {% if item.image %}
-                <div class="h-24 w-20 shrink-0 overflow-hidden rounded bg-surface-subtle">
+                <div class="jxe-media-frame w-20 shrink-0 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle">
                   {% render 'image',
                     class: 'h-full w-full',
-                    img_class: 'h-full w-full object-contain p-1.5',
+                    img_class: 'jxe-media-img h-full w-full brightness-[0.96]',
                     image: item.image,
                     url: item.url,
-                    width: 160
+                    width: 240
                   %}
                 </div>
               {% endif %}
