@@ -16,7 +16,7 @@ blocks/*.liquid          → public @theme reusable blocks (zero _*.liquid micro
 snippets/*.liquid        → internal Liquid utilities (css-variables, image, product-card, trust-strip, mobile-menu, search-drawer, sticky-atc)
 templates/*.json         → Online Store 2.0 page compositions (gift_card.liquid stays .liquid)
 frontend/                → Vite 8 + Tailwind v4 source (ignored on upload)
-assets/                  → compiled base.css + jxe-theme.js, critical.css, horizon-borrowed.css, SVGs
+assets/                  → single compiled base.css + jxe-theme.js, SVGs
 ```
 
 ## Non-negotiable conventions

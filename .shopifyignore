@@ -5,3 +5,7 @@ package.json
 bun.lock
 bun.lockb
 node_modules/*
+release-please-config.json
+.release-please-manifest.json
+.github/*
+CHANGELOG.md

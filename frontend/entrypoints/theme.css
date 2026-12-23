@@ -29,17 +29,74 @@
 }
 
 @layer base {
-  ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-foreground);
+  /* Reset inside @layer base so Tailwind v4 @layer utilities always win */
+  * {
+    box-sizing: border-box;
+    margin: 0;
   }
 
   :root {
     caret-color: var(--color-foreground);
   }
 
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
   body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-height: 100svh;
     font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  html:has(dialog[scroll-lock][open], details[scroll-lock][open]) {
+    overflow: hidden;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    border-radius: var(--style-border-radius-inputs);
+  }
+
+  select,
+  dialog {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  p:empty {
+    display: none;
   }
 
   h1 { font-family: var(--font-h1); }
@@ -79,6 +136,30 @@
 }
 
 @layer components {
+  /* Centered page container grid (supports .full-width children) */
+  .block-container {
+    --content-width: min(
+      calc(var(--page-width) - var(--page-margin) * 2),
+      calc(100% - var(--page-margin) * 2)
+    );
+    --content-margin: minmax(var(--page-margin), 1fr);
+    --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--content-grid);
+    text-align: var(--text-align, left);
+    width: 100%;
+  }
+
+  .block-container > * {
+    grid-column: 2;
+  }
+
+  .block-container > .full-width {
+    grid-column: 1 / -1;
+  }
+
   .image {
     display: block;
     position: relative;
@@ -94,6 +175,200 @@
 
   .image > img.h-full {
     height: 100%;
+  }
+
+  /* Variant picker (consolidated from Horizon; consumes css-variables.liquid tokens directly) */
+  .variant-picker,
+  .variant-picker__form {
+    width: 100%;
+  }
+
+  .variant-option + .variant-option {
+    margin-top: 1rem;
+  }
+
+  .variant-option--buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .variant-option--buttons legend {
+    padding: 0;
+    margin-block-end: 0.5rem;
+    color: var(--color-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .variant-option__button-label {
+    cursor: pointer;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    overflow: clip;
+    contain: paint;
+    min-height: 2.75rem;
+    min-width: fit-content;
+    white-space: nowrap;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 0.875rem;
+    transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      border-color 150ms cubic-bezier(0.2, 0, 0, 1),
+      color 150ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .variant-option__button-label:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-muted);
+  }
+
+  .variant-option__button-label:has(:focus-visible) {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 2px;
+  }
+
+  .variant-option__button-label:has(:checked) {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  .variant-option__button-label:has([data-option-available='false']) {
+    color: color-mix(in srgb, var(--color-foreground) 55%, transparent);
+    text-decoration: line-through;
+  }
+
+  .variant-option__button-label:has([data-option-available='false']):has(:checked) {
+    background-color: var(--color-accent);
+    color: color-mix(in srgb, var(--color-accent-foreground) 65%, transparent);
+  }
+
+  .variant-option__button-label input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .variant-option__button-label__text {
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Native <dialog> slide-out drawers (directional easing + reduced-motion fade) */
+  .jxe-drawer {
+    --drawer-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --drawer-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+    --drawer-enter-duration: 280ms;
+    --drawer-exit-duration: 180ms;
+
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--color-border);
+    width: min(100vw, 26rem);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    transform: translateX(100%);
+    transition: transform var(--drawer-exit-duration) var(--drawer-ease-exit),
+      overlay var(--drawer-exit-duration) allow-discrete,
+      display var(--drawer-exit-duration) allow-discrete;
+  }
+
+  .jxe-drawer[open] {
+    display: flex;
+    flex-direction: column;
+    transform: translateX(0);
+    transition: transform var(--drawer-enter-duration) var(--drawer-ease-enter),
+      overlay var(--drawer-enter-duration) allow-discrete,
+      display var(--drawer-enter-duration) allow-discrete;
+  }
+
+  @starting-style {
+    .jxe-drawer[open] {
+      transform: translateX(100%);
+    }
+  }
+
+  .jxe-drawer::backdrop {
+    background-color: rgb(0 0 0 / 0.45);
+    opacity: 0;
+    transition: opacity var(--drawer-exit-duration) var(--drawer-ease-exit),
+      overlay var(--drawer-exit-duration) allow-discrete,
+      display var(--drawer-exit-duration) allow-discrete;
+  }
+
+  .jxe-drawer[open]::backdrop {
+    opacity: 1;
+    transition: opacity var(--drawer-enter-duration) var(--drawer-ease-enter),
+      overlay var(--drawer-enter-duration) allow-discrete,
+      display var(--drawer-enter-duration) allow-discrete;
+  }
+
+  @starting-style {
+    .jxe-drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .jxe-drawer--left {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    border-inline-start: 0;
+    border-inline-end: 1px solid var(--color-border);
+    transform: translateX(-100%);
+  }
+
+  @starting-style {
+    .jxe-drawer--left[open] {
+      transform: translateX(-100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jxe-drawer,
+    .jxe-drawer--left {
+      transform: none;
+      opacity: 0;
+      transition: opacity 150ms ease,
+        overlay 150ms allow-discrete,
+        display 150ms allow-discrete;
+    }
+
+    .jxe-drawer[open],
+    .jxe-drawer--left[open] {
+      transform: none;
+      opacity: 1;
+    }
+
+    @starting-style {
+      .jxe-drawer[open],
+      .jxe-drawer--left[open] {
+        transform: none;
+        opacity: 0;
+      }
+    }
   }
 
   /* Match Shopify dynamic checkout button to base theme tokens */
