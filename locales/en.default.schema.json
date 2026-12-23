@@ -95,6 +95,7 @@
     "on_accent": "Text on accent",
     "on_primary": "Text on primary",
     "on_secondary": "Text on secondary",
+    "override_color_scheme": "Override default color scheme",
     "padding_bottom": "Padding bottom",
     "padding_top": "Padding top",
     "page_margin": "Page margin",

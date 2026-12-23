@@ -1,5 +1,5 @@
 <section
-  class="block-container color-{{ section.settings.color_scheme }}"
+  class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}"
   data-recommendations-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}"
 >
   <div
@@ -30,10 +30,17 @@
   "name": "t:general.product_recommendations",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
-      "default": "scheme-1"
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
     },
     {
       "type": "text",

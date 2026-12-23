@@ -5,6 +5,7 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "settings": {
+        "override_color_scheme": true,
         "color_scheme": "scheme-2",
         "show": true,
         "text": "Store announcement"

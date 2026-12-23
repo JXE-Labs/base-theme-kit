@@ -1,4 +1,4 @@
-<section class="block-container">
+<section class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <div class="py-6 md:py-10">
     <h1 class="mb-6 text-2xl font-semibold tracking-tight md:text-3xl">{{ 'collections.title' | t }}</h1>
 
@@ -9,7 +9,7 @@
             {% if collection.featured_image %}
               {% render 'image',
                 class: 'h-full w-full',
-                img_class: 'h-full w-full object-contain p-3 mix-blend-multiply transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
+                img_class: 'h-full w-full object-contain p-3 transition-transform duration-300 motion-reduce:transition-none group-hover:scale-[1.03] motion-reduce:group-hover:scale-100',
                 image: collection.featured_image,
                 width: 600,
                 height: 600
@@ -31,6 +31,20 @@
 {% schema %}
 {
   "name": "t:general.collections",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
+    }
+  ]
 }
 {% endschema %}

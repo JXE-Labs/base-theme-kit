@@ -1,7 +1,7 @@
 {% comment %}
   Wrapper section for Shopify Sidekick AI-generated Theme Blocks.
 {% endcomment %}
-<div class="block-container">
+<div class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <div
     class="jxe-section-pad space-y-4"
     style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
@@ -15,6 +15,19 @@
   "name": "t:general.custom_section",
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
+    },
     {
       "type": "range",
       "id": "padding_top",

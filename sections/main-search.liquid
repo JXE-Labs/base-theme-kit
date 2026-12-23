@@ -1,4 +1,4 @@
-<section class="block-container">
+<section class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <div class="space-y-6 py-8 md:py-12">
     <h1 class="text-2xl font-semibold tracking-tight md:text-3xl">{{ 'search.title' | t }}</h1>
 
@@ -57,6 +57,20 @@
 {% schema %}
 {
   "name": "t:general.search",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
+    }
+  ]
 }
 {% endschema %}

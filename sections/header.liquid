@@ -1,4 +1,4 @@
-<div class="block-container color-{{ section.settings.color_scheme }} border-b border-border">
+<div class="block-container {% if section.settings.override_color_scheme %}color-{{ section.settings.color_scheme }} {% endif %}border-b border-border">
   <header
     id="header-component"
     class="flex h-16 items-center justify-between gap-4"
@@ -87,10 +87,17 @@
   "class": "sticky top-0 z-30",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
-      "default": "scheme-1"
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
     },
     {
       "type": "link_list",

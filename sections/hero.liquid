@@ -1,5 +1,5 @@
 <section
-  class="block-container color-{{ section.settings.color_scheme }} jxe-section-pad"
+  class="block-container {% if section.settings.override_color_scheme %}color-{{ section.settings.color_scheme }} {% endif %}jxe-section-pad"
   style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
 >
   <div
@@ -57,10 +57,17 @@
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "settings": [
     {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
-      "default": "scheme-1"
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
     },
     {
       "type": "text",

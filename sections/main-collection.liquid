@@ -1,4 +1,4 @@
-<section class="block-container">
+<section class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <div class="py-6 md:py-10">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
       <div class="space-y-1">
@@ -145,6 +145,20 @@
 {
   "name": "t:general.collection",
   "blocks": [{ "type": "@app" }],
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
+    }
+  ]
 }
 {% endschema %}

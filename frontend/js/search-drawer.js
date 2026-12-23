@@ -59,7 +59,7 @@ export function initSearchDrawer() {
         const row = el('a', 'flex items-center gap-3 py-2.5 text-inherit no-underline hover:bg-surface-subtle');
         row.href = prod.url;
         if (prod.image) {
-          const img = el('img', 'h-14 w-12 shrink-0 rounded bg-surface-subtle object-contain p-1 mix-blend-multiply');
+          const img = el('img', 'h-14 w-12 shrink-0 rounded bg-surface-subtle object-contain p-1');
           img.src = prod.image;
           img.alt = prod.title || '';
           img.loading = 'lazy';

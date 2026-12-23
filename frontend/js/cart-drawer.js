@@ -59,7 +59,7 @@ export function initCartDrawer() {
     if (item.image) {
       const link = el('a', 'block h-20 w-16 shrink-0 overflow-hidden rounded-[var(--radius-card)] bg-surface-subtle');
       link.href = item.url;
-      const img = el('img', 'h-full w-full object-contain p-1 mix-blend-multiply');
+      const img = el('img', 'h-full w-full object-contain p-1');
       img.src = item.image;
       img.alt = item.product_title || '';
       img.loading = 'lazy';

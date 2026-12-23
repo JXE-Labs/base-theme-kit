@@ -1,6 +1,6 @@
 {% assign current_variant = product.selected_or_first_available_variant %}
 
-<section class="block-container">
+<section class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <div class="py-5 {% if section.settings.enable_sticky_atc %}pb-24 md:py-8 md:pb-8{% else %}md:py-8{% endif %}">
     <nav class="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted" aria-label="{{ 'product.breadcrumb' | t }}">
       <a href="{{ routes.root_url }}" class="text-inherit no-underline hover:text-ink hover:underline">
@@ -28,7 +28,7 @@
           >
             {% render 'image',
               class: 'h-full w-full',
-              img_class: 'h-full w-full object-contain p-4 mix-blend-multiply',
+              img_class: 'h-full w-full object-contain p-4',
               image: main_image,
               width: 1000,
               widths: '400, 600, 800, 1000',
@@ -57,7 +57,7 @@
                   width="64"
                   height="64"
                   loading="lazy"
-                  class="h-full w-full object-contain mix-blend-multiply"
+                  class="h-full w-full object-contain"
                 >
               </button>
             {% endfor %}
@@ -81,6 +81,19 @@
   "name": "t:general.main_product",
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
+    },
     {
       "type": "checkbox",
       "id": "enable_sticky_atc",

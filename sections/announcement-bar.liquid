@@ -1,6 +1,6 @@
 {% if section.settings.show and section.settings.text != blank %}
   <div
-    class="color-{{ section.settings.color_scheme }} px-4 py-2 text-center text-xs font-medium tracking-wide"
+    class="{% if section.settings.override_color_scheme %}color-{{ section.settings.color_scheme }} {% endif %}px-4 py-2 text-center text-xs font-medium tracking-wide"
     role="region"
     aria-label="{{ 'announcement.label' | t }}"
   >
@@ -19,10 +19,17 @@
   "name": "t:general.announcement_bar",
   "settings": [
     {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": true
+    },
+    {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
-      "default": "scheme-2"
+      "default": "scheme-2",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
     },
     {
       "type": "checkbox",

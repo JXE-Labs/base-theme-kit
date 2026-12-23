@@ -1,4 +1,4 @@
-<section class="block-container">
+<section class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <div class="py-8 md:py-12">
     <h1 class="mb-6 text-2xl font-semibold tracking-tight md:text-3xl">{{ 'cart.title' | t }}</h1>
 
@@ -21,7 +21,7 @@
                 <div class="h-24 w-20 shrink-0 overflow-hidden rounded bg-surface-subtle">
                   {% render 'image',
                     class: 'h-full w-full',
-                    img_class: 'h-full w-full object-contain p-1.5 mix-blend-multiply',
+                    img_class: 'h-full w-full object-contain p-1.5',
                     image: item.image,
                     url: item.url,
                     width: 160
@@ -109,6 +109,20 @@
 {
   "name": "t:general.cart",
   "blocks": [{ "type": "@app" }],
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
+    }
+  ]
 }
 {% endschema %}

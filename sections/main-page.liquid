@@ -1,4 +1,4 @@
-<section class="block-container">
+<section class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <article class="mx-auto w-full max-w-3xl space-y-6 py-8 md:py-12">
     <h1 class="text-2xl font-semibold tracking-tight md:text-3xl">{{ page.title }}</h1>
     <div class="space-y-4 text-sm leading-relaxed text-ink/85 md:text-base">
@@ -12,6 +12,20 @@
 {
   "name": "t:general.page",
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "override_color_scheme",
+      "label": "t:labels.override_color_scheme",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1",
+      "visible_if": "{{ section.settings.override_color_scheme }}"
+    }
+  ]
 }
 {% endschema %}
