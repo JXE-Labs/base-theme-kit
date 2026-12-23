@@ -1,5 +1,8 @@
 <section class="block-container">
-  <div style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div
+    class="jxe-section-pad"
+    style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
+  >
     {{ section.settings.liquid }}
   </div>
 </section>

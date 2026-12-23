@@ -31,6 +31,9 @@ export function initRecommendations() {
         return;
       }
 
+      if (incoming.className) {
+        target.className = incoming.className;
+      }
       if (incoming.getAttribute('style')) {
         target.setAttribute('style', incoming.getAttribute('style'));
       }

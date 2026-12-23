@@ -136,13 +136,14 @@
 }
 
 @layer components {
-  /* Centered page container grid (supports .full-width children) */
+  /* Centered page container grid (clamps gutter on narrow screens; supports .full-width children) */
   .block-container {
+    --gutter: clamp(1rem, 4vw, var(--page-margin));
     --content-width: min(
-      calc(var(--page-width) - var(--page-margin) * 2),
-      calc(100% - var(--page-margin) * 2)
+      calc(var(--page-width) - var(--gutter) * 2),
+      calc(100% - var(--gutter) * 2)
     );
-    --content-margin: minmax(var(--page-margin), 1fr);
+    --content-margin: minmax(var(--gutter), 1fr);
     --content-grid: var(--content-margin) var(--content-width) var(--content-margin);
 
     position: relative;
@@ -150,6 +151,19 @@
     grid-template-columns: var(--content-grid);
     text-align: var(--text-align, left);
     width: 100%;
+  }
+
+  /* Responsive section spacing driven by --pt / --pb pixel vars */
+  .jxe-section-pad {
+    padding-top: calc(var(--pt, 0px) * 0.65);
+    padding-bottom: calc(var(--pb, 0px) * 0.65);
+  }
+
+  @media (width >= 48rem) {
+    .jxe-section-pad {
+      padding-top: var(--pt, 0px);
+      padding-bottom: var(--pb, 0px);
+    }
   }
 
   .block-container > * {

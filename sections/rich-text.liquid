@@ -1,7 +1,7 @@
 <section class="block-container color-{{ section.settings.color_scheme }}">
   <div
-    class="flex flex-col gap-4 {% if section.settings.alignment == 'center' %}items-center text-center{% elsif section.settings.alignment == 'right' %}items-end text-right{% else %}items-start text-left{% endif %}"
-    style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+    class="jxe-section-pad flex flex-col gap-4 {% if section.settings.alignment == 'center' %}items-center text-center{% elsif section.settings.alignment == 'right' %}items-end text-right{% else %}items-start text-left{% endif %}"
+    style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
   >
     {% content_for 'blocks' %}
   </div>

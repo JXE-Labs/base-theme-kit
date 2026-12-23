@@ -1,7 +1,9 @@
-<section class="block-container color-{{ section.settings.color_scheme }}">
+<section
+  class="block-container color-{{ section.settings.color_scheme }} jxe-section-pad"
+  style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
+>
   <div
     class="grid gap-8 rounded-[var(--radius-card)] border border-border bg-surface-subtle px-6 py-12 md:px-12 md:py-16 {% if section.settings.image != blank %}md:grid-cols-2 md:items-center{% endif %}"
-    style="margin-top: {{ section.settings.padding_top }}px; margin-bottom: {{ section.settings.padding_bottom }}px;"
   >
     <div class="max-w-2xl space-y-5">
       <h1 class="text-balance text-3xl font-semibold leading-tight tracking-[-0.03em] text-ink md:text-5xl">

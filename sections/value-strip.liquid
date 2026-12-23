@@ -1,7 +1,7 @@
 <section class="block-container color-{{ section.settings.color_scheme }}">
   <div
-    class="grid gap-6 border-y border-border md:grid-cols-3 md:gap-8"
-    style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
+    class="jxe-section-pad grid gap-6 border-y border-border md:grid-cols-3 md:gap-8"
+    style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
   >
     {% for block in section.blocks %}
       <div class="space-y-1" {{ block.shopify_attributes }}>
