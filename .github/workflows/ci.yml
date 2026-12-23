@@ -5,7 +5,7 @@ jobs:
     name: Theme Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Theme Check
         run: |
           npm install -g @shopify/cli
