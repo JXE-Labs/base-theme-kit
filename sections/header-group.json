@@ -6,7 +6,7 @@
       "type": "announcement-bar",
       "settings": {
         "color_scheme": "scheme-2",
-        "show": false,
+        "show": true,
         "text": "Store announcement"
       }
     },
