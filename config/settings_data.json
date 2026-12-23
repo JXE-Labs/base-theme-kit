@@ -8,18 +8,32 @@
           "text": "#171717",
           "muted": "#525252",
           "border": "#E5E7EB",
+          "primary": "#171717",
+          "on_primary": "#FFFFFF",
+          "secondary": "#F4F4F5",
+          "on_secondary": "#171717",
           "accent": "#171717",
-          "accent_foreground": "#FFFFFF"
+          "on_accent": "#FFFFFF",
+          "error": "#B91C1C",
+          "success": "#047857",
+          "warning": "#B45309"
         }
       },
       "scheme-2": {
         "settings": {
           "background": "#171717",
-          "text": "#FFFFFF",
+          "text": "#FAFAFA",
           "muted": "#D4D4D4",
           "border": "#3F3F46",
-          "accent": "#FFFFFF",
-          "accent_foreground": "#171717"
+          "primary": "#FAFAFA",
+          "on_primary": "#171717",
+          "secondary": "#27272A",
+          "on_secondary": "#FAFAFA",
+          "accent": "#FAFAFA",
+          "on_accent": "#171717",
+          "error": "#FCA5A5",
+          "success": "#6EE7B7",
+          "warning": "#FCD34D"
         }
       }
     }

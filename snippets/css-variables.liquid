@@ -39,19 +39,24 @@
     --radius-button: {{ settings.button_corner_radius | default: 4 }}px;
     --radius-card: {{ settings.card_corner_radius | default: 8 }}px;
 
-    --color-error: {{ settings.error_color | default: '#991b1b' }};
-    --color-error-bg: color-mix(in srgb, var(--color-error) 8%, {{ default_scheme.settings.background | default: '#ffffff' }});
-    --color-success: {{ settings.success_color | default: '#065f46' }};
-    --color-success-bg: color-mix(in srgb, var(--color-success) 8%, {{ default_scheme.settings.background | default: '#ffffff' }});
-
     --color-background: {{ default_scheme.settings.background | default: '#ffffff' }};
     --color-foreground: {{ default_scheme.settings.text | default: '#171717' }};
     --color-muted: {{ default_scheme.settings.muted | default: '#525252' }};
     --color-border: {{ default_scheme.settings.border | default: '#e5e7eb' }};
+    --color-primary: {{ default_scheme.settings.primary | default: '#171717' }};
+    --color-on-primary: {{ default_scheme.settings.on_primary | default: '#ffffff' }};
+    --color-secondary: {{ default_scheme.settings.secondary | default: '#f4f4f5' }};
+    --color-on-secondary: {{ default_scheme.settings.on_secondary | default: '#171717' }};
     --color-accent: {{ default_scheme.settings.accent | default: '#171717' }};
-    --color-accent-foreground: {{ default_scheme.settings.accent_foreground | default: '#ffffff' }};
+    --color-on-accent: {{ default_scheme.settings.on_accent | default: '#ffffff' }};
+    --color-error: {{ default_scheme.settings.error | default: '#b91c1c' }};
+    --color-success: {{ default_scheme.settings.success | default: '#047857' }};
+    --color-warning: {{ default_scheme.settings.warning | default: '#b45309' }};
     --color-surface-subtle: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
     --color-surface-hover: color-mix(in srgb, var(--color-foreground) 8%, var(--color-background));
+    --color-error-bg: color-mix(in srgb, var(--color-error) 10%, var(--color-background));
+    --color-success-bg: color-mix(in srgb, var(--color-success) 10%, var(--color-background));
+    --color-warning-bg: color-mix(in srgb, var(--color-warning) 10%, var(--color-background));
   }
 
   {% for scheme in settings.color_schemes %}
@@ -60,10 +65,20 @@
       --color-foreground: {{ scheme.settings.text }};
       --color-muted: {{ scheme.settings.muted }};
       --color-border: {{ scheme.settings.border }};
+      --color-primary: {{ scheme.settings.primary }};
+      --color-on-primary: {{ scheme.settings.on_primary }};
+      --color-secondary: {{ scheme.settings.secondary }};
+      --color-on-secondary: {{ scheme.settings.on_secondary }};
       --color-accent: {{ scheme.settings.accent }};
-      --color-accent-foreground: {{ scheme.settings.accent_foreground }};
+      --color-on-accent: {{ scheme.settings.on_accent }};
+      --color-error: {{ scheme.settings.error }};
+      --color-success: {{ scheme.settings.success }};
+      --color-warning: {{ scheme.settings.warning }};
       --color-surface-subtle: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
       --color-surface-hover: color-mix(in srgb, var(--color-foreground) 8%, var(--color-background));
+      --color-error-bg: color-mix(in srgb, var(--color-error) 10%, var(--color-background));
+      --color-success-bg: color-mix(in srgb, var(--color-success) 10%, var(--color-background));
+      --color-warning-bg: color-mix(in srgb, var(--color-warning) 10%, var(--color-background));
       background-color: var(--color-background);
       color: var(--color-foreground);
     }

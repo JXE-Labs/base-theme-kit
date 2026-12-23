@@ -8,8 +8,10 @@
     case block.settings.tone
       when 'success'
         assign tone_classes = 'border-success/25 bg-success-bg text-success'
+      when 'warning'
+        assign tone_classes = 'border-warning/25 bg-warning-bg text-warning'
       when 'accent'
-        assign tone_classes = 'border-ink/15 bg-accent text-accent-ink'
+        assign tone_classes = 'border-transparent bg-accent text-on-accent'
       else
         assign tone_classes = 'border-border bg-surface-subtle text-ink'
     endcase
@@ -45,6 +47,7 @@
       "options": [
         { "value": "neutral", "label": "t:options.tone.neutral" },
         { "value": "success", "label": "t:options.tone.success" },
+        { "value": "warning", "label": "t:options.tone.warning" },
         { "value": "accent", "label": "t:options.tone.accent" }
       ],
       "default": "neutral"

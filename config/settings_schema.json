@@ -17,13 +17,13 @@
       {
         "type": "font_picker",
         "id": "type_font_1",
-        "default": "work_sans_n4",
+        "default": "dm_sans_n4",
         "label": "t:labels.font_1"
       },
       {
         "type": "font_picker",
         "id": "type_font_2",
-        "default": "work_sans_n4",
+        "default": "dm_sans_n4",
         "label": "t:labels.font_2"
       },
       {
@@ -110,6 +110,10 @@
         "id": "color_schemes",
         "definition": [
           {
+            "type": "header",
+            "content": "t:general.color_surfaces"
+          },
+          {
             "type": "color",
             "id": "background",
             "label": "t:labels.background",
@@ -134,6 +138,34 @@
             "default": "#E5E7EB"
           },
           {
+            "type": "header",
+            "content": "t:general.color_brand"
+          },
+          {
+            "type": "color",
+            "id": "primary",
+            "label": "t:labels.primary",
+            "default": "#171717"
+          },
+          {
+            "type": "color",
+            "id": "on_primary",
+            "label": "t:labels.on_primary",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "secondary",
+            "label": "t:labels.secondary",
+            "default": "#F4F4F5"
+          },
+          {
+            "type": "color",
+            "id": "on_secondary",
+            "label": "t:labels.on_secondary",
+            "default": "#171717"
+          },
+          {
             "type": "color",
             "id": "accent",
             "label": "t:labels.accent",
@@ -141,19 +173,41 @@
           },
           {
             "type": "color",
-            "id": "accent_foreground",
-            "label": "t:labels.accent_foreground",
+            "id": "on_accent",
+            "label": "t:labels.on_accent",
             "default": "#FFFFFF"
+          },
+          {
+            "type": "header",
+            "content": "t:general.color_status"
+          },
+          {
+            "type": "color",
+            "id": "error",
+            "label": "t:labels.error_color",
+            "default": "#B91C1C"
+          },
+          {
+            "type": "color",
+            "id": "success",
+            "label": "t:labels.success_color",
+            "default": "#047857"
+          },
+          {
+            "type": "color",
+            "id": "warning",
+            "label": "t:labels.warning_color",
+            "default": "#B45309"
           }
         ],
         "role": {
           "background": "background",
           "text": "text",
-          "primary_button": "accent",
-          "on_primary_button": "accent_foreground",
-          "primary_button_border": "accent",
-          "secondary_button": "background",
-          "on_secondary_button": "text",
+          "primary_button": "primary",
+          "on_primary_button": "on_primary",
+          "primary_button_border": "primary",
+          "secondary_button": "secondary",
+          "on_secondary_button": "on_secondary",
           "secondary_button_border": "border",
           "links": "text",
           "icons": "text"
@@ -164,18 +218,6 @@
         "id": "default_color_scheme",
         "label": "t:labels.default_color_scheme",
         "default": "scheme-1"
-      },
-      {
-        "type": "color",
-        "id": "error_color",
-        "label": "t:labels.error_color",
-        "default": "#991B1B"
-      },
-      {
-        "type": "color",
-        "id": "success_color",
-        "label": "t:labels.success_color",
-        "default": "#065F46"
       }
     ]
   },

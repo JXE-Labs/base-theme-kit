@@ -48,7 +48,7 @@
         data-label-add="{{ 'product.add_to_cart' | t | escape }}"
         data-label-sold-out="{{ 'product.sold_out' | t | escape }}"
         data-label-unavailable="{{ 'product.unavailable' | t | escape }}"
-        class="min-h-11 w-full cursor-pointer rounded-[var(--radius-button)] bg-accent px-5 py-3 text-sm font-medium text-accent-ink hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        class="min-h-11 w-full cursor-pointer rounded-[var(--radius-button)] bg-primary px-5 py-3 text-sm font-medium text-on-primary hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         {% unless current_variant.available %}disabled{% endunless %}
       >
         {% if current_variant.available %}

@@ -1,4 +1,4 @@
-# JXE Base v0.4.0 — Agent Guide (Online Store 2.0)
+# JXE Base v0.5.0 — Agent Guide (Online Store 2.0)
 
 Lean, feature-rich Online Store 2.0 Shopify base theme used as the foundation for JXE Labs
 D2C templates. Uses `sections/`, `templates/*.json`, `@theme` Theme Blocks,

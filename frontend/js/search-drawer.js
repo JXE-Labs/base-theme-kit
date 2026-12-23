@@ -77,7 +77,7 @@ export function initSearchDrawer() {
       frag.append(list);
     }
 
-    const viewAll = el('a', 'mt-4 inline-flex w-full items-center justify-center rounded-[var(--radius-button)] border border-ink px-4 py-2.5 text-sm font-medium text-ink no-underline hover:bg-accent hover:text-accent-ink', labelViewAll);
+    const viewAll = el('a', 'mt-4 inline-flex w-full items-center justify-center rounded-[var(--radius-button)] border border-ink px-4 py-2.5 text-sm font-medium text-ink no-underline hover:bg-primary hover:text-on-primary', labelViewAll);
     viewAll.href = `${searchUrl}?q=${encodeURIComponent(query)}`;
     frag.append(viewAll);
 

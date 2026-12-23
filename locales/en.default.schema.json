@@ -16,6 +16,9 @@
     "collection_item": "Collection item",
     "collection_list": "Collection list",
     "collections": "Collections",
+    "color_brand": "Brand and hierarchy",
+    "color_status": "Status",
+    "color_surfaces": "Surfaces and text",
     "colors": "Colors",
     "custom_liquid": "Custom Liquid",
     "custom_section": "Custom section",
@@ -53,7 +56,6 @@
   },
   "labels": {
     "accent": "Accent",
-    "accent_foreground": "Accent text",
     "alignment": "Alignment",
     "alt": "Alt text",
     "background": "Background",
@@ -90,12 +92,17 @@
     "liquid": "Liquid code",
     "menu": "Menu",
     "muted": "Muted text",
+    "on_accent": "Text on accent",
+    "on_primary": "Text on primary",
+    "on_secondary": "Text on secondary",
     "padding_bottom": "Padding bottom",
     "padding_top": "Padding top",
     "page_margin": "Page margin",
     "page_width": "Page width",
+    "primary": "Primary",
     "primary_label": "Primary button label",
     "primary_link": "Primary button link",
+    "secondary": "Secondary",
     "secondary_label": "Secondary button label",
     "secondary_link": "Secondary button link",
     "show_announcement_bar": "Show announcement bar",
@@ -108,7 +115,8 @@
     "success_color": "Success color",
     "text": "Text",
     "title": "Title",
-    "tone": "Tone"
+    "tone": "Tone",
+    "warning_color": "Warning color"
   },
   "options": {
     "alignment": {
@@ -145,6 +153,7 @@
     "tone": {
       "neutral": "Neutral",
       "success": "Success",
+      "warning": "Warning",
       "accent": "Accent"
     },
     "icon": {

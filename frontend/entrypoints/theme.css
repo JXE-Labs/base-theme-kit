@@ -17,12 +17,18 @@
   --color-ink: var(--color-foreground);
   --color-muted: var(--color-muted);
   --color-border: var(--color-border);
+  --color-primary: var(--color-primary);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
+  --color-on-secondary: var(--color-on-secondary);
   --color-accent: var(--color-accent);
-  --color-accent-ink: var(--color-accent-foreground);
+  --color-on-accent: var(--color-on-accent);
   --color-error: var(--color-error);
   --color-error-bg: var(--color-error-bg);
   --color-success: var(--color-success);
   --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
   --radius-input: var(--style-border-radius-inputs);
   --radius-button: var(--radius-button);
   --radius-card: var(--radius-card);
@@ -40,8 +46,8 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: var(--color-accent-foreground);
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
   }
 
   body {
@@ -252,9 +258,9 @@
   }
 
   .variant-option__button-label:has(:checked) {
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-accent-foreground);
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-on-primary);
   }
 
   .variant-option__button-label:has([data-option-available='false']) {
@@ -263,8 +269,8 @@
   }
 
   .variant-option__button-label:has([data-option-available='false']):has(:checked) {
-    background-color: var(--color-accent);
-    color: color-mix(in srgb, var(--color-accent-foreground) 65%, transparent);
+    background-color: var(--color-primary);
+    color: color-mix(in srgb, var(--color-on-primary) 65%, transparent);
   }
 
   .variant-option__button-label input {
