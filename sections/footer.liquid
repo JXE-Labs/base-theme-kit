@@ -1,4 +1,4 @@
-<div class="block-container mt-12 border-t border-border">
+<div class="block-container color-{{ section.settings.color_scheme }} mt-12 border-t border-border">
   <footer class="block py-10 md:py-14">
     <div class="grid gap-8 md:grid-cols-4">
       <div class="space-y-2 md:col-span-1">
@@ -16,24 +16,24 @@
           {% if section.settings.menu.links.size > 0 %}
             {% for link in section.settings.menu.links %}
               <li>
-                <a href="{{ link.url }}" class="text-neutral-700 no-underline hover:text-ink hover:underline">
+                <a href="{{ link.url }}" class="text-ink/85 no-underline hover:text-ink hover:underline">
                   {{ link.title }}
                 </a>
               </li>
             {% endfor %}
           {% else %}
             <li>
-              <a href="{{ routes.all_products_collection_url }}" class="text-neutral-700 no-underline hover:text-ink hover:underline">
+              <a href="{{ routes.all_products_collection_url }}" class="text-ink/85 no-underline hover:text-ink hover:underline">
                 {{ 'footer.all_products' | t }}
               </a>
             </li>
             <li>
-              <a href="{{ routes.collections_url }}" class="text-neutral-700 no-underline hover:text-ink hover:underline">
+              <a href="{{ routes.collections_url }}" class="text-ink/85 no-underline hover:text-ink hover:underline">
                 {{ 'footer.collections' | t }}
               </a>
             </li>
             <li>
-              <a href="{{ routes.search_url }}" class="text-neutral-700 no-underline hover:text-ink hover:underline">
+              <a href="{{ routes.search_url }}" class="text-ink/85 no-underline hover:text-ink hover:underline">
                 {{ 'footer.search' | t }}
               </a>
             </li>
@@ -48,7 +48,7 @@
             {% for policy in shop.policies %}
               {% if policy != blank %}
                 <li>
-                  <a href="{{ policy.url }}" class="text-neutral-700 no-underline hover:text-ink hover:underline">
+                  <a href="{{ policy.url }}" class="text-ink/85 no-underline hover:text-ink hover:underline">
                     {{ policy.title }}
                   </a>
                 </li>
@@ -61,26 +61,35 @@
       <div class="space-y-3">
         <h3 class="text-xs font-semibold uppercase tracking-wider text-muted">{{ 'footer.newsletter' | t }}</h3>
         <p class="text-sm text-muted">{{ 'footer.newsletter_body' | t }}</p>
-        {% form 'customer', class: 'flex gap-2' %}
+        {% form 'customer', class: 'space-y-2' %}
           <input type="hidden" name="contact[tags]" value="newsletter">
           {% if form.posted_successfully? %}
-            <p class="text-sm font-medium text-emerald-700">{{ 'footer.newsletter_success' | t }}</p>
+            <p class="rounded-[var(--radius-input)] bg-success-bg px-3 py-2 text-sm font-medium text-success">
+              {{ 'footer.newsletter_success' | t }}
+            </p>
           {% else %}
-            <input
-              type="email"
-              name="contact[email]"
-              required
-              autocomplete="email"
-              aria-label="{{ 'footer.newsletter_label' | t }}"
-              placeholder="{{ 'footer.newsletter_placeholder' | t }}"
-              class="min-w-0 flex-1 rounded border border-border px-3 py-2 text-sm outline-none focus:border-ink"
-            >
-            <button
-              type="submit"
-              class="shrink-0 cursor-pointer rounded bg-accent px-4 py-2 text-sm font-medium text-accent-ink hover:opacity-90"
-            >
-              {{ 'footer.newsletter_submit' | t }}
-            </button>
+            {% if form.errors %}
+              <div role="alert" class="rounded-[var(--radius-input)] bg-error-bg px-3 py-2 text-xs text-error">
+                {{ form.errors | default_errors }}
+              </div>
+            {% endif %}
+            <div class="flex gap-2">
+              <input
+                type="email"
+                name="contact[email]"
+                required
+                autocomplete="email"
+                aria-label="{{ 'footer.newsletter_label' | t }}"
+                placeholder="{{ 'footer.newsletter_placeholder' | t }}"
+                class="min-w-0 flex-1 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-ink"
+              >
+              <button
+                type="submit"
+                class="shrink-0 cursor-pointer rounded-[var(--radius-button)] bg-accent px-4 py-2 text-sm font-medium text-accent-ink hover:opacity-90"
+              >
+                {{ 'footer.newsletter_submit' | t }}
+              </button>
+            </div>
           {% endif %}
         {% endform %}
 
@@ -109,6 +118,12 @@
   "name": "t:general.footer",
   "blocks": [{ "type": "@app" }],
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "link_list",
       "id": "menu",

@@ -6,6 +6,7 @@
   data-cart-json-url="{{ routes.cart_url }}.js"
   data-cart-add-url="{{ routes.cart_add_url }}.js"
   data-cart-change-url="{{ routes.cart_change_url }}.js"
+  data-cart-update-url="{{ routes.cart_update_url }}.js"
   data-shipping-threshold="{{ settings.free_shipping_threshold | default: 0 }}"
   data-gift-threshold="{{ settings.free_gift_threshold | default: 0 }}"
   data-money-format="{{ shop.money_format | escape }}"
@@ -27,7 +28,7 @@
       type="button"
       data-cart-close
       aria-label="{{ 'cart.drawer.close' | t }}"
-      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-border text-lg leading-none hover:bg-surface-hover"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[var(--radius-button)] border border-border text-lg leading-none hover:bg-surface-hover"
     >
       &times;
     </button>
@@ -38,13 +39,13 @@
     class="border-b border-border bg-surface-subtle px-4 py-3"
     {% if settings.free_shipping_threshold == 0 and settings.free_gift_threshold == 0 %}hidden{% endif %}
   >
-    <p data-cart-progress-text aria-live="polite" class="mb-2 text-xs font-medium text-neutral-700"></p>
+    <p data-cart-progress-text aria-live="polite" class="mb-2 text-xs font-medium text-ink"></p>
     <div class="h-1.5 w-full overflow-hidden rounded-full bg-border">
       <div data-cart-progress-bar class="h-full w-0 rounded-full bg-accent transition-[width] duration-200 motion-reduce:transition-none"></div>
     </div>
   </div>
 
-  <p data-cart-error role="alert" hidden class="mx-4 mt-3 rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"></p>
+  <p data-cart-error role="alert" hidden class="mx-4 mt-3 rounded-[var(--radius-input)] border border-error/25 bg-error-bg px-3 py-2 text-xs text-error"></p>
 
   <div class="flex-1 overflow-y-auto px-4">
     <div data-cart-items {% if cart.item_count == 0 %}hidden{% endif %}></div>
@@ -57,7 +58,7 @@
       <p class="text-sm text-muted">{{ 'cart.drawer.empty' | t }}</p>
       <a
         href="{{ routes.all_products_collection_url }}"
-        class="inline-flex min-h-11 items-center rounded border border-ink px-4 py-2 text-sm font-medium no-underline hover:bg-accent hover:text-accent-ink"
+        class="inline-flex min-h-11 items-center rounded-[var(--radius-button)] border border-ink px-4 py-2 text-sm font-medium text-ink no-underline hover:bg-accent hover:text-accent-ink"
       >
         {{ 'cart.drawer.continue_shopping' | t }}
       </a>
@@ -70,10 +71,27 @@
     {% if cart.item_count == 0 %}hidden{% endif %}
   >
     {% if settings.enable_upi_nudge and settings.upi_nudge_text != blank %}
-      <p class="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
+      <p class="rounded-[var(--radius-input)] border border-success/25 bg-success-bg px-3 py-2 text-xs font-medium text-success">
         {{ settings.upi_nudge_text }}
       </p>
     {% endif %}
+
+    <details class="group text-xs">
+      <summary class="flex min-h-9 cursor-pointer list-none items-center justify-between font-medium text-muted hover:text-ink">
+        <span>{{ 'cart.drawer.order_note' | t }}</span>
+        <span class="transition-transform motion-reduce:transition-none group-open:rotate-45">+</span>
+      </summary>
+      <textarea
+        data-cart-note
+        name="note"
+        rows="2"
+        aria-label="{{ 'cart.drawer.order_note' | t }}"
+        placeholder="{{ 'cart.drawer.order_note_placeholder' | t }}"
+        class="mt-2 w-full rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-xs text-ink outline-none focus:border-ink"
+      >{{ cart.note }}</textarea>
+    </details>
+
+    <div data-cart-discounts {% if cart.total_discount == 0 %}hidden{% endif %} class="space-y-1 text-xs text-success"></div>
 
     <div class="flex items-center justify-between text-sm font-semibold">
       <span>{{ 'cart.drawer.subtotal' | t }}</span>
@@ -84,7 +102,7 @@
       <button
         type="submit"
         name="checkout"
-        class="min-h-11 w-full cursor-pointer rounded bg-accent px-4 py-3 text-sm font-medium text-accent-ink hover:opacity-90"
+        class="min-h-11 w-full cursor-pointer rounded-[var(--radius-button)] bg-accent px-4 py-3 text-sm font-medium text-accent-ink hover:opacity-90"
       >
         {{ 'cart.checkout' | t }}
       </button>

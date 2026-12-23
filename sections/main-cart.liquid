@@ -3,7 +3,7 @@
     <h1 class="mb-6 text-2xl font-semibold tracking-tight md:text-3xl">{{ 'cart.title' | t }}</h1>
 
     {% if cart.item_count == 0 %}
-      <div class="rounded-lg border border-border py-16 text-center">
+      <div class="rounded-[var(--radius-card)] border border-border py-16 text-center">
         <p class="mb-4 text-sm text-muted">{{ 'cart.empty' | t }}</p>
         <a
           href="{{ routes.all_products_collection_url }}"
@@ -56,25 +56,46 @@
           {% endfor %}
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-4">
-          <button
-            type="submit"
-            class="min-h-11 cursor-pointer rounded border border-border px-5 py-2.5 text-sm font-medium hover:border-ink"
-          >
-            {{ 'cart.update' | t }}
-          </button>
+        <div class="flex flex-wrap items-start justify-between gap-6">
+          <div class="w-full max-w-sm space-y-1.5">
+            <label for="cart-note" class="block text-xs font-medium text-muted">{{ 'cart.drawer.order_note' | t }}</label>
+            <textarea
+              id="cart-note"
+              name="note"
+              rows="2"
+              placeholder="{{ 'cart.drawer.order_note_placeholder' | t }}"
+              class="w-full rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-ink"
+            >{{ cart.note }}</textarea>
+          </div>
 
-          <div class="flex items-center gap-4">
+          <div class="ml-auto flex flex-col items-end gap-3">
+            {% if cart.cart_level_discount_applications.size > 0 %}
+              <div class="space-y-1 text-right text-xs text-success">
+                {% for discount in cart.cart_level_discount_applications %}
+                  <p>{{ discount.title }}: &minus;{{ discount.total_allocated_amount | money }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+
             <span class="text-base font-semibold tabular-nums">
               {{ 'cart.drawer.subtotal' | t }}: {{ cart.total_price | money }}
             </span>
-            <button
-              type="submit"
-              name="checkout"
-              class="min-h-11 cursor-pointer rounded bg-accent px-6 py-3 text-sm font-medium text-accent-ink hover:opacity-90"
-            >
-              {{ 'cart.checkout' | t }}
-            </button>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="submit"
+                class="min-h-11 cursor-pointer rounded-[var(--radius-button)] border border-border px-5 py-2.5 text-sm font-medium hover:border-ink"
+              >
+                {{ 'cart.update' | t }}
+              </button>
+              <button
+                type="submit"
+                name="checkout"
+                class="min-h-11 cursor-pointer rounded-[var(--radius-button)] bg-accent px-6 py-3 text-sm font-medium text-accent-ink hover:opacity-90"
+              >
+                {{ 'cart.checkout' | t }}
+              </button>
+            </div>
           </div>
         </div>
       </form>

@@ -36,16 +36,16 @@ export function initSearchDrawer() {
     const frag = document.createDocumentFragment();
 
     if (!products.length && !collections.length) {
-      frag.append(el('p', 'py-8 text-center text-neutral-500', labelEmpty));
+      frag.append(el('p', 'py-8 text-center text-muted', labelEmpty));
       resultsEl.replaceChildren(frag);
       return;
     }
 
     if (collections.length) {
-      frag.append(el('p', 'mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500', labelCollections));
+      frag.append(el('p', 'mb-2 text-xs font-semibold uppercase tracking-wide text-muted', labelCollections));
       const list = el('div', 'mb-5 flex flex-wrap gap-2');
       collections.forEach((col) => {
-        const link = el('a', 'rounded-full border border-border px-3 py-1 text-xs font-medium text-neutral-800 no-underline hover:border-neutral-900', col.title);
+        const link = el('a', 'rounded-full border border-border px-3 py-1 text-xs font-medium text-ink no-underline hover:border-ink', col.title);
         link.href = col.url;
         list.append(link);
       });
@@ -53,7 +53,7 @@ export function initSearchDrawer() {
     }
 
     if (products.length) {
-      frag.append(el('p', 'mb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500', labelProducts));
+      frag.append(el('p', 'mb-2 text-xs font-semibold uppercase tracking-wide text-muted', labelProducts));
       const list = el('div', 'divide-y divide-neutral-200');
       products.forEach((prod) => {
         const row = el('a', 'flex items-center gap-3 py-2.5 text-inherit no-underline hover:bg-surface-subtle');
@@ -66,10 +66,10 @@ export function initSearchDrawer() {
           row.append(img);
         }
         const meta = el('div', 'min-w-0 flex-1');
-        meta.append(el('p', 'truncate font-medium text-neutral-900', prod.title));
+        meta.append(el('p', 'truncate font-medium text-ink', prod.title));
         if (prod.price) {
           const cents = Math.round(Number(prod.price) * 100);
-          meta.append(el('p', 'text-xs text-neutral-600', formatMoney(cents, moneyFormat)));
+          meta.append(el('p', 'text-xs text-muted', formatMoney(cents, moneyFormat)));
         }
         row.append(meta);
         list.append(row);
@@ -77,7 +77,7 @@ export function initSearchDrawer() {
       frag.append(list);
     }
 
-    const viewAll = el('a', 'mt-4 inline-flex w-full items-center justify-center rounded border border-neutral-900 px-4 py-2.5 text-sm font-medium text-neutral-900 no-underline hover:bg-neutral-900 hover:text-white', labelViewAll);
+    const viewAll = el('a', 'mt-4 inline-flex w-full items-center justify-center rounded-[var(--radius-button)] border border-ink px-4 py-2.5 text-sm font-medium text-ink no-underline hover:bg-accent hover:text-accent-ink', labelViewAll);
     viewAll.href = `${searchUrl}?q=${encodeURIComponent(query)}`;
     frag.append(viewAll);
 

@@ -1,7 +1,7 @@
 {% assign current_variant = product.selected_or_first_available_variant %}
 
 <section class="block-container">
-  <div class="py-5 md:py-8">
+  <div class="py-5 pb-24 md:py-8 md:pb-8">
     <nav class="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-muted" aria-label="{{ 'product.breadcrumb' | t }}">
       <a href="{{ routes.root_url }}" class="text-inherit no-underline hover:text-ink hover:underline">
         {{ 'header.home' | t }}
@@ -24,7 +24,7 @@
         {% if main_image %}
           <div
             data-gallery-main
-            class="aspect-square w-full overflow-hidden rounded-xl bg-surface-subtle"
+            class="aspect-square w-full overflow-hidden rounded-[var(--radius-card)] bg-surface-subtle"
           >
             {% render 'image',
               class: 'h-full w-full',

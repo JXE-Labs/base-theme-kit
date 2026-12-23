@@ -1,11 +1,11 @@
 {% if section.settings.show and section.settings.text != blank %}
   <div
-    class="bg-accent px-4 py-2 text-center text-xs font-medium tracking-wide text-accent-ink"
+    class="color-{{ section.settings.color_scheme }} px-4 py-2 text-center text-xs font-medium tracking-wide"
     role="region"
     aria-label="{{ 'announcement.label' | t }}"
   >
     {% if section.settings.link != blank %}
-      <a href="{{ section.settings.link }}" class="text-accent-ink no-underline hover:underline">
+      <a href="{{ section.settings.link }}" class="text-inherit no-underline hover:underline">
         {{ section.settings.text }}
       </a>
     {% else %}
@@ -18,6 +18,12 @@
 {
   "name": "t:general.announcement_bar",
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    },
     {
       "type": "checkbox",
       "id": "show",

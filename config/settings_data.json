@@ -1,12 +1,27 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
-  "current": {}
+  "current": {
+    "default_color_scheme": "scheme-1",
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FFFFFF",
+          "text": "#171717",
+          "muted": "#525252",
+          "border": "#E5E7EB",
+          "accent": "#171717",
+          "accent_foreground": "#FFFFFF"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#171717",
+          "text": "#FFFFFF",
+          "muted": "#D4D4D4",
+          "border": "#3F3F46",
+          "accent": "#FFFFFF",
+          "accent_foreground": "#171717"
+        }
+      }
+    }
+  }
 }

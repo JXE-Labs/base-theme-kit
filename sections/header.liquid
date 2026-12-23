@@ -1,7 +1,7 @@
-<div class="block-container border-b border-border bg-surface">
+<div class="block-container color-{{ section.settings.color_scheme }} border-b border-border">
   <header
     id="header-component"
-    class="flex h-16 items-center justify-between gap-4 bg-surface"
+    class="flex h-16 items-center justify-between gap-4"
   >
     <div class="flex items-center gap-3">
       <button
@@ -24,13 +24,13 @@
     <nav class="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="{{ 'header.menu' | t }}">
       {% if section.settings.menu.links.size > 0 %}
         {% for link in section.settings.menu.links %}
-          <a class="text-neutral-700 no-underline hover:text-ink" href="{{ link.url }}">{{ link.title }}</a>
+          <a class="text-ink/85 no-underline hover:text-ink" href="{{ link.url }}">{{ link.title }}</a>
         {% endfor %}
       {% else %}
-        <a class="text-neutral-700 no-underline hover:text-ink" href="{{ routes.all_products_collection_url }}">
+        <a class="text-ink/85 no-underline hover:text-ink" href="{{ routes.all_products_collection_url }}">
           {{ 'header.shop_all' | t }}
         </a>
-        <a class="text-neutral-700 no-underline hover:text-ink" href="{{ routes.collections_url }}">
+        <a class="text-ink/85 no-underline hover:text-ink" href="{{ routes.collections_url }}">
           {{ 'header.collections' | t }}
         </a>
       {% endif %}
@@ -86,6 +86,12 @@
   "name": "t:general.header",
   "class": "sticky top-0 z-30",
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "link_list",
       "id": "menu",

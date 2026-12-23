@@ -1,20 +1,39 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
-    {% # Inlined CSS Variables %}
     {% render 'css-variables' %}
 
-    {% unless settings.type_primary_font.system? %}
-      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
-      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
-    {% endunless %}
+    {% liquid
+      assign has_custom_font_1 = false
+      assign has_custom_font_2 = false
+      unless settings.type_font_1.system?
+        assign has_custom_font_1 = true
+      endunless
+      if settings.type_font_2.family != settings.type_font_1.family or settings.type_font_2.weight != settings.type_font_1.weight
+        unless settings.type_font_2.system?
+          assign has_custom_font_2 = true
+        endunless
+      endif
+    %}
 
-    {% # Critical reset (@layer base), Vite-compiled Tailwind base, and borrowed Horizon CSS %}
+    {% if has_custom_font_1 or has_custom_font_2 %}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {% endif %}
+    {% if has_custom_font_1 %}
+      {{ settings.type_font_1 | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {% endif %}
+    {% if has_custom_font_2 %}
+      {{ settings.type_font_2 | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {% endif %}
+
+    {% if settings.favicon != blank %}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {% endif %}
+
     {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     {{ 'horizon-borrowed.css' | asset_url | stylesheet_tag }}
 
-    {% # Pre-paint header height measurement pattern borrowed from Horizon %}
     <script>
       window.measureHeaderHeights = (function () {
         let measured = false;
@@ -33,10 +52,10 @@
     {{ content_for_header }}
   </head>
 
-  <body>
+  <body class="color-{{ settings.default_color_scheme.id | default: 'scheme-1' }}">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-[var(--radius-button)] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
     >
       {{ 'header.skip_to_content' | t }}
     </a>

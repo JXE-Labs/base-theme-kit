@@ -8,7 +8,9 @@
 @source "../../snippets/**/*.liquid";
 
 @theme inline {
-  --font-sans: var(--font-primary--family);
+  --font-sans: var(--font-body);
+  --font-1: var(--font-1--family);
+  --font-2: var(--font-2--family);
   --color-surface: var(--color-background);
   --color-surface-subtle: var(--color-surface-subtle);
   --color-surface-hover: var(--color-surface-hover);
@@ -17,7 +19,13 @@
   --color-border: var(--color-border);
   --color-accent: var(--color-accent);
   --color-accent-ink: var(--color-accent-foreground);
+  --color-error: var(--color-error);
+  --color-error-bg: var(--color-error-bg);
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
   --radius-input: var(--style-border-radius-inputs);
+  --radius-button: var(--radius-button);
+  --radius-card: var(--radius-card);
 }
 
 @layer base {
@@ -27,9 +35,19 @@
   }
 
   :root {
-    color-scheme: light;
     caret-color: var(--color-foreground);
   }
+
+  body {
+    font-family: var(--font-body);
+  }
+
+  h1 { font-family: var(--font-h1); }
+  h2 { font-family: var(--font-h2); }
+  h3 { font-family: var(--font-h3); }
+  h4 { font-family: var(--font-h4); }
+  h5 { font-family: var(--font-h5); }
+  h6 { font-family: var(--font-h6); }
 
   a {
     text-underline-offset: 0.2em;
@@ -58,12 +76,6 @@
   [data-qty-stepper] input[type='number'] {
     -moz-appearance: textfield;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    :root {
-      scroll-behavior: auto;
-    }
-  }
 }
 
 @layer components {
@@ -89,7 +101,7 @@
     background-color: transparent !important;
     color: var(--color-foreground) !important;
     border: 1px solid var(--color-foreground) !important;
-    border-radius: var(--style-border-radius-inputs) !important;
+    border-radius: var(--radius-button) !important;
     font-size: 0.875rem !important;
     font-weight: 500 !important;
     min-height: 2.75rem !important;
@@ -112,7 +124,7 @@
     margin-top: 0.5rem !important;
   }
 
-  /* Pure-CSS infinite marquee (pauses on hover, static wrap under reduced motion) */
+  /* Pure-CSS infinite marquee (edge fade mask, pause on hover, reduced-motion safe) */
   @keyframes jxe-marquee-scroll {
     from {
       transform: translateX(0);

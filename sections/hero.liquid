@@ -1,6 +1,6 @@
-<section class="block-container">
+<section class="block-container color-{{ section.settings.color_scheme }}">
   <div
-    class="grid gap-8 rounded-xl border border-border bg-surface-subtle px-6 py-12 md:px-12 md:py-16 {% if section.settings.image != blank %}md:grid-cols-2 md:items-center{% endif %}"
+    class="grid gap-8 rounded-[var(--radius-card)] border border-border bg-surface-subtle px-6 py-12 md:px-12 md:py-16 {% if section.settings.image != blank %}md:grid-cols-2 md:items-center{% endif %}"
     style="margin-top: {{ section.settings.padding_top }}px; margin-bottom: {{ section.settings.padding_bottom }}px;"
   >
     <div class="max-w-2xl space-y-5">
@@ -17,7 +17,7 @@
         {% if section.settings.primary_label != blank %}
           <a
             href="{{ section.settings.primary_link | default: routes.all_products_collection_url }}"
-            class="inline-flex min-h-11 items-center rounded bg-accent px-5 py-3 text-sm font-medium text-accent-ink no-underline hover:opacity-90"
+            class="inline-flex min-h-11 items-center rounded-[var(--radius-button)] bg-accent px-5 py-3 text-sm font-medium text-accent-ink no-underline hover:opacity-90"
           >
             {{ section.settings.primary_label }}
           </a>
@@ -25,7 +25,7 @@
         {% if section.settings.secondary_label != blank %}
           <a
             href="{{ section.settings.secondary_link | default: routes.collections_url }}"
-            class="inline-flex min-h-11 items-center rounded border border-border bg-surface px-5 py-3 text-sm font-medium text-ink no-underline hover:border-ink"
+            class="inline-flex min-h-11 items-center rounded-[var(--radius-button)] border border-border bg-surface px-5 py-3 text-sm font-medium text-ink no-underline hover:border-ink"
           >
             {{ section.settings.secondary_label }}
           </a>
@@ -36,7 +36,7 @@
     </div>
 
     {% if section.settings.image != blank %}
-      <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-surface-subtle">
+      <div class="aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-surface-subtle">
         {% render 'image',
           class: 'h-full w-full',
           img_class: 'h-full w-full object-cover',
@@ -54,6 +54,12 @@
   "name": "t:general.hero",
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "text",
       "id": "heading",

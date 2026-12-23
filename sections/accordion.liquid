@@ -1,4 +1,4 @@
-<section class="block-container">
+<section class="block-container color-{{ section.settings.color_scheme }}">
   <div
     class="mx-auto w-full max-w-3xl"
     style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
@@ -18,6 +18,12 @@
   "name": "t:general.accordion",
   "blocks": [{ "type": "accordion-row" }],
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "text",
       "id": "heading",

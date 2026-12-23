@@ -1,6 +1,6 @@
 {% if section.blocks.size > 0 %}
   <section
-    class="jxe-marquee border-y border-border py-3.5 text-xs font-medium uppercase tracking-widest text-ink"
+    class="jxe-marquee color-{{ section.settings.color_scheme }} border-y border-border py-3.5 text-xs font-medium uppercase tracking-widest"
     style="--jxe-marquee-speed: {{ section.settings.speed }}s;"
   >
     <div class="jxe-marquee__track">
@@ -36,6 +36,12 @@
     }
   ],
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "range",
       "id": "speed",

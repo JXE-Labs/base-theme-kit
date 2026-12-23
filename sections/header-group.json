@@ -5,6 +5,7 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "settings": {
+        "color_scheme": "scheme-2",
         "show": true,
         "text": "Free shipping · COD available"
       }

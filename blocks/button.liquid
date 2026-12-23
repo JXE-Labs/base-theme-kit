@@ -1,7 +1,7 @@
 {% if block.settings.label != blank %}
   <a
     href="{{ block.settings.link | default: routes.all_products_collection_url }}"
-    class="inline-flex min-h-11 items-center rounded px-5 py-2.5 text-sm font-medium no-underline transition-colors {% if block.settings.style == 'secondary' %}border border-border bg-surface text-ink hover:border-ink{% else %}bg-accent text-accent-ink hover:opacity-90{% endif %}"
+    class="inline-flex min-h-11 items-center rounded-[var(--radius-button)] px-5 py-2.5 text-sm font-medium no-underline transition-colors {% if block.settings.style == 'secondary' %}border border-border bg-surface text-ink hover:border-ink{% else %}bg-accent text-accent-ink hover:opacity-90{% endif %}"
     {{ block.shopify_attributes }}
   >
     {{ block.settings.label }}

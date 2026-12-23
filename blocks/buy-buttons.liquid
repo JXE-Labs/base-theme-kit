@@ -11,7 +11,7 @@
 
     <div class="space-y-1.5">
       <label for="quantity-{{ section.id }}" class="block text-sm font-medium">{{ 'product.quantity' | t }}</label>
-      <div data-qty-stepper class="inline-flex items-center rounded border border-border">
+      <div data-qty-stepper class="inline-flex items-center rounded-[var(--radius-input)] border border-border">
         <button
           type="button"
           data-qty-step="-1"
@@ -39,7 +39,7 @@
       </div>
     </div>
 
-    <p data-product-form-error role="alert" hidden class="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800"></p>
+    <p data-product-form-error role="alert" hidden class="rounded border border-error/25 bg-error-bg px-3 py-2 text-xs text-error"></p>
 
     <div class="space-y-2.5 pt-1">
       <button
@@ -48,7 +48,7 @@
         data-label-add="{{ 'product.add_to_cart' | t | escape }}"
         data-label-sold-out="{{ 'product.sold_out' | t | escape }}"
         data-label-unavailable="{{ 'product.unavailable' | t | escape }}"
-        class="min-h-11 w-full cursor-pointer rounded bg-accent px-5 py-3 text-sm font-medium text-accent-ink hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        class="min-h-11 w-full cursor-pointer rounded-[var(--radius-button)] bg-accent px-5 py-3 text-sm font-medium text-accent-ink hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         {% unless current_variant.available %}disabled{% endunless %}
       >
         {% if current_variant.available %}
@@ -65,7 +65,7 @@
   {% endform %}
 
   {% if settings.enable_upi_nudge and settings.upi_nudge_text != blank %}
-    <p class="rounded border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-900">
+    <p class="rounded border border-success/25 bg-success-bg px-3 py-2 text-xs font-medium text-success">
       {{ settings.upi_nudge_text }}
     </p>
   {% endif %}

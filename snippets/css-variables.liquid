@@ -1,23 +1,72 @@
+{% liquid
+  assign font_1 = settings.type_font_1
+  assign font_2 = settings.type_font_2
+  assign has_second_font = false
+  if font_2.family != font_1.family or font_2.weight != font_1.weight
+    assign has_second_font = true
+  endif
+
+  assign default_scheme = settings.default_color_scheme | default: settings.color_schemes.first
+%}
+
 {% style %}
-  {% # Loads primary font variations with display: swap %}
-  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
-  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ font_1 | font_face: font_display: 'swap' }}
+  {{ font_1 | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ font_1 | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ font_1 | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+
+  {% if has_second_font %}
+    {{ font_2 | font_face: font_display: 'swap' }}
+    {{ font_2 | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+    {{ font_2 | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+    {{ font_2 | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {% endif %}
+
   :root {
-    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
-    --font-primary--style: {{ settings.type_primary_font.style }};
-    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-1--family: {{ font_1.family }}, {{ font_1.fallback_families }};
+    --font-2--family: {% if has_second_font %}{{ font_2.family }}, {{ font_2.fallback_families }}{% else %}var(--font-1--family){% endif %};
+    --font-body: {% if settings.font_body == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
+    --font-h1: {% if settings.font_h1 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
+    --font-h2: {% if settings.font_h2 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
+    --font-h3: {% if settings.font_h3 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
+    --font-h4: {% if settings.font_h4 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
+    --font-h5: {% if settings.font_h5 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
+    --font-h6: {% if settings.font_h6 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
+    --font-primary--family: var(--font-body);
+
     --page-width: {{ settings.max_page_width }};
     --page-margin: {{ settings.min_page_margin }}px;
-    --color-background: {{ settings.background_color }};
-    --color-foreground: {{ settings.foreground_color }};
-    --color-surface-subtle: color-mix(in srgb, {{ settings.foreground_color }} 4%, {{ settings.background_color }});
-    --color-surface-hover: color-mix(in srgb, {{ settings.foreground_color }} 7%, {{ settings.background_color }});
-    --color-muted: {{ settings.muted_color | default: '#525252' }};
-    --color-border: {{ settings.border_color | default: '#e5e7eb' }};
-    --color-accent: {{ settings.accent_color | default: '#171717' }};
-    --color-accent-foreground: {{ settings.accent_foreground_color | default: '#ffffff' }};
     --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --radius-button: {{ settings.button_corner_radius | default: 4 }}px;
+    --radius-card: {{ settings.card_corner_radius | default: 8 }}px;
+
+    --color-error: {{ settings.error_color | default: '#991b1b' }};
+    --color-error-bg: color-mix(in srgb, var(--color-error) 8%, {{ default_scheme.settings.background | default: '#ffffff' }});
+    --color-success: {{ settings.success_color | default: '#065f46' }};
+    --color-success-bg: color-mix(in srgb, var(--color-success) 8%, {{ default_scheme.settings.background | default: '#ffffff' }});
+
+    --color-background: {{ default_scheme.settings.background | default: '#ffffff' }};
+    --color-foreground: {{ default_scheme.settings.text | default: '#171717' }};
+    --color-muted: {{ default_scheme.settings.muted | default: '#525252' }};
+    --color-border: {{ default_scheme.settings.border | default: '#e5e7eb' }};
+    --color-accent: {{ default_scheme.settings.accent | default: '#171717' }};
+    --color-accent-foreground: {{ default_scheme.settings.accent_foreground | default: '#ffffff' }};
+    --color-surface-subtle: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
+    --color-surface-hover: color-mix(in srgb, var(--color-foreground) 8%, var(--color-background));
   }
+
+  {% for scheme in settings.color_schemes %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-foreground: {{ scheme.settings.text }};
+      --color-muted: {{ scheme.settings.muted }};
+      --color-border: {{ scheme.settings.border }};
+      --color-accent: {{ scheme.settings.accent }};
+      --color-accent-foreground: {{ scheme.settings.accent_foreground }};
+      --color-surface-subtle: color-mix(in srgb, var(--color-foreground) 4%, var(--color-background));
+      --color-surface-hover: color-mix(in srgb, var(--color-foreground) 8%, var(--color-background));
+      background-color: var(--color-background);
+      color: var(--color-foreground);
+    }
+  {% endfor %}
 {% endstyle %}

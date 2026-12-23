@@ -33,7 +33,7 @@
               {% if result.object_type == 'product' %}
                 {% render 'product-card', product: result %}
               {% else %}
-                <article class="flex flex-col gap-2 rounded-lg border border-border p-4 text-sm">
+                <article class="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border p-4 text-sm">
                   <a href="{{ result.url }}" class="font-medium text-ink no-underline hover:underline">
                     {{ result.title }}
                   </a>

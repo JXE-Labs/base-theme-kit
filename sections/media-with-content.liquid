@@ -1,9 +1,9 @@
-<section class="block-container">
+<section class="block-container color-{{ section.settings.color_scheme }}">
   <div
     class="grid gap-8 md:grid-cols-2 md:items-center md:gap-12"
     style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
   >
-    <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-subtle {% if section.settings.image_position == 'right' %}md:order-2{% endif %}">
+    <div class="aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-card)] bg-surface-subtle {% if section.settings.image_position == 'right' %}md:order-2{% endif %}">
       {% if section.settings.image != blank %}
         {% render 'image',
           class: 'h-full w-full',
@@ -40,6 +40,12 @@
 {
   "name": "t:general.media_with_content",
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "image_picker",
       "id": "image",

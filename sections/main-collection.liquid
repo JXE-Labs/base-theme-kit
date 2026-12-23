@@ -50,7 +50,7 @@
               {% endif %}
             </summary>
 
-            <div class="absolute left-0 z-20 mt-2 w-64 space-y-3 rounded-lg border border-border bg-surface p-3 shadow-md">
+            <div class="absolute left-0 z-20 mt-2 w-64 space-y-3 rounded-[var(--radius-card)] border border-border bg-surface p-3 shadow-md">
               {% if filter.type == 'price_range' %}
                 <div class="flex items-center gap-2 text-sm">
                   <label class="flex-1 space-y-1">
@@ -121,7 +121,7 @@
 
     {% paginate collection.products by 20 %}
       {% if collection.products.size == 0 %}
-        <div class="rounded-lg border border-border py-16 text-center text-sm text-muted">
+        <div class="rounded-[var(--radius-card)] border border-border py-16 text-center text-sm text-muted">
           {{ 'collection.empty' | t }}
         </div>
       {% else %}

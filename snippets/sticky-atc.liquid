@@ -9,7 +9,7 @@
 <div
   data-sticky-atc
   hidden
-  class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-surface px-4 py-3 shadow-sm md:hidden"
+  class="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-border bg-surface px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-sm md:hidden"
 >
   <div class="min-w-0">
     <p data-sticky-atc-variant class="truncate text-xs text-muted">
@@ -21,7 +21,7 @@
   <button
     type="button"
     data-sticky-atc-button
-    class="min-h-11 shrink-0 cursor-pointer rounded bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink disabled:opacity-50"
+    class="min-h-11 shrink-0 cursor-pointer rounded-[var(--radius-button)] bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink disabled:opacity-50"
     {% unless current_variant.available %}disabled{% endunless %}
   >
     {% if current_variant.available %}

@@ -1,7 +1,4 @@
-<section
-  class="block-container"
-  {% if section.settings.background != blank %}style="background-color: {{ section.settings.background }};"{% endif %}
->
+<section class="block-container color-{{ section.settings.color_scheme }}">
   <div
     class="space-y-5"
     style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;"
@@ -16,9 +13,10 @@
   "blocks": [{ "type": "@theme" }, { "type": "@app" }],
   "settings": [
     {
-      "type": "color",
-      "id": "background",
-      "label": "t:labels.background"
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
     },
     {
       "type": "range",
