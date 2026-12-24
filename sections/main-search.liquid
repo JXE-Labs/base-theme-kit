@@ -21,10 +21,10 @@
 
     {% if search.performed %}
       {% if search.results_count == 0 %}
-        <p class="text-sm text-muted">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+        <p class="text-sm text-muted">{{ 'search.no_results' | t: terms: search.terms }}</p>
       {% else %}
         <p class="text-sm text-muted">
-          {{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}
+          {{ 'search.results_for' | t: terms: search.terms, count: search.results_count }}
         </p>
 
         {% paginate search.results by 20 %}
