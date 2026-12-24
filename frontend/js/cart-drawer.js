@@ -35,6 +35,9 @@ export function initCartDrawer() {
   const msgIncrease = drawer.dataset.msgIncrease || 'Increase quantity';
   const msgError = drawer.dataset.msgError || 'Could not update cart. Please try again.';
 
+  // Cart page rows post `updates[]` by position, so it must reload instead of drifting behind the drawer
+  const onCartPage = window.location.pathname === cartJsonUrl.replace(/\.js$/, '');
+
   let busy = false;
 
   function setError(message) {
@@ -208,6 +211,10 @@ export function initCartDrawer() {
     if (!res.ok) {
       throw new Error(data?.description || data?.message || msgError);
     }
+    if (onCartPage) {
+      window.location.reload();
+      return data;
+    }
     await refresh();
     open();
     return data;
@@ -228,7 +235,7 @@ export function initCartDrawer() {
   // Trigger links (fallback to /cart without JS)
   document.addEventListener('click', (event) => {
     const trigger = event.target.closest('[data-cart-drawer-trigger]');
-    if (!trigger) return;
+    if (!trigger || onCartPage) return;
     event.preventDefault();
     refresh();
     open();
