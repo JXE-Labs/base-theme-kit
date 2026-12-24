@@ -196,6 +196,7 @@ export function initCartDrawer(scope = document) {
   }
 
   async function refresh() {
+    setBusy(true);
     setError('');
     await flushNote();
     try {
@@ -209,6 +210,8 @@ export function initCartDrawer(scope = document) {
     } catch {
       setError(msgError);
       return null;
+    } finally {
+      setBusy(false);
     }
   }
 
