@@ -1,3 +1,4 @@
+import { thumbnailUrl } from './dom.js';
 import { formatMoney } from './money.js';
 
 function el(tag, className, text) {
@@ -60,7 +61,7 @@ export function initSearchDrawer(scope = document) {
         row.href = prod.url;
         if (prod.image) {
           const img = el('img', 'jxe-media-frame jxe-media-img w-12 shrink-0 rounded-[var(--radius-card)] border border-border bg-surface-subtle brightness-[0.96]');
-          img.src = prod.image;
+          img.src = thumbnailUrl(prod.image);
           img.alt = prod.title || '';
           img.loading = 'lazy';
           row.append(img);

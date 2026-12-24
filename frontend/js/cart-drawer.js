@@ -1,3 +1,4 @@
+import { thumbnailUrl } from './dom.js';
 import { formatMoney } from './money.js';
 
 function el(tag, className, text) {
@@ -65,7 +66,7 @@ export function initCartDrawer(scope = document) {
       const link = el('a', 'jxe-media-frame block w-16 shrink-0 overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle');
       link.href = item.url;
       const img = el('img', 'jxe-media-img h-full w-full brightness-[0.96]');
-      img.src = item.image;
+      img.src = thumbnailUrl(item.image);
       img.alt = item.product_title || '';
       img.loading = 'lazy';
       img.width = 64;
