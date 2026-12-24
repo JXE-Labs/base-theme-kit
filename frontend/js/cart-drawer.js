@@ -250,6 +250,12 @@ export function initCartDrawer() {
     }
   }
 
+  async function showError(message) {
+    open();
+    await refresh();
+    setError(message);
+  }
+
   function close() {
     if (drawer.open) {
       drawer.close();
@@ -280,5 +286,5 @@ export function initCartDrawer() {
     noteTimer = setTimeout(saveNote, 400);
   });
 
-  return { open, close, refresh, addItem };
+  return { open, close, refresh, addItem, showError };
 }

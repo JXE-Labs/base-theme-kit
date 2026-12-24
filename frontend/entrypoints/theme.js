@@ -95,10 +95,14 @@ if (cartDrawer) {
     try {
       await cartDrawer.addItem(new FormData(form));
     } catch (err) {
+      const message = err instanceof Error ? err.message : 'Could not add item to cart.';
       if (errorEl) {
-        errorEl.textContent = err instanceof Error ? err.message : 'Could not add item to cart.';
+        errorEl.textContent = message;
         errorEl.hidden = false;
       }
+      // Quick-add cards have no error slot, and sticky ATC submits a form that is off screen
+      const rect = errorEl?.getBoundingClientRect();
+      if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) cartDrawer.showError(message);
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
