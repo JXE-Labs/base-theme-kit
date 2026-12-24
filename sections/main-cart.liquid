@@ -92,7 +92,7 @@
               rows="2"
               placeholder="{{ 'cart.drawer.order_note_placeholder' | t }}"
               class="w-full rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink outline-none focus:border-ink"
-            >{{ cart.note }}</textarea>
+            >{{ cart.note | escape_once }}</textarea>
           </div>
 
           <div class="ml-auto flex flex-col items-end gap-3">
