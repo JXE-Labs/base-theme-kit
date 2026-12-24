@@ -1,0 +1,18 @@
+{% doc %}
+  Playable embed for a non-image product media item.
+
+  @param {media} media - A video, external video, or 3D model.
+{% enddoc %}
+
+<div data-gallery-embed class="h-full w-full [&>*]:h-full [&>*]:w-full">
+  {% case media.media_type %}
+    {% when 'external_video' %}
+      {{ media | external_video_tag }}
+    {% when 'video' %}
+      {{ media | video_tag: controls: true }}
+    {% when 'model' %}
+      {{ media | model_viewer_tag }}
+    {% else %}
+      {{ media | media_tag }}
+  {% endcase %}
+</div>

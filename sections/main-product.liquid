@@ -20,16 +20,21 @@
       class="grid gap-8 md:grid-cols-2 md:gap-12"
     >
       <div data-product-gallery class="space-y-3">
-        {% assign main_image = current_variant.featured_image | default: product.featured_image %}
-        {% if main_image %}
+        {% assign main_media = current_variant.featured_media | default: product.featured_media %}
+        {% if main_media %}
           <div
             data-gallery-main
             class="jxe-media-frame w-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface-subtle"
           >
+            {% assign main_image_class = 'h-full w-full' %}
+            {% if main_media.media_type != 'image' %}
+              {% assign main_image_class = 'h-full w-full hidden' %}
+              {% render 'product-media', media: main_media %}
+            {% endif %}
             {% render 'image',
-              class: 'h-full w-full',
+              class: main_image_class,
               img_class: 'jxe-media-img h-full w-full brightness-[0.96]',
-              image: main_image,
+              image: main_media.preview_image,
               width: 1000,
               widths: '400, 600, 800, 1000',
               sizes: '(min-width: 768px) 50vw, 100vw',
@@ -39,26 +44,32 @@
           </div>
         {% endif %}
 
-        {% if product.images.size > 1 %}
+        {% if product.media.size > 1 %}
           <div class="flex gap-2 overflow-x-auto pb-1">
-            {% for image in product.images %}
+            {% for media in product.media %}
               <button
                 type="button"
                 data-gallery-thumb
-                data-src="{{ image | image_url: width: 1000 }}"
-                data-alt="{{ image.alt | default: product.title | escape }}"
+                data-src="{{ media.preview_image | image_url: width: 1000 }}"
+                data-alt="{{ media.alt | default: product.title | escape }}"
                 aria-label="{{ 'product.thumbnail_alt' | t: index: forloop.index }}"
-                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
-                class="jxe-media-frame w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-card)] border bg-surface-subtle transition-colors duration-150 aria-[current=false]:hover:border-ink/40 {% if forloop.first %}border-ink{% else %}border-border{% endif %}"
+                aria-current="{% if media.id == main_media.id %}true{% else %}false{% endif %}"
+                class="jxe-media-frame relative w-16 shrink-0 cursor-pointer overflow-hidden rounded-[var(--radius-card)] border bg-surface-subtle transition-colors duration-150 aria-[current=false]:hover:border-ink/40 {% if media.id == main_media.id %}border-ink{% else %}border-border{% endif %}"
               >
                 <img
-                  src="{{ image | image_url: width: 160 }}"
-                  alt="{{ image.alt | default: product.title | escape }}"
+                  src="{{ media.preview_image | image_url: width: 160 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
                   width="64"
                   height="80"
                   loading="lazy"
                   class="jxe-media-img h-full w-full brightness-[0.96]"
                 >
+                {% if media.media_type != 'image' %}
+                  <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-surface text-[10px] text-ink">&#9654;&#xFE0E;</span>
+                  </span>
+                  <template>{% render 'product-media', media: media %}</template>
+                {% endif %}
               </button>
             {% endfor %}
           </div>
