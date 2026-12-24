@@ -251,12 +251,19 @@ export function initCartDrawer(scope = document) {
 
   async function addItem(formData) {
     setError('');
-    const res = await fetch(cartAddUrl, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: formData,
-    });
-    const data = await res.json();
+    let res;
+    let data;
+    try {
+      res = await fetch(cartAddUrl, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+      data = await res.json();
+    } catch {
+      // Offline, or an HTML page such as a bot check instead of JSON
+      throw new Error(msgError);
+    }
     if (!res.ok) {
       throw new Error(data?.description || data?.message || msgError);
     }
