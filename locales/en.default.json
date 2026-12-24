@@ -102,6 +102,10 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
   },
+  "meta": {
+    "tagged": "tagged \"{{ tags }}\"",
+    "page": "Page {{ page }}"
+  },
   "password": {
     "title": "This shop is private",
     "password": "Password",

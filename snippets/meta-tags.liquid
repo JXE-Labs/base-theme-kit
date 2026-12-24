@@ -9,6 +9,8 @@
   assign og_description = page_description | default: shop.description | default: shop.name
   assign og_image = page_image | default: settings.social_share_image
 
+  assign tag_list = current_tags | join: ', '
+
   if request.page_type == 'product'
     assign og_type = 'product'
   elsif request.page_type == 'article'
@@ -51,8 +53,8 @@
 
 <title>
   {{ page_title }}
-  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-  {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+  {%- if current_tags %} &ndash; {{ 'meta.tagged' | t: tags: tag_list }}{% endif -%}
+  {%- if current_page != 1 %} &ndash; {{ 'meta.page' | t: page: current_page }}{% endif -%}
   {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
 </title>
 

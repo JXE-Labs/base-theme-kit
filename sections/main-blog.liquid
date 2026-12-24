@@ -1,6 +1,7 @@
 <section class="block-container{% if section.settings.override_color_scheme %} color-{{ section.settings.color_scheme }}{% endif %}">
   <div class="py-8 md:py-12">
-    <h1 class="mb-8 text-2xl font-semibold tracking-tight md:text-3xl">{{ blog.title | default: 'Journal' }}</h1>
+    {% assign default_title = 'blog.title' | t %}
+    <h1 class="mb-8 text-2xl font-semibold tracking-tight md:text-3xl">{{ blog.title | default: default_title }}</h1>
 
     {% paginate blog.articles by 12 %}
       {% if blog.articles.size == 0 %}
