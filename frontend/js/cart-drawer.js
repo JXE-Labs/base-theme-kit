@@ -59,7 +59,7 @@ export function initCartDrawer(scope = document) {
     }
   }
 
-  function buildLineItem(item) {
+  function buildLineItem(item, index) {
     const row = el('div', 'flex gap-3 border-b border-border py-3');
 
     if (item.image) {
@@ -114,20 +114,23 @@ export function initCartDrawer(scope = document) {
     const decBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-surface-hover disabled:opacity-40', '−');
     decBtn.type = 'button';
     decBtn.setAttribute('aria-label', msgDecrease);
-    decBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity - 1));
+    decBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity - 1, index, 'decrease'));
+    decBtn.dataset.cartAction = 'decrease';
 
     const qtyLabel = el('span', 'min-w-8 text-center text-sm tabular-nums', String(item.quantity));
 
     const incBtn = el('button', 'h-10 w-10 cursor-pointer text-base leading-none hover:bg-surface-hover disabled:opacity-40', '+');
     incBtn.type = 'button';
     incBtn.setAttribute('aria-label', msgIncrease);
-    incBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity + 1));
+    incBtn.addEventListener('click', () => changeQuantity(item.key, item.quantity + 1, index, 'increase'));
+    incBtn.dataset.cartAction = 'increase';
 
     qtyGroup.append(decBtn, qtyLabel, incBtn);
 
     const removeBtn = el('button', 'min-h-10 cursor-pointer px-2 text-xs text-muted underline hover:text-ink disabled:opacity-40', msgRemove);
     removeBtn.type = 'button';
-    removeBtn.addEventListener('click', () => changeQuantity(item.key, 0));
+    removeBtn.addEventListener('click', () => changeQuantity(item.key, 0, index, 'remove'));
+    removeBtn.dataset.cartAction = 'remove';
 
     controls.append(qtyGroup, removeBtn);
     body.append(top, controls);
@@ -216,7 +219,13 @@ export function initCartDrawer(scope = document) {
     }
   }
 
-  async function changeQuantity(key, quantity) {
+  // Rows are rebuilt on every change, so keyboard focus moves to the matching new button
+  function restoreFocus(index, action) {
+    const target = itemsEl?.children[index]?.querySelector(`[data-cart-action="${action}"]`);
+    (target || drawer.querySelector('[data-cart-close]'))?.focus();
+  }
+
+  async function changeQuantity(key, quantity, index, action) {
     if (busy) return;
     setBusy(true);
     setError('');
@@ -240,6 +249,7 @@ export function initCartDrawer(scope = document) {
       setError(msgError);
     } finally {
       setBusy(false);
+      restoreFocus(index, action);
     }
   }
 
