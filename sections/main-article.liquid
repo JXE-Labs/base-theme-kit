@@ -39,35 +39,52 @@
 
         {% form 'new_comment', article, class: 'space-y-3 pt-2' %}
           <h3 class="text-sm font-semibold">{{ 'blog.comment_form_title' | t }}</h3>
-          <div class="grid gap-3 md:grid-cols-2">
-            <input
-              type="text"
-              name="comment[author]"
-              aria-label="{{ 'blog.comment_form_name' | t }}"
-              placeholder="{{ 'blog.comment_form_name' | t }}"
-              class="rounded border border-border px-3 py-2 text-sm"
+          {% if form.posted_successfully? %}
+            <p role="status" class="rounded-[var(--radius-input)] bg-success-bg px-3 py-2 text-sm font-medium text-success">
+              {% if blog.moderated? %}
+                {{ 'blog.comment_success_moderated' | t }}
+              {% else %}
+                {{ 'blog.comment_success' | t }}
+              {% endif %}
+            </p>
+          {% else %}
+            {% if form.errors %}
+              <div role="alert" class="rounded-[var(--radius-input)] bg-error-bg px-3 py-2 text-xs text-error">
+                {{ form.errors | default_errors }}
+              </div>
+            {% endif %}
+            <div class="grid gap-3 md:grid-cols-2">
+              <input
+                type="text"
+                name="comment[author]"
+                value="{{ form.author | escape }}"
+                aria-label="{{ 'blog.comment_form_name' | t }}"
+                placeholder="{{ 'blog.comment_form_name' | t }}"
+                class="rounded border border-border px-3 py-2 text-sm"
+              >
+              <input
+                type="email"
+                name="comment[email]"
+                value="{{ form.email | escape }}"
+                aria-label="{{ 'blog.comment_form_email' | t }}"
+                placeholder="{{ 'blog.comment_form_email' | t }}"
+                class="rounded border border-border px-3 py-2 text-sm"
+              >
+            </div>
+            <textarea
+              name="comment[body]"
+              rows="4"
+              aria-label="{{ 'blog.comment_form_body' | t }}"
+              placeholder="{{ 'blog.comment_form_body' | t }}"
+              class="w-full rounded border border-border px-3 py-2 text-sm"
+            >{{ form.body | escape }}</textarea>
+            <button
+              type="submit"
+              class="min-h-11 cursor-pointer rounded bg-primary px-5 py-2.5 text-sm font-medium text-on-primary hover:opacity-90"
             >
-            <input
-              type="email"
-              name="comment[email]"
-              aria-label="{{ 'blog.comment_form_email' | t }}"
-              placeholder="{{ 'blog.comment_form_email' | t }}"
-              class="rounded border border-border px-3 py-2 text-sm"
-            >
-          </div>
-          <textarea
-            name="comment[body]"
-            rows="4"
-            aria-label="{{ 'blog.comment_form_body' | t }}"
-            placeholder="{{ 'blog.comment_form_body' | t }}"
-            class="w-full rounded border border-border px-3 py-2 text-sm"
-          ></textarea>
-          <button
-            type="submit"
-            class="min-h-11 cursor-pointer rounded bg-primary px-5 py-2.5 text-sm font-medium text-on-primary hover:opacity-90"
-          >
-            {{ 'blog.comment_form_submit' | t }}
-          </button>
+              {{ 'blog.comment_form_submit' | t }}
+            </button>
+          {% endif %}
         {% endform %}
       </div>
     {% endif %}
