@@ -22,15 +22,27 @@
     </button>
   </div>
 
-  <nav class="flex flex-1 flex-col gap-1 p-4 text-base font-medium">
+  <nav class="flex flex-1 flex-col gap-1 overflow-y-auto p-4 text-base font-medium">
     {% if menu.links.size > 0 %}
       {% for link in menu.links %}
-        <a
-          href="{{ link.url }}"
-          class="rounded px-3 py-2.5 text-ink no-underline hover:bg-surface-hover"
-        >
-          {{ link.title }}
-        </a>
+        {% if link.links.size > 0 %}
+          <details class="group">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded px-3 py-2.5 text-ink hover:bg-surface-hover [&::-webkit-details-marker]:hidden">
+              {{ link.title }}
+              <span class="transition-transform motion-reduce:transition-none group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <div class="pl-3">
+              {% render 'menu-links', link: link %}
+            </div>
+          </details>
+        {% else %}
+          <a
+            href="{{ link.url }}"
+            class="rounded px-3 py-2.5 text-ink no-underline hover:bg-surface-hover"
+          >
+            {{ link.title }}
+          </a>
+        {% endif %}
       {% endfor %}
     {% else %}
       <a href="{{ routes.root_url }}" class="rounded px-3 py-2.5 text-ink no-underline hover:bg-surface-hover">

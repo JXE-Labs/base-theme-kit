@@ -24,7 +24,21 @@
     <nav class="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="{{ 'header.menu' | t }}">
       {% if section.settings.menu.links.size > 0 %}
         {% for link in section.settings.menu.links %}
-          <a class="text-ink/85 no-underline hover:text-ink" href="{{ link.url }}">{{ link.title }}</a>
+          {% if link.links.size > 0 %}
+            <details data-dropdown name="header-menu" class="group relative">
+              <summary class="flex min-h-10 cursor-pointer list-none items-center gap-1 text-ink/85 hover:text-ink [&::-webkit-details-marker]:hidden">
+                {{ link.title }}
+                <svg class="h-3 w-3 transition-transform motion-reduce:transition-none group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+                </svg>
+              </summary>
+              <div class="absolute left-0 top-full z-20 max-h-[70vh] w-56 overflow-y-auto rounded-[var(--radius-card)] border border-border bg-surface p-2 shadow-md">
+                {% render 'menu-links', link: link %}
+              </div>
+            </details>
+          {% else %}
+            <a class="text-ink/85 no-underline hover:text-ink" href="{{ link.url }}">{{ link.title }}</a>
+          {% endif %}
         {% endfor %}
       {% else %}
         <a class="text-ink/85 no-underline hover:text-ink" href="{{ routes.all_products_collection_url }}">

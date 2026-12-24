@@ -42,7 +42,7 @@
         {% endif %}
 
         {% for filter in collection.filters %}
-          <details data-filter-details class="group relative">
+          <details data-dropdown class="group relative">
             <summary class="flex min-h-10 cursor-pointer list-none items-center gap-1.5 rounded border border-border bg-surface px-3.5 py-2 text-sm font-medium hover:border-ink">
               <span>{{ filter.label }}</span>
               {% if filter.active_values.size > 0 %}

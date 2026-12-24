@@ -67,16 +67,16 @@ document.addEventListener('click', (event) => {
   input.value = String(next);
 });
 
-// Close collection filter dropdowns on outside click or Escape
+// Close filter and menu dropdowns on outside click or Escape
 document.addEventListener('click', (event) => {
-  document.querySelectorAll('details[data-filter-details][open]').forEach((details) => {
+  document.querySelectorAll('details[data-dropdown][open]').forEach((details) => {
     if (!details.contains(event.target)) details.open = false;
   });
 });
 
 document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
-  document.querySelectorAll('details[data-filter-details][open]').forEach((details) => {
+  document.querySelectorAll('details[data-dropdown][open]').forEach((details) => {
     details.open = false;
     details.querySelector('summary')?.focus();
   });

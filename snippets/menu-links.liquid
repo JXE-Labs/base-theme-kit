@@ -1,0 +1,19 @@
+{% doc %}
+  Submenu links for a parent menu item: the parent itself, then its children and grandchildren.
+
+  @param {object} link - The parent Shopify link object.
+{% enddoc %}
+
+<a href="{{ link.url }}" class="flex min-h-11 items-center rounded px-3 py-2 text-sm font-medium text-ink no-underline hover:bg-surface-hover">
+  {{ link.title }}
+</a>
+{% for child in link.links %}
+  <a href="{{ child.url }}" class="flex min-h-11 items-center rounded px-3 py-2 text-sm text-ink/85 no-underline hover:bg-surface-hover hover:text-ink">
+    {{ child.title }}
+  </a>
+  {% for grandchild in child.links %}
+    <a href="{{ grandchild.url }}" class="flex min-h-11 items-center rounded py-2 pl-6 pr-3 text-sm text-muted no-underline hover:bg-surface-hover hover:text-ink">
+      {{ grandchild.title }}
+    </a>
+  {% endfor %}
+{% endfor %}
