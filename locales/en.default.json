@@ -19,7 +19,6 @@
     "comment_form_title": "Add a comment",
     "comment_success": "Your comment was posted.",
     "comment_success_moderated": "Your comment was submitted and will appear after review.",
-    "read_more": "Read article",
     "back_to_blog": "Back to blog"
   },
   "cart": {
@@ -27,8 +26,6 @@
     "title": "Cart",
     "update": "Update",
     "remove": "Remove",
-    "product": "Product",
-    "price": "Price",
     "quantity": "Quantity",
     "total": "Total",
     "empty": "Your cart is currently empty.",
@@ -37,7 +34,6 @@
       "empty": "Your cart is empty.",
       "continue_shopping": "Continue shopping",
       "subtotal": "Subtotal",
-      "discounts": "Discounts",
       "order_note": "Add order note",
       "order_note_placeholder": "Delivery instructions or gift note...",
       "decrease_quantity": "Decrease quantity",
@@ -84,14 +80,7 @@
     "home": "Home"
   },
   "home": {
-    "hero_title": "Thoughtfully made essentials for everyday rituals",
-    "hero_body": "Built for fast mobile browsing, clear product choices, and frictionless checkout.",
-    "hero_cta_primary": "Shop all",
-    "hero_cta_secondary": "Browse collections",
-    "featured_title": "Featured products",
-    "view_all": "View all",
-    "collections_title": "Shop by collection",
-    "recommendations_title": "You may also like"
+    "view_all": "View all"
   },
   "product": {
     "breadcrumb": "Breadcrumb",

@@ -206,8 +206,7 @@
   }
 
   /* Variant picker (consolidated from Horizon; consumes css-variables.liquid tokens directly) */
-  .variant-picker,
-  .variant-picker__form {
+  .variant-picker {
     width: 100%;
   }
 

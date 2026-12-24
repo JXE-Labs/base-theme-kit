@@ -1,12 +1,5 @@
-import { thumbnailUrl } from './dom.js';
+import { el, thumbnailUrl } from './dom.js';
 import { formatMoney } from './money.js';
-
-function el(tag, className, text) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
 
 /**
  * Predictive search drawer powered by Shopify's /search/suggest.json.

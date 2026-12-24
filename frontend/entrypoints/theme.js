@@ -1,4 +1,3 @@
-import { initHeaderHeight } from '../js/header-height.js';
 import { initCartDrawer } from '../js/cart-drawer.js';
 import { initVariantPickers } from '../js/variant-picker.js';
 import { initStickyAtc } from '../js/sticky-atc.js';
@@ -6,7 +5,6 @@ import { initSearchDrawer } from '../js/search-drawer.js';
 import { initProductGallery } from '../js/product-gallery.js';
 import { initRecommendations } from '../js/recommendations.js';
 
-initHeaderHeight();
 let cartDrawer = null;
 
 function initSections(scope) {

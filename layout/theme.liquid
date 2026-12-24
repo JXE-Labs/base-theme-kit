@@ -32,19 +32,6 @@
 
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
 
-    <script>
-      window.measureHeaderHeights = (function () {
-        let measured = false;
-        return function measureHeaderHeights() {
-          if (measured) return;
-          const header = document.querySelector('#header-component');
-          if (!header) return;
-          measured = true;
-          document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
-        };
-      })();
-    </script>
-
     {% render 'meta-tags' %}
 
     {{ content_for_header }}
