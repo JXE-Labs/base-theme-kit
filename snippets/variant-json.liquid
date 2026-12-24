@@ -1,0 +1,17 @@
+{% doc %}
+  JSON object for one variant, consumed by variant-picker.js.
+
+  @param {object} variant - The Shopify variant object.
+{% enddoc %}
+
+{
+  "id": {{ variant.id | json }},
+  "title": {{ variant.title | json }},
+  "options": {{ variant.options | json }},
+  "available": {{ variant.available | json }},
+  "price": {{ variant.price | json }},
+  "compare_at_price": {{ variant.compare_at_price | json }},
+  "unit_price": {% if variant.unit_price_measurement %}{{ variant.unit_price | json }}{% else %}null{% endif %},
+  "unit_price_label": {% if variant.unit_price_measurement %}{% capture unit_ref %}{% if variant.unit_price_measurement.reference_value != 1 %}{{ variant.unit_price_measurement.reference_value }}{% endif %}{{ variant.unit_price_measurement.reference_unit }}{% endcapture %}{{ unit_ref | strip | json }}{% else %}null{% endif %},
+  "featured_image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1000 | json }}{% else %}null{% endif %}
+}

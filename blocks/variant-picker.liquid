@@ -1,9 +1,23 @@
 {% doc %}
   Radio-backed variant selector mapped directly to Shopify product.variants.
-  Includes unit_price fields so variant-picker.js stays in sync.
+  product.variants stops at 250, so larger products embed only the current
+  variant and variant-picker.js fetches each selection via option_values.
 {% enddoc %}
 
-<div class="variant-picker" data-variant-picker {{ block.shopify_attributes }}>
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign deferred = false
+  if product.variants_count > 250
+    assign deferred = true
+  endif
+%}
+
+<div
+  class="variant-picker"
+  data-variant-picker
+  {% if deferred %}data-variants-url="{{ product.url }}" data-section-id="{{ section.id }}"{% endif %}
+  {{ block.shopify_attributes }}
+>
   {% unless product.has_only_default_variant %}
     {% for option in product.options_with_values %}
       <fieldset class="variant-option variant-option--buttons" data-option-position="{{ option.position }}">
@@ -16,7 +30,8 @@
               type="radio"
               name="options[{{ option.name | escape }}]"
               value="{{ value | escape }}"
-              data-option-available="true"
+              data-option-value-id="{{ value.id }}"
+              data-option-available="{% if value.variant.available %}true{% else %}false{% endif %}"
               {% if option.selected_value == value %}checked{% endif %}
             >
             <span class="variant-option__button-label__text">{{ value }}</span>
@@ -28,19 +43,13 @@
 
   <script type="application/json" data-variants>
     [
-      {%- for variant in product.variants -%}
-        {
-          "id": {{ variant.id | json }},
-          "title": {{ variant.title | json }},
-          "options": {{ variant.options | json }},
-          "available": {{ variant.available | json }},
-          "price": {{ variant.price | json }},
-          "compare_at_price": {{ variant.compare_at_price | json }},
-          "unit_price": {% if variant.unit_price_measurement %}{{ variant.unit_price | json }}{% else %}null{% endif %},
-          "unit_price_label": {% if variant.unit_price_measurement %}{% capture unit_ref %}{% if variant.unit_price_measurement.reference_value != 1 %}{{ variant.unit_price_measurement.reference_value }}{% endif %}{{ variant.unit_price_measurement.reference_unit }}{% endcapture %}{{ unit_ref | strip | json }}{% else %}null{% endif %},
-          "featured_image": {% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1000 | json }}{% else %}null{% endif %}
-        }{% unless forloop.last %},{% endunless %}
-      {%- endfor -%}
+      {%- if deferred -%}
+        {%- if current_variant -%}{% render 'variant-json', variant: current_variant %}{%- endif -%}
+      {%- else -%}
+        {%- for variant in product.variants -%}
+          {% render 'variant-json', variant: variant %}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      {%- endif -%}
     ]
   </script>
 </div>

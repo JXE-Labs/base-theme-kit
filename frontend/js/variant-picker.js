@@ -24,7 +24,10 @@ export function initVariantPickers() {
     } catch {
       return;
     }
-    if (!variants.length) return;
+
+    // Set only for products above Liquid's 250-variant cap
+    const variantsUrl = picker?.dataset.variantsUrl;
+    if (!variants.length && !variantsUrl) return;
 
     const moneyFormat = root.dataset.moneyFormat || '{{amount}}';
     const labelAdd = submitBtn?.dataset.labelAdd || 'Add to cart';
@@ -54,6 +57,37 @@ export function initVariantPickers() {
       });
     }
 
+    let controller;
+
+    async function fetchVariant() {
+      controller?.abort();
+      controller = new AbortController();
+      const { signal } = controller;
+      if (submitBtn) submitBtn.disabled = true;
+      if (paymentBtnWrap) paymentBtnWrap.hidden = true;
+
+      const url = new URL(variantsUrl, window.location.origin);
+      const ids = [...picker.querySelectorAll('input[type="radio"]:checked')].map((input) => input.dataset.optionValueId);
+      url.searchParams.set('section_id', picker.dataset.sectionId);
+      url.searchParams.set('option_values', ids.join(','));
+
+      try {
+        const res = await fetch(url, { signal });
+        if (!res.ok) throw new Error('Variant fetch failed');
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        if (signal.aborted) return;
+        variants = JSON.parse(doc.querySelector('[data-variants]').textContent);
+        picker.querySelectorAll('input[type="radio"]').forEach((input) => {
+          const incoming = doc.getElementById(input.id);
+          if (incoming) input.dataset.optionAvailable = incoming.dataset.optionAvailable;
+        });
+      } catch {
+        if (signal.aborted) return;
+        variants = [];
+      }
+      applyVariant();
+    }
+
     function emit(variant) {
       root.dispatchEvent(
         new CustomEvent('jxe:variant-change', {
@@ -71,7 +105,7 @@ export function initVariantPickers() {
 
     function applyVariant() {
       const selectedOptions = getSelectedOptions();
-      updateOptionAvailability(selectedOptions);
+      if (!variantsUrl) updateOptionAvailability(selectedOptions);
 
       const variant = variants.find((v) =>
         v.options.every((opt, i) => opt === selectedOptions[i]),
@@ -152,10 +186,10 @@ export function initVariantPickers() {
     }
 
     if (picker) {
-      picker.addEventListener('change', applyVariant);
+      picker.addEventListener('change', variantsUrl ? fetchVariant : applyVariant);
     }
 
     // Set initial availability flags cleanly
-    updateOptionAvailability(getSelectedOptions());
+    if (!variantsUrl) updateOptionAvailability(getSelectedOptions());
   });
 }
