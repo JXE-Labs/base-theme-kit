@@ -8,6 +8,7 @@ Lean Online Store 2.0 Shopify base theme for JXE Labs D2C templates. Uses `secti
 bun install
 bun run build        # compiles assets/base.css and assets/jxe-theme.js
 bun run dev          # vite build --watch (run alongside shopify theme dev)
+bun run test         # money formatter unit test
 bun run check        # shopify theme check
 ```
 

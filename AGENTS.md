@@ -43,5 +43,6 @@ assets/                  → single compiled base.css + jxe-theme.js, SVGs
 bun install          # install Vite 8 + Tailwind v4
 bun run dev          # vite build --watch (alongside shopify theme dev)
 bun run build        # production assets/base.css + assets/jxe-theme.js
+bun run test         # money formatter unit test
 bun run check        # shopify theme check
 ```

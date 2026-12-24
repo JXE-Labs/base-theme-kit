@@ -1,6 +1,12 @@
 name: CI
 on: [push]
 jobs:
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm test
   theme-check:
     name: Theme Check
     runs-on: ubuntu-latest

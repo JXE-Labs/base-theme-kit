@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
+    "test": "node --test frontend/js/money.test.js",
     "check": "shopify theme check"
   },
   "devDependencies": {

@@ -7,7 +7,7 @@
   data-cart-add-url="{{ routes.cart_add_url }}.js"
   data-cart-change-url="{{ routes.cart_change_url }}.js"
   data-cart-update-url="{{ routes.cart_update_url }}.js"
-  data-money-format="{{ shop.money_format | escape }}"
+  data-money-format="{{ shop.money_format | escape_once }}"
   data-msg-remove="{{ 'cart.remove' | t | escape }}"
   data-msg-decrease="{{ 'cart.drawer.decrease_quantity' | t | escape }}"
   data-msg-increase="{{ 'cart.drawer.increase_quantity' | t | escape }}"
