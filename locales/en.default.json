@@ -11,7 +11,7 @@
     "title": "Journal",
     "empty": "No articles yet.",
     "article_comments": "Comments",
-    "article_metadata_html": "{{ date }} by {{ author }}",
+    "article_metadata": "{{ date }} by {{ author }}",
     "comment_form_body": "Comment",
     "comment_form_email": "Email",
     "comment_form_name": "Name",

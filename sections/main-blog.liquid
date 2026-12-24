@@ -29,7 +29,7 @@
                 </h2>
                 <p class="text-xs text-muted">
                   {% assign date = article.published_at | date: format: 'abbreviated_date' %}
-                  {{ 'blog.article_metadata_html' | t: date: date, author: article.author }}
+                  {{ 'blog.article_metadata' | t: date: date, author: article.author }}
                 </p>
                 {% if article.excerpt_or_content != blank %}
                   <p class="line-clamp-3 text-muted">{{ article.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
