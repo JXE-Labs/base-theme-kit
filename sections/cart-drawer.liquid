@@ -64,6 +64,7 @@
         <textarea
           data-cart-note
           name="note"
+          form="jxe-cart-checkout"
           rows="2"
           aria-label="{{ 'cart.drawer.order_note' | t }}"
           placeholder="{{ 'cart.drawer.order_note_placeholder' | t }}"
@@ -79,7 +80,7 @@
       <span data-cart-subtotal>{{ cart.total_price | money }}</span>
     </div>
 
-    <form action="{{ routes.cart_url }}" method="post">
+    <form id="jxe-cart-checkout" action="{{ routes.cart_url }}" method="post">
       <button
         type="submit"
         name="checkout"

@@ -39,6 +39,8 @@ export function initCartDrawer() {
   const onCartPage = window.location.pathname === cartJsonUrl.replace(/\.js$/, '');
 
   let busy = false;
+  let noteTimer;
+  let noteSave = Promise.resolve();
 
   function setError(message) {
     if (!errorEl) return;
@@ -158,8 +160,29 @@ export function initCartDrawer() {
     });
   }
 
+  function saveNote() {
+    clearTimeout(noteTimer);
+    noteTimer = undefined;
+    noteSave = fetch(cartUpdateUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ note: noteEl.value }),
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('Note save failed');
+      })
+      .catch(() => setError(msgError));
+  }
+
+  // Cart responses overwrite the textarea, so a typed note must reach Shopify first
+  function flushNote() {
+    if (noteTimer) saveNote();
+    return noteSave;
+  }
+
   async function refresh() {
     setError('');
+    await flushNote();
     try {
       const res = await fetch(cartJsonUrl, {
         headers: { Accept: 'application/json' },
@@ -178,6 +201,7 @@ export function initCartDrawer() {
     if (busy) return;
     setBusy(true);
     setError('');
+    await flushNote();
     try {
       const res = await fetch(cartChangeUrl, {
         method: 'POST',
@@ -251,19 +275,10 @@ export function initCartDrawer() {
   });
 
   // Debounced order note save via /cart/update.js
-  if (noteEl) {
-    let noteTimer;
-    noteEl.addEventListener('input', () => {
-      clearTimeout(noteTimer);
-      noteTimer = setTimeout(() => {
-        fetch(cartUpdateUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ note: noteEl.value }),
-        }).catch(() => {});
-      }, 400);
-    });
-  }
+  noteEl?.addEventListener('input', () => {
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(saveNote, 400);
+  });
 
   return { open, close, refresh, addItem };
 }
