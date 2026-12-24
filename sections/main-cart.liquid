@@ -38,8 +38,26 @@
                     {% unless item.variant.title == 'Default Title' %}
                       <p class="text-xs text-muted">{{ item.variant.title }}</p>
                     {% endunless %}
+                    {% for property in item.properties %}
+                      {% assign property_key = property.first | slice: 0 %}
+                      {% if property.last != blank and property_key != '_' %}
+                        <p class="break-words text-xs text-muted">
+                          {{ property.first | escape }}:
+                          {% if property.last contains '/uploads/' %}{{ property.last | split: '/' | last | escape }}{% else %}{{ property.last | escape }}{% endif %}
+                        </p>
+                      {% endif %}
+                    {% endfor %}
+                    {% if item.selling_plan_allocation %}
+                      <p class="text-xs text-muted">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+                    {% endif %}
+                    {% for allocation in item.line_level_discount_allocations %}
+                      <p class="text-xs text-success">{{ allocation.discount_application.title }}: &minus;{{ allocation.amount | money }}</p>
+                    {% endfor %}
                   </div>
                   <span class="shrink-0 text-right text-sm font-medium tabular-nums">
+                    {% if item.original_line_price > item.final_line_price %}
+                      <s class="mr-1 font-normal text-muted">{{ item.original_line_price | money }}</s>
+                    {% endif %}
                     {{ item.final_line_price | money }}
                   </span>
                 </div>

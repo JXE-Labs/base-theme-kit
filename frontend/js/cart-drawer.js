@@ -86,7 +86,25 @@ export function initCartDrawer(scope = document) {
       titles.append(el('p', 'truncate text-xs text-muted', item.variant_title));
     }
 
-    const price = el('span', 'shrink-0 text-sm font-medium tabular-nums', formatMoney(item.final_line_price, moneyFormat));
+    // Shopify hides `_` keys by convention; uploads show the file name only
+    Object.entries(item.properties || {}).forEach(([key, value]) => {
+      if (!value || key.startsWith('_')) return;
+      const text = String(value).includes('/uploads/') ? value.split('/').pop() : value;
+      titles.append(el('p', 'break-words text-xs text-muted', `${key}: ${text}`));
+    });
+
+    const planName = item.selling_plan_allocation?.selling_plan?.name;
+    if (planName) titles.append(el('p', 'text-xs text-muted', planName));
+
+    (item.line_level_discount_allocations || []).forEach(({ amount, discount_application: discount }) => {
+      titles.append(el('p', 'text-xs text-success', `${discount.title}: −${formatMoney(amount, moneyFormat)}`));
+    });
+
+    const price = el('span', 'shrink-0 text-right text-sm font-medium tabular-nums');
+    if (item.original_line_price > item.final_line_price) {
+      price.append(el('s', 'mr-1 font-normal text-muted', formatMoney(item.original_line_price, moneyFormat)));
+    }
+    price.append(formatMoney(item.final_line_price, moneyFormat));
     top.append(titles, price);
 
     const controls = el('div', 'flex items-center justify-between');
