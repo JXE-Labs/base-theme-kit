@@ -1,8 +1,8 @@
 /**
  * Simple clickable thumbnail switcher for the PDP gallery.
  */
-export function initProductGallery() {
-  document.querySelectorAll('[data-product-gallery]').forEach((gallery) => {
+export function initProductGallery(scope = document) {
+  scope.querySelectorAll('[data-product-gallery]').forEach((gallery) => {
     const mainImg = gallery.querySelector('[data-gallery-main] img');
     const thumbs = [...gallery.querySelectorAll('[data-gallery-thumb]')];
     if (!mainImg || thumbs.length < 2) return;

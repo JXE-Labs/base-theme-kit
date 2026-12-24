@@ -3,8 +3,8 @@
  * load via Section Rendering API (?section_id=...) so recommendations are
  * ready by the time the shopper scrolls down.
  */
-export function initRecommendations() {
-  const containers = document.querySelectorAll('[data-recommendations-url]');
+export function initRecommendations(scope = document) {
+  const containers = scope.querySelectorAll('[data-recommendations-url]');
   if (!containers.length) return;
 
   async function load(container) {

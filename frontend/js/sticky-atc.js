@@ -2,9 +2,9 @@
  * Bottom-anchored mobile ATC bar. Appears when the main PDP Add-to-Cart
  * scrolls out of view and mirrors `jxe:variant-change`.
  */
-export function initStickyAtc() {
-  const bar = document.querySelector('[data-sticky-atc]');
-  const root = document.querySelector('[data-product-root]');
+export function initStickyAtc(scope = document) {
+  const bar = scope.querySelector('[data-sticky-atc]');
+  const root = scope.querySelector('[data-product-root]');
   const mainSubmit = root?.querySelector('[data-product-submit]');
   const form = root?.querySelector('[data-product-form]');
 

@@ -11,8 +11,8 @@ function el(tag, className, text) {
  * Native <dialog> slide-out Cart Drawer backed by Shopify's standard
  * /cart.js, /cart/add.js, /cart/change.js, and /cart/update.js endpoints.
  */
-export function initCartDrawer() {
-  const drawer = document.querySelector('#jxe-cart-drawer');
+export function initCartDrawer(scope = document) {
+  const drawer = scope.querySelector('#jxe-cart-drawer');
   if (!drawer) return null;
 
   const cartJsonUrl = drawer.dataset.cartJsonUrl || '/cart.js';
@@ -262,22 +262,8 @@ export function initCartDrawer() {
     }
   }
 
-  // Trigger links (fallback to /cart without JS)
-  document.addEventListener('click', (event) => {
-    const trigger = event.target.closest('[data-cart-drawer-trigger]');
-    if (!trigger || onCartPage) return;
-    event.preventDefault();
-    refresh();
-    open();
-  });
-
   drawer.querySelectorAll('[data-cart-close]').forEach((btn) => {
     btn.addEventListener('click', close);
-  });
-
-  // Backdrop click closes dialog
-  drawer.addEventListener('click', (event) => {
-    if (event.target === drawer) close();
   });
 
   // Debounced order note save via /cart/update.js
@@ -286,5 +272,5 @@ export function initCartDrawer() {
     noteTimer = setTimeout(saveNote, 400);
   });
 
-  return { open, close, refresh, addItem, showError };
+  return { open, refresh, addItem, showError, onCartPage };
 }

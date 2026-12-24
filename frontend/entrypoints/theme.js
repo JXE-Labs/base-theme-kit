@@ -7,12 +7,30 @@ import { initProductGallery } from '../js/product-gallery.js';
 import { initRecommendations } from '../js/recommendations.js';
 
 initHeaderHeight();
-const cartDrawer = initCartDrawer();
-initVariantPickers();
-initStickyAtc();
-initSearchDrawer();
-initProductGallery();
-initRecommendations();
+let cartDrawer = null;
+
+function initSections(scope) {
+  cartDrawer = initCartDrawer(scope) || cartDrawer;
+  initVariantPickers(scope);
+  initStickyAtc(scope);
+  initSearchDrawer(scope);
+  initProductGallery(scope);
+  initRecommendations(scope);
+}
+
+initSections(document);
+
+// Theme Editor replaces a section's HTML on every setting change
+document.addEventListener('shopify:section:load', (event) => initSections(event.target));
+
+// Cart links (fallback to /cart without JS)
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('[data-cart-drawer-trigger]')) return;
+  if (!cartDrawer || cartDrawer.onCartPage) return;
+  event.preventDefault();
+  cartDrawer.refresh();
+  cartDrawer.open();
+});
 
 // Generic native <dialog> triggers (mobile nav, search drawer)
 document.addEventListener('click', (event) => {
@@ -34,10 +52,8 @@ document.addEventListener('click', (event) => {
 });
 
 // Close dialogs on backdrop click
-document.querySelectorAll('dialog.jxe-drawer').forEach((dialog) => {
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
+document.addEventListener('click', (event) => {
+  if (event.target.matches('dialog.jxe-drawer')) event.target.close();
 });
 
 // Quantity stepper buttons
@@ -67,47 +83,44 @@ document.addEventListener('keydown', (event) => {
 });
 
 // Collection sort auto-submit
-document.querySelectorAll('[data-collection-sort]').forEach((select) => {
-  select.addEventListener('change', () => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('sort_by', select.value);
-    window.location.href = url.toString();
-  });
+document.addEventListener('change', (event) => {
+  if (!event.target.matches('[data-collection-sort]')) return;
+  const url = new URL(window.location.href);
+  url.searchParams.set('sort_by', event.target.value);
+  window.location.href = url.toString();
 });
 
 // Intercept PDP forms and quick-add forms for AJAX cart drawer
-if (cartDrawer) {
-  document.addEventListener('submit', async (event) => {
-    const form = event.target.closest('[data-product-form], [data-quick-add-form]');
-    if (!form) return;
-    event.preventDefault();
+document.addEventListener('submit', async (event) => {
+  const form = event.target.closest('[data-product-form], [data-quick-add-form]');
+  if (!form || !cartDrawer) return;
+  event.preventDefault();
 
-    const errorEl = form.querySelector('[data-product-form-error]');
-    const submitBtn = form.querySelector('[data-product-submit], [data-quick-add-submit]');
+  const errorEl = form.querySelector('[data-product-form-error]');
+  const submitBtn = form.querySelector('[data-product-submit], [data-quick-add-submit]');
+  if (errorEl) {
+    errorEl.textContent = '';
+    errorEl.hidden = true;
+  }
+
+  const prevText = submitBtn?.textContent;
+  if (submitBtn) submitBtn.disabled = true;
+
+  try {
+    await cartDrawer.addItem(new FormData(form));
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Could not add item to cart.';
     if (errorEl) {
-      errorEl.textContent = '';
-      errorEl.hidden = true;
+      errorEl.textContent = message;
+      errorEl.hidden = false;
     }
-
-    const prevText = submitBtn?.textContent;
-    if (submitBtn) submitBtn.disabled = true;
-
-    try {
-      await cartDrawer.addItem(new FormData(form));
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Could not add item to cart.';
-      if (errorEl) {
-        errorEl.textContent = message;
-        errorEl.hidden = false;
-      }
-      // Quick-add cards have no error slot, and sticky ATC submits a form that is off screen
-      const rect = errorEl?.getBoundingClientRect();
-      if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) cartDrawer.showError(message);
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        if (prevText) submitBtn.textContent = prevText;
-      }
+    // Quick-add cards have no error slot, and sticky ATC submits a form that is off screen
+    const rect = errorEl?.getBoundingClientRect();
+    if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) cartDrawer.showError(message);
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      if (prevText) submitBtn.textContent = prevText;
     }
-  });
-}
+  }
+});

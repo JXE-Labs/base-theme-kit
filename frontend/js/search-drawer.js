@@ -11,8 +11,8 @@ function el(tag, className, text) {
  * Predictive search drawer powered by Shopify's /search/suggest.json.
  * Falls back cleanly to standard /search?q=... submit without JS.
  */
-export function initSearchDrawer() {
-  const drawer = document.querySelector('#jxe-search-drawer');
+export function initSearchDrawer(scope = document) {
+  const drawer = scope.querySelector('#jxe-search-drawer');
   if (!drawer) return;
 
   const input = drawer.querySelector('[data-predictive-input]');
@@ -110,13 +110,5 @@ export function initSearchDrawer() {
       return;
     }
     timer = setTimeout(() => runSearch(query), 200);
-  });
-
-  // Focus input cleanly whenever search drawer opens
-  document.addEventListener('click', (event) => {
-    const opener = event.target.closest('[data-dialog-open="jxe-search-drawer"]');
-    if (opener) {
-      setTimeout(() => input.focus(), 60);
-    }
   });
 }

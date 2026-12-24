@@ -5,8 +5,8 @@ import { formatMoney } from './money.js';
  * hidden input[name="id"], displayed price, availability, and emits
  * `jxe:variant-change` for Sticky Mobile ATC.
  */
-export function initVariantPickers() {
-  document.querySelectorAll('[data-product-root]').forEach((root) => {
+export function initVariantPickers(scope = document) {
+  scope.querySelectorAll('[data-product-root]').forEach((root) => {
     const variantsNode = root.querySelector('[data-variants]');
     const idInput = root.querySelector('[data-variant-id-input]');
     const priceEl = root.querySelector('[data-product-price]');
