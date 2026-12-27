@@ -65,6 +65,19 @@ document.addEventListener('click', (event) => {
   input.value = String(next);
 });
 
+// Dropdown panels start at their button, so pull one back when it would leave the screen
+document.addEventListener(
+  'toggle',
+  ({ target }) => {
+    if (!target.matches('details[data-dropdown][open]')) return;
+    const panel = target.querySelector('summary + *');
+    panel.style.translate = '';
+    const overflow = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - 16);
+    if (overflow > 0) panel.style.translate = `${-overflow}px`;
+  },
+  true, // toggle does not bubble
+);
+
 // Close filter and menu dropdowns on outside click or Escape
 document.addEventListener('click', (event) => {
   document.querySelectorAll('details[data-dropdown][open]').forEach((details) => {
