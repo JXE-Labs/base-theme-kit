@@ -107,10 +107,7 @@
   },
   "localization": {
     "country": "Country",
-    "language": "Language",
-    "update": "Update",
-    "update_country": "Update country",
-    "update_language": "Update language"
+    "language": "Language"
   },
   "meta": {
     "tagged": "tagged \"{{ tags }}\"",

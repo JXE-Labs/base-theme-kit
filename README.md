@@ -40,7 +40,7 @@ See [AGENTS.md](./AGENTS.md) for architecture rules and conventions.
 
 Managed with `git-cliff` via `.github/workflows/release.yml` (creates/updates GitHub Releases from Conventional Commits on `v*` tags).
 
-1. Bump `version` in `package.json` and `theme_version` in `config/settings_schema.json`.
+1. Bump `version` in `package.json`, `theme_version` in `config/settings_schema.json`, and the version in `sections/footer.liquid` (tests check that they match).
 2. Commit as `chore(release): vX.Y.Z`.
 3. Push `jxe-base` and wait for CI to pass.
 4. Tag: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`.

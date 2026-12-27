@@ -95,7 +95,7 @@ blockTag('form', (args, ctx, scope) => {
   // Shopify prints this same error into the page
   if (type === 'product' && !ctx.getSync(['product'])) throw new Error('product form must be given a product');
   scope.form = {};
-  const attrs = [...args.matchAll(/(class|data-[\w-]+): '([^']*)'/g)].map(([, name, value]) => `${name}="${value}"`);
+  const attrs = [...args.matchAll(/(id|class|data-[\w-]+): (?:'([^']*)'|(\w+))/g)].map(([, name, text, variable]) => `${name}="${text ?? ctx.getSync([variable])}"`);
   return [`<form method="post" action="/form/${type}" ${attrs.join(' ')}>`, '</form>'];
 });
 blockTag('paginate', (args, ctx, scope) => {

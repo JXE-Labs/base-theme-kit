@@ -1,5 +1,5 @@
 <div class="block-container {% if section.settings.override_color_scheme %}color-{{ section.settings.color_scheme }} {% endif %}mt-12 border-t border-border">
-  <footer class="block py-10 md:py-14">
+  <footer class="block pb-6 pt-10 md:pb-4 md:pt-14">
     <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
       <div class="space-y-2 md:col-span-1">
         <a href="{{ routes.root_url }}" class="text-base font-semibold tracking-tight text-ink no-underline">
@@ -7,6 +7,13 @@
         </a>
         {% if shop.description != blank %}
           <p class="text-sm leading-relaxed text-muted">{{ shop.description }}</p>
+        {% endif %}
+        {% if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 %}
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            {% for type in shop.enabled_payment_types %}
+              {{ type | payment_type_svg_tag }}
+            {% endfor %}
+          </div>
         {% endif %}
       </div>
 
@@ -97,20 +104,15 @@
       </div>
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-xs text-muted">
-      <div>
-        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
-      </div>
-
+    <div class="mt-10 flex flex-col gap-x-6 gap-y-1 border-t border-border pt-4 text-xs text-muted md:min-h-15 md:flex-row md:items-center md:justify-between">
       {% render 'localization-form' %}
 
-      {% if section.settings.show_payment_icons %}
-        <div class="flex flex-wrap items-center gap-2">
-          {% for type in shop.enabled_payment_types %}
-            {{ type | payment_type_svg_tag }}
-          {% endfor %}
-        </div>
-      {% endif %}
+      <p class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</span>
+        <span class="text-ink/85">{{ powered_by_link }}</span>
+        {% comment %} Liquid cannot read theme_version; a test keeps this equal to package.json {% endcomment %}
+        <span class="tabular-nums">v0.7.0</span>
+      </p>
     </div>
   </footer>
 </div>

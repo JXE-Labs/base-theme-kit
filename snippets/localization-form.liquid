@@ -1,47 +1,65 @@
 {% doc %}
-  Country and language selectors; each renders only when the store offers a choice.
+  Country and language menus; each renders only when the store offers a choice.
 {% enddoc %}
 
-{% if localization.available_countries.size > 1 %}
-  {% form 'localization', class: 'flex max-w-full items-end gap-2' %}
-    <label class="min-w-0 space-y-1">
-      <span class="block">{{ 'localization.country' | t }}</span>
-      <select name="country_code" class="min-h-11 w-full max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
-        {% for country in localization.available_countries %}
-          <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
-            {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
-          </option>
-        {% endfor %}
-      </select>
-    </label>
-    <button
-      type="submit"
-      aria-label="{{ 'localization.update_country' | t }}"
-      class="min-h-11 cursor-pointer rounded-[var(--radius-button)] border border-border px-4 text-sm font-medium text-ink hover:border-ink"
-    >
-      {{ 'localization.update' | t }}
-    </button>
-  {% endform %}
-{% endif %}
+{% liquid
+  assign currencies = localization.available_countries | map: 'currency' | map: 'iso_code' | uniq
+  assign summary_class = 'flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-ink/85 hover:text-ink [&::-webkit-details-marker]:hidden'
+  assign panel_class = 'absolute bottom-full left-0 z-20 max-h-64 w-64 overflow-y-auto rounded-[var(--radius-card)] border border-border bg-surface p-1.5 shadow-md md:left-auto md:right-0'
+  assign option_class = 'flex min-h-10 w-full cursor-pointer items-center justify-between gap-3 rounded px-2.5 py-2 text-left text-sm text-ink/85 hover:bg-surface-hover hover:text-ink aria-[current]:bg-surface-hover aria-[current]:font-semibold aria-[current]:text-ink'
+%}
 
-{% if localization.available_languages.size > 1 %}
-  {% form 'localization', class: 'flex max-w-full items-end gap-2' %}
-    <label class="min-w-0 space-y-1">
-      <span class="block">{{ 'localization.language' | t }}</span>
-      <select name="locale_code" class="min-h-11 w-full max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
-        {% for language in localization.available_languages %}
-          <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
-            {{ language.endonym_name | capitalize }}
-          </option>
-        {% endfor %}
-      </select>
-    </label>
-    <button
-      type="submit"
-      aria-label="{{ 'localization.update_language' | t }}"
-      class="min-h-11 cursor-pointer rounded-[var(--radius-button)] border border-border px-4 text-sm font-medium text-ink hover:border-ink"
-    >
-      {{ 'localization.update' | t }}
-    </button>
-  {% endform %}
+{% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
+  <div class="flex flex-wrap items-center gap-x-6 md:order-last">
+    {% if localization.available_countries.size > 1 %}
+      <details data-dropdown class="group relative">
+        <summary class="{{ summary_class }}">
+          <span class="text-muted">{{ 'localization.country' | t }}:</span>
+          {{ localization.country.name }}
+          {% if currencies.size > 1 %}({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }}){% endif %}
+          {% render 'icon-chevron' %}
+        </summary>
+        {% form 'localization', id: 'country-form', class: panel_class %}
+          {% for country in localization.available_countries %}
+            <button
+              type="submit"
+              name="country_code"
+              value="{{ country.iso_code }}"
+              class="{{ option_class }}"
+              {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
+            >
+              {{ country.name }}
+              {% if currencies.size > 1 %}
+                <span class="shrink-0 text-xs font-normal text-muted">{{ country.currency.iso_code }} {{ country.currency.symbol }}</span>
+              {% endif %}
+            </button>
+          {% endfor %}
+        {% endform %}
+      </details>
+    {% endif %}
+
+    {% if localization.available_languages.size > 1 %}
+      <details data-dropdown class="group relative">
+        <summary class="{{ summary_class }}">
+          <span class="text-muted">{{ 'localization.language' | t }}:</span>
+          {{ localization.language.endonym_name | capitalize }}
+          {% render 'icon-chevron' %}
+        </summary>
+        {% form 'localization', id: 'language-form', class: panel_class %}
+          {% for language in localization.available_languages %}
+            <button
+              type="submit"
+              name="locale_code"
+              value="{{ language.iso_code }}"
+              lang="{{ language.iso_code }}"
+              class="{{ option_class }}"
+              {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
+            >
+              {{ language.endonym_name | capitalize }}
+            </button>
+          {% endfor %}
+        {% endform %}
+      </details>
+    {% endif %}
+  </div>
 {% endif %}
