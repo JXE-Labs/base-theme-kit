@@ -9,7 +9,7 @@
         data-dialog-open="jxe-mobile-menu"
         aria-controls="jxe-mobile-menu"
         aria-label="{{ 'header.menu' | t }}"
-        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded hover:bg-surface-hover md:hidden"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded hover:bg-surface-hover lg:hidden"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
@@ -31,7 +31,7 @@
       </h2>
     </div>
 
-    <nav class="hidden items-center gap-6 text-sm font-medium md:flex" aria-label="{{ 'header.menu' | t }}">
+    <nav class="hidden items-center gap-6 text-sm font-medium lg:flex" aria-label="{{ 'header.menu' | t }}">
       {% if section.settings.menu.links.size > 0 %}
         {% for link in section.settings.menu.links %}
           {% if link.links.size > 0 %}
@@ -86,10 +86,10 @@
         href="{{ routes.cart_url }}"
         data-cart-drawer-trigger
         aria-controls="jxe-cart-drawer"
-        aria-label="{{ 'cart.title' | t }}"
         class="relative inline-flex h-10 w-10 items-center justify-center rounded text-inherit no-underline hover:bg-surface-hover"
       >
         <span class="block h-5 w-5">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+        <span class="sr-only">{{ 'cart.title' | t }}</span>
         <span
           data-cart-count
           class="absolute right-0.5 top-0.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[11px] font-medium leading-5 text-on-accent"
