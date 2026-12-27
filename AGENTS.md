@@ -24,6 +24,13 @@ tests/                   → real Liquid + compiled assets tested in Chromium (i
 assets/                  → single compiled base.css + jxe-theme.js, SVGs
 ```
 
+## Branches
+
+- **`jxe-base` is the main branch** (the default on GitHub). Commit, merge, tag, and release from it only. When someone says "merge to main", they mean `jxe-base`.
+- **Never commit, merge, or push theme work to `main`**, locally or on GitHub. It only mirrors the upstream fork (`Shopify/skeleton-theme`) and must always equal `upstream/main`.
+- **Touch `main` only when explicitly asked to sync the fork**, and only by fast-forwarding it to `upstream/main`.
+- Name the branch in every push (`git push origin jxe-base`); never use `--all` or `--mirror`.
+
 ## Non-negotiable conventions
 
 - **Zero business logic or regional defaults:** Never add merchant business rules (shipping thresholds, gift tiers, COD toggles, UPI nudges, WhatsApp numbers, currency symbols) to `config/settings_schema.json` or base templates. Keep Shopify Admin as source of truth, expose generic composable blocks (`callout`, `icon-text`, `accordion-row`, `@app`), and put vertical/regional copy only in template presets.
