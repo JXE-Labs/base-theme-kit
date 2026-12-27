@@ -29,3 +29,10 @@ test('cards say "From" only when variant prices differ', async () => {
   assert.ok(single.includes('$10.00') && !single.includes('From'), single);
   assert.ok(range.includes('From $10.00'), range);
 });
+
+test('a store with 60 collections pages through them', async () => {
+  const collections = Array.from({ length: 60 }, (_, i) => ({ title: `Collection ${i + 1}`, url: `/collections/${i + 1}` }));
+  const page = await open(render('sections/main-list-collections.liquid', { collections }));
+  assert.equal(await page.getByRole('link', { name: /^Collection/ }).count(), 24);
+  assert.ok(await page.getByRole('link', { name: 'Next' }).isVisible());
+});
