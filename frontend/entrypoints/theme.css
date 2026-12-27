@@ -190,6 +190,13 @@
     grid-column: 1 / -1;
   }
 
+  /* Room for the mobile sticky add-to-cart bar below the footer */
+  @media (width < 48rem) {
+    body:has([data-sticky-atc]) {
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+  }
+
   .image {
     display: block;
     position: relative;

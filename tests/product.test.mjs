@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { media, product, variant } from './fixtures.mjs';
-import { open, render } from './helpers.mjs';
+import { open, phone, render } from './helpers.mjs';
 
 const image = (id) => ({ featured_media: media(id), featured_image: media(id).preview_image });
 const variants = [
@@ -64,4 +64,13 @@ test('a video thumbnail plays in the gallery and an image replaces it', async ()
   await first.click();
   assert.equal(await page.locator('[data-gallery-main] video').count(), 0);
   assert.ok(await page.locator('[data-gallery-main] img').isVisible());
+});
+
+test('the sticky add-to-cart bar never covers the end of the footer', async () => {
+  const footer = render('sections/footer.liquid', { powered_by_link: 'Powered by Shopify' });
+  const page = await open(`${productPage(product())}<div style="height:1000px"></div>${footer}`, { device: phone });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const bar = await page.locator('[data-sticky-atc]').boundingBox();
+  const last = await page.getByText('Powered by Shopify').boundingBox();
+  assert.ok(last.y + last.height <= bar.y, `footer ends at ${last.y + last.height}, bar starts at ${bar.y}`);
 });
