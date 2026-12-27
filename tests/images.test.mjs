@@ -46,3 +46,9 @@ test('large pictures tell the browser how wide they are shown', async () => {
     assert.match(image.sizes ?? '', /vw/, name);
   }
 });
+
+test('product photos keep their real colours', async () => {
+  const page = await open(render('sections/main-product.liquid', { product: product() }) + render('snippets/product-card.liquid', { product: product() }));
+  const altered = await page.locator('img').evaluateAll((nodes) => nodes.map((node) => getComputedStyle(node).filter));
+  assert.deepEqual(new Set(altered), new Set(['none']));
+});

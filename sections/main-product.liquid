@@ -33,7 +33,7 @@
             {% endif %}
             {% render 'image',
               class: main_image_class,
-              img_class: 'jxe-media-img h-full w-full brightness-[0.96]',
+              img_class: 'jxe-media-img h-full w-full',
               image: main_media.preview_image,
               width: 1000,
               widths: '400, 600, 800, 1000',
@@ -63,7 +63,7 @@
                   width="64"
                   height="80"
                   loading="lazy"
-                  class="jxe-media-img h-full w-full brightness-[0.96]"
+                  class="jxe-media-img h-full w-full"
                 >
                 {% if media.media_type != 'image' %}
                   <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">

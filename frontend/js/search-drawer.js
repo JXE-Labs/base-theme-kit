@@ -54,7 +54,7 @@ export function initSearchDrawer(scope = document) {
         const row = el('a', 'flex items-center gap-3 py-2.5 text-inherit no-underline hover:bg-surface-subtle');
         row.href = prod.url;
         if (prod.image) {
-          const img = el('img', 'jxe-media-frame jxe-media-img w-12 shrink-0 rounded-[var(--radius-card)] border border-border bg-surface-subtle brightness-[0.96]');
+          const img = el('img', 'jxe-media-frame jxe-media-img w-12 shrink-0 rounded-[var(--radius-card)] border border-border bg-surface-subtle');
           img.src = thumbnailUrl(prod.image);
           img.alt = prod.title || '';
           img.loading = 'lazy';
