@@ -82,6 +82,15 @@
     border-radius: var(--style-border-radius-inputs);
   }
 
+  /* iOS zooms the page into fields under 16px; !important lets this beat text-sm */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 1rem !important;
+    }
+  }
+
   select,
   dialog {
     background-color: var(--color-background);
