@@ -1,0 +1,86 @@
+{% doc %}
+  Contact form; Shopify emails each message to the store and filters spam.
+{% enddoc %}
+
+{% liquid
+  assign form_id = 'contact-form-' | append: block.id
+  assign label_class = 'mb-1.5 block text-sm font-medium text-ink'
+  assign field_class = 'min-h-11 w-full rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink'
+%}
+
+<div class="max-w-xl" {{ block.shopify_attributes }}>
+  {% form 'contact', id: form_id, class: 'space-y-5' %}
+    {% if form.posted_successfully? %}
+      <p role="status" class="rounded-[var(--radius-input)] bg-success-bg px-3 py-2 text-sm font-medium text-success">
+        {{ 'contact.success' | t }}
+      </p>
+    {% else %}
+      {% if form.errors %}
+        <div role="alert" class="rounded-[var(--radius-input)] bg-error-bg px-3 py-2 text-sm text-error">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+
+      <div>
+        <label for="{{ form_id }}-name" class="{{ label_class }}">
+          {{ 'contact.name' | t }} <span class="font-normal text-muted">{{ 'contact.optional' | t }}</span>
+        </label>
+        <input
+          type="text"
+          id="{{ form_id }}-name"
+          name="contact[name]"
+          value="{{ form.name | default: customer.name | escape }}"
+          autocomplete="name"
+          class="{{ field_class }}"
+        >
+      </div>
+      <div>
+        <label for="{{ form_id }}-email" class="{{ label_class }}">{{ 'contact.email' | t }}</label>
+        <input
+          type="email"
+          id="{{ form_id }}-email"
+          name="contact[email]"
+          value="{{ form.email | default: customer.email | escape }}"
+          autocomplete="email"
+          required
+          class="{{ field_class }}"
+        >
+      </div>
+      <div>
+        <label for="{{ form_id }}-phone" class="{{ label_class }}">
+          {{ 'contact.phone' | t }} <span class="font-normal text-muted">{{ 'contact.optional' | t }}</span>
+        </label>
+        <input
+          type="tel"
+          id="{{ form_id }}-phone"
+          name="contact[phone]"
+          value="{{ form.phone | default: customer.phone | escape }}"
+          autocomplete="tel"
+          class="{{ field_class }}"
+        >
+      </div>
+      <div>
+        <label for="{{ form_id }}-body" class="{{ label_class }}">{{ 'contact.message' | t }}</label>
+        <textarea id="{{ form_id }}-body" name="contact[body]" rows="6" required class="{{ field_class }}">{{ form.body | escape }}</textarea>
+      </div>
+      <button
+        type="submit"
+        class="min-h-11 cursor-pointer rounded-[var(--radius-button)] bg-primary px-5 py-2.5 text-sm font-medium text-on-primary hover:opacity-90"
+      >
+        {{ 'contact.submit' | t }}
+      </button>
+    {% endif %}
+  {% endform %}
+</div>
+
+{% schema %}
+{
+  "name": "t:general.contact_form",
+  "settings": [],
+  "presets": [
+    {
+      "name": "t:general.contact_form"
+    }
+  ]
+}
+{% endschema %}

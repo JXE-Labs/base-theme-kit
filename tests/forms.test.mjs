@@ -10,6 +10,7 @@ const pages = {
   footer: render('sections/footer.liquid', { settings: { menu: links('Shop') } }),
   header: render('sections/header.liquid', { settings: { menu: links('Shop') } }),
   search: render('sections/main-search.liquid', { search: { performed: false } }),
+  contact: render('blocks/contact-form.liquid'),
   password: render('sections/main-password.liquid'),
   article: render('sections/main-article.liquid', { blog: { 'comments_enabled?': true }, article: { comments: [] } }),
 };

@@ -97,6 +97,15 @@
   "collections": {
     "title": "Collections"
   },
+  "contact": {
+    "email": "Email",
+    "message": "Message",
+    "name": "Name",
+    "optional": "(optional)",
+    "phone": "Phone",
+    "submit": "Send message",
+    "success": "Thanks, your message was sent. We'll reply by email."
+  },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
     "card": "Gift card",

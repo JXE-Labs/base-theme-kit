@@ -94,7 +94,7 @@ blockTag('form', (args, ctx, scope) => {
   const type = args.match(/^'([^']+)'/)[1];
   // Shopify prints this same error into the page
   if (type === 'product' && !ctx.getSync(['product'])) throw new Error('product form must be given a product');
-  scope.form = {};
+  scope.form = ctx.getSync(['submitted']) ?? {};
   const attrs = [...args.matchAll(/(id|class|data-[\w-]+): (?:'([^']*)'|(\w+))/g)].map(([, name, text, variable]) => `${name}="${text ?? ctx.getSync([variable])}"`);
   return [`<form method="post" action="/form/${type}" ${attrs.join(' ')}>`, '</form>'];
 });
@@ -126,7 +126,7 @@ const routes = {
 export const schemaOf = (file) => JSON.parse(read(file).match(/{% schema %}([\s\S]*?){% endschema %}/)?.[1] ?? '{}');
 const defaultsOf = (settings = []) => Object.fromEntries(settings.filter((s) => s.id).map((s) => [s.id, s.default]));
 
-/** Render a theme file. `settings` go on top of the file's own schema defaults. */
+/** Render a theme file. `settings` go on top of the file's own schema defaults; `submitted` is Shopify's `form` object after a submit. */
 export function render(file, { settings, blocks = [], index = 1, ...context } = {}) {
   const values = { ...defaultsOf(schemaOf(file).settings), ...settings };
   const globals = {

@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "blocks": {
+        "contact-form": { "type": "contact-form" }
+      },
+      "block_order": ["contact-form"]
+    }
+  },
+  "order": ["main"]
+}

@@ -10,6 +10,6 @@ for (const file of blocks) {
   test(`${file} is safe on a page without a product`, async () => {
     const page = await open(render(file, { blocks_html: '' }));
     assert.equal(await page.locator(':is(h1, h2, h3, button, label):empty').count(), 0);
-    assert.equal(await page.locator('form, [data-variants], [data-product-price]').count(), 0);
+    assert.equal(await page.locator('form[action$="/product"], [data-variants], [data-product-price]').count(), 0);
   });
 }
