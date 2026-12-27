@@ -18,6 +18,17 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check that the tag matches the theme version
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="v$(jq -er '.[0].theme_version' config/settings_schema.json)"
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::Tag $TAG does not match theme version $version. Bump the version first, then tag."
+            exit 1
+          fi
+
       - name: Generate release notes
         id: cliff
         uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
