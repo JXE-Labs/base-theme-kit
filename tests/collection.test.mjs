@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collection } from './fixtures.mjs';
+import { collection, product, variant } from './fixtures.mjs';
 import { desktop, open, phone, render, tablet } from './helpers.mjs';
 
 const collectionPage = (extra) => render('sections/main-collection.liquid', { collection: collection(extra) });
@@ -21,3 +21,11 @@ for (const [name, device] of Object.entries({ phone, tablet, desktop })) {
     }
   });
 }
+
+test('cards say "From" only when variant prices differ', async () => {
+  const mixed = product([variant(1, ['S']), variant(5, ['M'])]);
+  const page = await open([product(), mixed].map((item) => render('snippets/product-card.liquid', { product: item })).join(''));
+  const [single, range] = await page.locator('article').allInnerTexts();
+  assert.ok(single.includes('$10.00') && !single.includes('From'), single);
+  assert.ok(range.includes('From $10.00'), range);
+});

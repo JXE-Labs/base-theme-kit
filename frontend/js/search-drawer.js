@@ -19,6 +19,7 @@ export function initSearchDrawer(scope = document) {
   const labelProducts = drawer.dataset.labelProducts || 'Products';
   const labelCollections = drawer.dataset.labelCollections || 'Collections';
   const labelEmpty = drawer.dataset.labelEmpty || 'No matching products found.';
+  const labelPriceFrom = drawer.dataset.labelPriceFrom || 'From [price]';
   const labelViewAll = drawer.dataset.labelViewAll || 'View all results';
 
   let timer;
@@ -62,8 +63,9 @@ export function initSearchDrawer(scope = document) {
         const meta = el('div', 'min-w-0 flex-1');
         meta.append(el('p', 'truncate font-medium text-ink', prod.title));
         if (prod.price) {
-          const cents = Math.round(Number(prod.price) * 100);
-          meta.append(el('p', 'text-xs text-muted', formatMoney(cents, moneyFormat)));
+          const price = formatMoney(Math.round(Number(prod.price) * 100), moneyFormat);
+          const varies = Number(prod.price_max) > Number(prod.price_min);
+          meta.append(el('p', 'text-xs text-muted', varies ? labelPriceFrom.replace('[price]', () => price) : price));
         }
         row.append(meta);
         list.append(row);
