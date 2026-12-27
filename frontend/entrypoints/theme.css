@@ -6,6 +6,7 @@
 @source "../../templates/**/*.liquid";
 @source "../../blocks/**/*.liquid";
 @source "../../snippets/**/*.liquid";
+@source not "../../tests";
 
 @theme inline {
   --font-sans: var(--font-body);

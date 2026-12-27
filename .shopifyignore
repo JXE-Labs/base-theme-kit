@@ -1,5 +1,6 @@
 # Excluded from Shopify CLI operations (push, pull, dev)
 frontend/*
+tests/*
 vite.config.js
 package.json
 bun.lock

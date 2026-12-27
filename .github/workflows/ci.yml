@@ -6,11 +6,16 @@ permissions:
 
 jobs:
   test:
-    name: Unit Tests
+    name: Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: npm test
+      - run: npm install -g bun@1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun x playwright-core install --with-deps chromium-headless-shell
+      - run: bun run test
+      - name: Committed assets match the source
+        run: git diff --exit-code assets
   theme-check:
     name: Theme Check
     runs-on: ubuntu-latest

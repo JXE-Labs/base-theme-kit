@@ -8,7 +8,8 @@ Lean Online Store 2.0 Shopify base theme for JXE Labs D2C templates. Uses `secti
 bun install
 bun run build        # compiles assets/base.css and assets/jxe-theme.js
 bun run dev          # vite build --watch (run alongside shopify theme dev)
-bun run test         # money formatter unit test
+bun x playwright-core install chromium-headless-shell   # once, browser for the tests
+bun run test         # build, then render the Liquid and test it in Chromium
 bun run check        # shopify theme check
 ```
 
@@ -26,6 +27,7 @@ sections/     Drag-and-drop merchandising + main-* page sections + header/footer
 blocks/       Public @theme reusable blocks
 snippets/     Internal Liquid utilities (css-variables, image, product-card, meta-tags, drawers, sticky-atc)
 templates/    Online Store 2.0 JSON compositions (gift_card.liquid stays .liquid)
+tests/        Browser and theme tests (ignored on Shopify upload)
 frontend/     Vite 8 + Tailwind v4 source (ignored on Shopify upload)
 assets/       Compiled base.css, jxe-theme.js, and static SVGs
 config/       Global theme settings schema and defaults

@@ -20,6 +20,7 @@ templates/*.json         → Online Store 2.0 page compositions (gift_card.liqui
 config/                  → global settings_schema.json and settings_data.json
 locales/                 → storefront and Theme Editor translations
 frontend/                → Vite 8 + Tailwind v4 source (ignored on upload)
+tests/                   → real Liquid + compiled assets tested in Chromium (ignored on upload)
 assets/                  → single compiled base.css + jxe-theme.js, SVGs
 ```
 
@@ -36,6 +37,7 @@ assets/                  → single compiled base.css + jxe-theme.js, SVGs
 - **Translations & routes:** Every user-facing string in Liquid uses `{{ 'key' | t }}` and every storefront path uses `routes.*` (pass them to JS via `data-*` attributes; JS keeps safe English/default-path fallbacks only when attributes are absent).
 - **Whitespace:** Keep whitespace between an HTML tag name and a following Liquid delimiter (`<li {% ... %}`).
 - **Accessibility:** Preserve skip-to-content link, `aria-live` / `role="alert"` regions, ≥40–44px mobile touch targets, WCAG AA contrast, and `prefers-reduced-motion` fallbacks.
+- **Tests:** A bug fix or feature starts with a failing test in `tests/`. `helpers.mjs` stands in for Shopify's tags and filters, so checkout, Theme Editor, and Markets still need a check on a development store. CI also fails when committed `assets/` differ from a fresh build.
 
 ## Commands
 
@@ -43,6 +45,7 @@ assets/                  → single compiled base.css + jxe-theme.js, SVGs
 bun install          # install Vite 8 + Tailwind v4
 bun run dev          # vite build --watch (alongside shopify theme dev)
 bun run build        # production assets/base.css + assets/jxe-theme.js
-bun run test         # money formatter unit test
+bun x playwright-core install chromium-headless-shell   # once, browser for the tests
+bun run test         # build, then render the Liquid and test it in Chromium
 bun run check        # shopify theme check
 ```

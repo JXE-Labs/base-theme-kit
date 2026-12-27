@@ -27,7 +27,6 @@
     "update": "Update",
     "remove": "Remove",
     "quantity": "Quantity",
-    "total": "Total",
     "empty": "Your cart is currently empty.",
     "drawer": {
       "close": "Close cart",
@@ -44,7 +43,6 @@
   "collection": {
     "all_products": "All products",
     "empty": "No products match your filters.",
-    "filters": "Filters",
     "clear_all": "Clear all",
     "apply": "Apply",
     "sort_by": "Sort by",

@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
-    "test": "node --test frontend/js/money.test.js",
+    "test": "vite build --logLevel warn && node --test",
     "check": "shopify theme check"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "liquidjs": "^10.31.1",
+    "playwright-core": "^1.66.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.0.0"
   }
