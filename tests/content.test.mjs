@@ -23,8 +23,13 @@ test('merchant content keeps headings, lists, links and paragraphs', async () =>
   await checkFormatting(await open(`<div id="content">${html}</div>`));
 });
 
+test('content that an editor wrapped in a div is formatted the same', async () => {
+  const html = render('sections/main-page.liquid', { page: { title: 'Returns', content: `<div>${body}</div>` } });
+  await checkFormatting(await open(`<div id="content">${html}</div>`));
+});
+
 test('store policy pages, rendered by Shopify, are formatted too', async () => {
-  const html = `<div class="shopify-policy__container"><div class="shopify-policy__title"><h1>Refund policy</h1></div><div id="content" class="shopify-policy__body"><div class="rte">${body}</div></div></div>`;
+  const html = `<div class="shopify-policy__container"><div class="shopify-policy__title"><h1>Refund policy</h1></div><div id="content" class="shopify-policy__body"><div class="rte"><div>${body}</div></div></div></div>`;
   const page = await open(html);
   await checkFormatting(page);
   assert.ok(await page.locator('h1').evaluate((node) => parseFloat(getComputedStyle(node).fontSize) >= 24));

@@ -227,11 +227,11 @@
   /* Merchant-written HTML: gives back what the Tailwind reset removes. Shopify renders .rte on policy pages. */
   .jxe-rte,
   .shopify-policy__body .rte {
-    & > * + * {
+    * + :is(p, ul, ol, blockquote, table, figure, img, iframe) {
       margin-top: 1em;
     }
 
-    & > * + :is(h1, h2, h3, h4, h5, h6) {
+    * + :is(h1, h2, h3, h4, h5, h6) {
       margin-top: 1.5em;
     }
 
