@@ -1,0 +1,47 @@
+{% doc %}
+  Country and language selectors; each renders only when the store offers a choice.
+{% enddoc %}
+
+{% if localization.available_countries.size > 1 %}
+  {% form 'localization', class: 'flex items-end gap-2' %}
+    <label class="space-y-1">
+      <span class="block">{{ 'localization.country' | t }}</span>
+      <select name="country_code" class="min-h-11 max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
+        {% for country in localization.available_countries %}
+          <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
+            {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    <button
+      type="submit"
+      aria-label="{{ 'localization.update_country' | t }}"
+      class="min-h-11 cursor-pointer rounded-[var(--radius-button)] border border-border px-4 text-sm font-medium text-ink hover:border-ink"
+    >
+      {{ 'localization.update' | t }}
+    </button>
+  {% endform %}
+{% endif %}
+
+{% if localization.available_languages.size > 1 %}
+  {% form 'localization', class: 'flex items-end gap-2' %}
+    <label class="space-y-1">
+      <span class="block">{{ 'localization.language' | t }}</span>
+      <select name="locale_code" class="min-h-11 max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
+        {% for language in localization.available_languages %}
+          <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
+            {{ language.endonym_name | capitalize }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    <button
+      type="submit"
+      aria-label="{{ 'localization.update_language' | t }}"
+      class="min-h-11 cursor-pointer rounded-[var(--radius-button)] border border-border px-4 text-sm font-medium text-ink hover:border-ink"
+    >
+      {{ 'localization.update' | t }}
+    </button>
+  {% endform %}
+{% endif %}

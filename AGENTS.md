@@ -15,7 +15,7 @@ sections/overlay-group.json → cart-drawer (accepts @theme and @app blocks)
 sections/*.liquid        → drag-and-drop merchandising + main-* page sections (all with presets where addable)
 sections/_blocks.liquid  → Sidekick AI-generated block wrapper
 blocks/*.liquid          → public @theme reusable blocks (callout, icon-text, group, accordion-row, buy-buttons, etc.)
-snippets/*.liquid        → internal Liquid utilities (css-variables, image, product-card, facets, sort-by, meta-tags, mobile-menu, search-drawer, sticky-atc)
+snippets/*.liquid        → internal Liquid utilities (css-variables, image, product-card, facets, sort-by, localization-form, meta-tags, mobile-menu, search-drawer, sticky-atc)
 templates/*.json         → Online Store 2.0 page compositions (gift_card.liquid stays .liquid)
 config/                  → global settings_schema.json and settings_data.json
 locales/                 → storefront and Theme Editor translations

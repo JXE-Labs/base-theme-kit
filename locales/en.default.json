@@ -104,6 +104,13 @@
     "expires_on": "Expires on {{ expires_on }}",
     "use_at_checkout": "Use this gift card at checkout"
   },
+  "localization": {
+    "country": "Country",
+    "language": "Language",
+    "update": "Update",
+    "update_country": "Update country",
+    "update_language": "Update language"
+  },
   "meta": {
     "tagged": "tagged \"{{ tags }}\"",
     "page": "Page {{ page }}"

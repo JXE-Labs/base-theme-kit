@@ -102,6 +102,8 @@
         &copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}, {{ powered_by_link }}
       </div>
 
+      {% render 'localization-form' %}
+
       {% if section.settings.show_payment_icons %}
         <div class="flex flex-wrap items-center gap-2">
           {% for type in shop.enabled_payment_types %}
