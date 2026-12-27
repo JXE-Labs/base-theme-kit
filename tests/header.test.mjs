@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { links } from './fixtures.mjs';
-import { open, render } from './helpers.mjs';
+import { open, phone, render, tablet } from './helpers.mjs';
 
 const menu = links('Home', 'Shop');
 menu.links[1].links = links('Rings', 'Sale').links;
@@ -25,4 +25,21 @@ test('a menu dropdown closes on Escape and on an outside click', async () => {
   await dropdown.locator('summary').click();
   await page.mouse.click(700, 700);
   assert.equal(await dropdown.getAttribute('open'), null);
+});
+
+const logo = { src: '/img/logo.png', width: 400, height: 100, alt: '' };
+const homeLink = (page) => page.locator('header a[href="/"]').first();
+
+test('the header shows the uploaded logo, at the chosen width and named after the shop', async () => {
+  const page = await open(render('sections/header.liquid', { settings: { menu, logo, logo_width: 160 } }));
+  const image = homeLink(page).getByRole('img', { name: 'Test shop' });
+  const box = await image.boundingBox();
+  assert.equal(box.width, 160);
+  assert.ok(box.height <= 64, `logo is ${box.height}px high in a 64px header`);
+  assert.equal((await homeLink(page).innerText()).trim(), '');
+});
+
+test('the header falls back to the shop name without a logo', async () => {
+  const page = await open(header);
+  assert.equal(await homeLink(page).innerText(), 'Test shop');
 });
