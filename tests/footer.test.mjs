@@ -59,3 +59,16 @@ test('the footer shows the release version', async () => {
   const page = await open(footer([], []));
   await page.getByText(`v${JSON.parse(read('package.json')).version}`, { exact: true }).waitFor();
 });
+
+test('social links come from the Brand settings and only filled ones show', async () => {
+  const shop = (brand) => ({ name: 'Test shop', policies: [], enabled_payment_types: [], brand });
+  const social_links = { tiktok: { value: 'https://tiktok.com/@shop' }, twitter: { value: 'https://x.com/shop' }, youtube: { value: '' } };
+  const page = await open(render('sections/footer.liquid', { shop: shop({ metafields: { social_links } }) }));
+  const list = page.getByRole('list', { name: 'Social media' });
+  assert.deepEqual(await list.getByRole('link').evaluateAll((all) => all.map((a) => [a.textContent.trim(), a.href])), [
+    ['TikTok', 'https://tiktok.com/@shop'],
+    ['X', 'https://x.com/shop'],
+  ]);
+  const empty = await open(render('sections/footer.liquid', { shop: shop({ metafields: {} }) }));
+  assert.equal(await empty.getByRole('list', { name: 'Social media' }).count(), 0);
+});
