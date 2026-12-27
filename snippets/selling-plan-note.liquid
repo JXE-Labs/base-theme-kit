@@ -1,0 +1,15 @@
+{% doc %}
+  What a selling plan charges when it differs from its price, e.g. prepaid or a deposit.
+
+  @param {object} allocation - The variant's selling_plan_allocation.
+{% enddoc %}
+
+{%- if allocation.per_delivery_price != allocation.price -%}
+  {%- assign amount = allocation.per_delivery_price | money %} · {{ 'product.per_delivery' | t: price: amount -}}
+{%- endif -%}
+{%- if allocation.price_adjustments.size > 1 -%}
+  {%- assign amount = allocation.price_adjustments.last.price | money %} · {{ 'product.then_price' | t: price: amount -}}
+{%- endif -%}
+{%- if allocation.checkout_charge_amount and allocation.checkout_charge_amount != allocation.price -%}
+  {%- assign amount = allocation.checkout_charge_amount | money %} · {{ 'product.due_today' | t: price: amount -}}
+{%- endif -%}

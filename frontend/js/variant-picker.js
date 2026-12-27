@@ -3,7 +3,7 @@ import { showMedia } from './product-gallery.js';
 
 /**
  * Syncs radio-backed variant option pills with product.variants JSON,
- * hidden input[name="id"], displayed price, availability, and emits
+ * hidden input[name="id"], selling plans, displayed price, availability, and emits
  * `jxe:variant-change` for Sticky Mobile ATC.
  */
 export function initVariantPickers(scope = document) {
@@ -16,6 +16,7 @@ export function initVariantPickers(scope = document) {
     const submitBtn = root.querySelector('[data-product-submit]');
     const paymentBtnWrap = root.querySelector('[data-payment-button-wrap]');
     const picker = root.querySelector('[data-variant-picker]');
+    const plansEl = root.querySelector('[data-selling-plans]');
 
     if (!variantsNode || !idInput) return;
 
@@ -89,13 +90,36 @@ export function initVariantPickers(scope = document) {
       applyVariant();
     }
 
-    function emit(variant) {
+    /** Shows the plans this variant offers and returns the chosen one, or undefined for a one-time purchase. */
+    function syncPlans(variant) {
+      if (!plansEl) return undefined;
+      const inputs = [...plansEl.querySelectorAll('input[type="radio"]')];
+      inputs.forEach((input) => {
+        const row = input.closest('label');
+        const plan = variant.plans[input.value];
+        const offered = input.value ? Boolean(plan) : !variant.requires_plan;
+        input.disabled = !offered;
+        row.hidden = !offered;
+        if (!offered) return;
+        row.querySelector('[data-plan-price]').textContent = formatMoney((plan || variant).price, moneyFormat);
+        if (plan) row.querySelector('[data-plan-note]').textContent = plan.note;
+      });
+      plansEl.hidden = Object.keys(variant.plans).length === 0;
+
+      const offered = inputs.filter((input) => !input.disabled);
+      const chosen = offered.find((input) => input.checked) || offered[0];
+      if (chosen) chosen.checked = true;
+      plansEl.querySelector('[data-selling-plan-input]').value = chosen?.value || '';
+      return variant.plans[chosen?.value];
+    }
+
+    function emit(variant, price) {
       root.dispatchEvent(
         new CustomEvent('jxe:variant-change', {
           bubbles: true,
           detail: {
             variant,
-            formattedPrice: variant ? formatMoney(variant.price, moneyFormat) : '',
+            formattedPrice: variant ? formatMoney(price, moneyFormat) : '',
             labelAdd,
             labelSoldOut,
             labelUnavailable,
@@ -108,9 +132,10 @@ export function initVariantPickers(scope = document) {
       const selectedOptions = getSelectedOptions();
       if (!variantsUrl) updateOptionAvailability(selectedOptions);
 
-      const variant = variants.find((v) =>
-        v.options.every((opt, i) => opt === selectedOptions[i]),
-      );
+      // A product without options has one variant and no pills to match
+      const variant = selectedOptions.length
+        ? variants.find((v) => v.options.every((opt, i) => opt === selectedOptions[i]))
+        : variants[0];
 
       if (!variant) {
         if (submitBtn) {
@@ -122,15 +147,19 @@ export function initVariantPickers(scope = document) {
         return;
       }
 
+      const variantChanged = idInput.value !== String(variant.id);
       idInput.value = String(variant.id);
 
+      const plan = syncPlans(variant);
+      const { price, compare_at_price: comparePrice, unit_price: unitPrice } = plan || variant;
+
       if (priceEl) {
-        priceEl.textContent = formatMoney(variant.price, moneyFormat);
+        priceEl.textContent = formatMoney(price, moneyFormat);
       }
 
       if (compareEl) {
-        if (variant.compare_at_price && variant.compare_at_price > variant.price) {
-          compareEl.textContent = formatMoney(variant.compare_at_price, moneyFormat);
+        if (comparePrice && comparePrice > price) {
+          compareEl.textContent = formatMoney(comparePrice, moneyFormat);
           compareEl.hidden = false;
         } else {
           compareEl.textContent = '';
@@ -139,8 +168,8 @@ export function initVariantPickers(scope = document) {
       }
 
       if (unitPriceEl) {
-        if (variant.unit_price != null && variant.unit_price_label) {
-          unitPriceEl.textContent = `${formatMoney(variant.unit_price, moneyFormat)} / ${variant.unit_price_label}`;
+        if (unitPrice != null && variant.unit_price_label) {
+          unitPriceEl.textContent = `${formatMoney(unitPrice, moneyFormat)} / ${variant.unit_price_label}`;
           unitPriceEl.hidden = false;
         } else {
           unitPriceEl.textContent = '';
@@ -158,7 +187,7 @@ export function initVariantPickers(scope = document) {
       }
 
       // Swap PDP main gallery image and sync active thumbnail when variant has its own image
-      if (variant.featured_image) {
+      if (variantChanged && variant.featured_image) {
         const gallery = root.querySelector('[data-product-gallery]');
         if (gallery) showMedia(gallery, { src: variant.featured_image, alt: variant.title });
       }
@@ -167,15 +196,20 @@ export function initVariantPickers(scope = document) {
       if (variant.id) {
         const url = new URL(window.location.href);
         url.searchParams.set('variant', String(variant.id));
+        const planId = plansEl?.querySelector('[data-selling-plan-input]').value;
+        if (planId) url.searchParams.set('selling_plan', planId);
+        else url.searchParams.delete('selling_plan');
         window.history.replaceState({}, '', url);
       }
 
-      emit(variant);
+      emit(variant, price);
     }
 
     if (picker) {
       picker.addEventListener('change', variantsUrl ? fetchVariant : applyVariant);
     }
+
+    plansEl?.addEventListener('change', applyVariant);
 
     // Set initial availability flags cleanly
     if (!variantsUrl) updateOptionAvailability(getSelectedOptions());

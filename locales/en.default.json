@@ -92,7 +92,12 @@
     "quantity": "Quantity",
     "decrease_quantity": "Decrease quantity",
     "increase_quantity": "Increase quantity",
-    "thumbnail_alt": "View image {{ index }}"
+    "thumbnail_alt": "View image {{ index }}",
+    "purchase_options": "Purchase options",
+    "one_time_purchase": "One-time purchase",
+    "per_delivery": "{{ price }} per delivery",
+    "then_price": "then {{ price }}",
+    "due_today": "{{ price }} due today"
   },
   "collections": {
     "title": "Collections"

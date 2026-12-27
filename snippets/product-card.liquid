@@ -73,7 +73,7 @@
     </div>
 
     <div class="mt-auto">
-      {% if product.available and product.has_only_default_variant %}
+      {% if product.available and product.has_only_default_variant and product.requires_selling_plan != true %}
         <form
           action="{{ routes.cart_add_url }}"
           method="post"

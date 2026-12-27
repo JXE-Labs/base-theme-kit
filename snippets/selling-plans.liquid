@@ -1,0 +1,77 @@
+{% doc %}
+  Purchase options for a product with selling plans (subscriptions, prepaid,
+  preorders). Lists every plan of the product; those the current variant does
+  not offer are hidden, and variant-picker.js updates them on a variant change.
+
+  @param {object} product - The current Shopify product object.
+  @param {object} [selected] - The selling_plan_allocation in use; none means a one-time purchase.
+{% enddoc %}
+
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign row_class = '-mt-px flex min-h-11 cursor-pointer items-start gap-3 px-3 py-3 border-t border-border text-sm hover:bg-surface-hover has-[:checked]:bg-surface-subtle has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ink'
+  assign radio_class = 'mt-0.5 h-4 w-4 shrink-0 cursor-pointer appearance-none rounded-full border border-muted bg-transparent outline-none checked:border-[5px] checked:border-primary'
+%}
+
+<fieldset data-selling-plans {% if current_variant.selling_plan_allocations.size == 0 %}hidden{% endif %}>
+  {% comment %} "Buy it now" reads the first selling_plan field, so the radios cannot carry that name {% endcomment %}
+  <input type="hidden" name="selling_plan" value="{{ selected.selling_plan.id }}" data-selling-plan-input>
+  <legend class="mb-1.5 text-sm font-medium">{{ 'product.purchase_options' | t }}</legend>
+  <div class="overflow-hidden rounded-[var(--radius-card)] border border-border">
+    {% unless product.requires_selling_plan %}
+      <label
+        class="{{ row_class }}"
+        {% if current_variant.requires_selling_plan %}hidden{% endif %}
+      >
+        <input
+          type="radio"
+          name="purchase_option"
+          value=""
+          autocomplete="off"
+          class="{{ radio_class }}"
+          {% if current_variant.requires_selling_plan %}disabled{% endif %}
+          {% unless selected %}checked{% endunless %}
+        >
+        <span class="min-w-0 flex-1">{{ 'product.one_time_purchase' | t }}</span>
+        <span data-plan-price class="shrink-0 tabular-nums">{{ current_variant.price | money }}</span>
+      </label>
+    {% endunless %}
+
+    {% for group in product.selling_plan_groups %}
+      {% for plan in group.selling_plans %}
+        {% liquid
+          assign offer = null
+          for allocation in current_variant.selling_plan_allocations
+            if allocation.selling_plan.id == plan.id
+              assign offer = allocation
+            endif
+          endfor
+        %}
+        <label
+          class="{{ row_class }}"
+          {% unless offer %}hidden{% endunless %}
+        >
+          <input
+            type="radio"
+            name="purchase_option"
+            value="{{ plan.id }}"
+            autocomplete="off"
+            class="{{ radio_class }}"
+            {% unless offer %}disabled{% endunless %}
+            {% if offer and selected.selling_plan.id == plan.id %}checked{% endif %}
+          >
+          <span class="min-w-0 flex-1">
+            <span class="block">{{ plan.name }}</span>
+            <span class="block text-xs leading-relaxed text-muted">
+              {{- group.name }}<span data-plan-note>{% if offer %}{% render 'selling-plan-note', allocation: offer %}{% endif %}</span>
+            </span>
+            {% if plan.description != blank %}
+              <span class="mt-0.5 block text-xs leading-relaxed text-muted">{{ plan.description }}</span>
+            {% endif %}
+          </span>
+          <span data-plan-price class="shrink-0 tabular-nums">{% if offer %}{{ offer.price | money }}{% endif %}</span>
+        </label>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</fieldset>

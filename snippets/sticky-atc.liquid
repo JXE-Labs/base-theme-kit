@@ -4,7 +4,14 @@
   @param {object} product - The current Shopify product object.
 {% enddoc %}
 
-{% assign current_variant = product.selected_or_first_available_variant %}
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign plan = current_variant.selected_selling_plan_allocation
+  if plan == null and current_variant.requires_selling_plan
+    assign plan = current_variant.selling_plan_allocations.first
+  endif
+  assign offer = plan | default: current_variant
+%}
 
 <div
   data-sticky-atc
@@ -15,7 +22,7 @@
     <p data-sticky-atc-variant class="truncate text-xs text-muted">
       {% unless current_variant.title == 'Default Title' %}{{ current_variant.title }}{% endunless %}
     </p>
-    <p data-sticky-atc-price class="text-sm font-semibold">{{ current_variant.price | money }}</p>
+    <p data-sticky-atc-price class="text-sm font-semibold">{{ offer.price | money }}</p>
   </div>
 
   <button

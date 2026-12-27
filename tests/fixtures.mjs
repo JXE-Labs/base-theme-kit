@@ -38,6 +38,17 @@ export function product(variants = [variant(1, ['Default Title'])], extra = {}) 
   };
 }
 
+/** One variant's price on a selling plan. `plan` is `{ id, name }`. */
+export const allocation = (plan, price, extra = {}) => ({
+  selling_plan: plan,
+  price,
+  compare_at_price: null,
+  per_delivery_price: price,
+  checkout_charge_amount: price,
+  price_adjustments: [{ position: 1, price }],
+  ...extra,
+});
+
 export const links = (...titles) => ({ links: titles.map((title) => ({ title, url: `/${title}`, links: [] })) });
 
 const list = (label, ...values) => ({

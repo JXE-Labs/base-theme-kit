@@ -1,16 +1,23 @@
 {% if product %}
-  {% assign current_variant = product.selected_or_first_available_variant %}
+  {% liquid
+    assign current_variant = product.selected_or_first_available_variant
+    assign plan = current_variant.selected_selling_plan_allocation
+    if plan == null and current_variant.requires_selling_plan
+      assign plan = current_variant.selling_plan_allocations.first
+    endif
+    assign offer = plan | default: current_variant
+  %}
 
   <div class="space-y-1 tabular-nums" {{ block.shopify_attributes }}>
     <div class="flex items-baseline gap-2.5">
-      <span data-product-price class="text-lg font-semibold text-ink">{{ current_variant.price | money }}</span>
+      <span data-product-price class="text-lg font-semibold text-ink">{{ offer.price | money }}</span>
       <span
         data-product-compare-price
         class="text-sm text-muted line-through"
-        {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+        {% unless offer.compare_at_price > offer.price %}hidden{% endunless %}
       >
-        {% if current_variant.compare_at_price > current_variant.price %}
-          {{ current_variant.compare_at_price | money }}
+        {% if offer.compare_at_price > offer.price %}
+          {{ offer.compare_at_price | money }}
         {% endif %}
       </span>
     </div>
@@ -21,7 +28,7 @@
       {% unless current_variant.unit_price_measurement %}hidden{% endunless %}
     >
       {% if current_variant.unit_price_measurement %}
-        {{ current_variant.unit_price | money }} /
+        {{ offer.unit_price | default: current_variant.unit_price | money }} /
         {%- if current_variant.unit_price_measurement.reference_value != 1 -%}
           {{ current_variant.unit_price_measurement.reference_value }}
         {%- endif -%}
