@@ -3,10 +3,10 @@
 {% enddoc %}
 
 {% if localization.available_countries.size > 1 %}
-  {% form 'localization', class: 'flex items-end gap-2' %}
-    <label class="space-y-1">
+  {% form 'localization', class: 'flex max-w-full items-end gap-2' %}
+    <label class="min-w-0 space-y-1">
       <span class="block">{{ 'localization.country' | t }}</span>
-      <select name="country_code" class="min-h-11 max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
+      <select name="country_code" class="min-h-11 w-full max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
         {% for country in localization.available_countries %}
           <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>
             {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
@@ -25,10 +25,10 @@
 {% endif %}
 
 {% if localization.available_languages.size > 1 %}
-  {% form 'localization', class: 'flex items-end gap-2' %}
-    <label class="space-y-1">
+  {% form 'localization', class: 'flex max-w-full items-end gap-2' %}
+    <label class="min-w-0 space-y-1">
       <span class="block">{{ 'localization.language' | t }}</span>
-      <select name="locale_code" class="min-h-11 max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
+      <select name="locale_code" class="min-h-11 w-full max-w-56 rounded-[var(--radius-input)] border border-border bg-surface px-3 py-2 text-sm text-ink">
         {% for language in localization.available_languages %}
           <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>
             {{ language.endonym_name | capitalize }}

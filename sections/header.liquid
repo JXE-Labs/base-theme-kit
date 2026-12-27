@@ -3,25 +3,25 @@
     id="header-component"
     class="flex h-16 items-center justify-between gap-4"
   >
-    <div class="flex items-center gap-3">
+    <div class="flex min-w-0 items-center gap-3">
       <button
         type="button"
         data-dialog-open="jxe-mobile-menu"
         aria-controls="jxe-mobile-menu"
         aria-label="{{ 'header.menu' | t }}"
-        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded hover:bg-surface-hover lg:hidden"
+        class="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded hover:bg-surface-hover lg:hidden"
       >
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16" />
         </svg>
       </button>
 
-      <h2 class="text-base font-semibold tracking-tight">
+      <h2 class="min-w-0 text-base font-semibold tracking-tight">
         <a class="block text-inherit no-underline" href="{{ routes.root_url }}">
           {% if section.settings.logo %}
             {% assign logo_alt = section.settings.logo.alt | default: shop.name | escape %}
             {% assign logo_width_2x = section.settings.logo_width | times: 2 %}
-            <span class="block" style="width: {{ section.settings.logo_width }}px;">
+            <span class="block max-w-full" style="width: {{ section.settings.logo_width }}px;">
               {{ section.settings.logo | image_url: width: logo_width_2x | image_tag: alt: logo_alt, loading: 'eager', class: 'max-h-12 w-full object-contain object-left' }}
             </span>
           {% else %}
@@ -60,7 +60,7 @@
       {% endif %}
     </nav>
 
-    <div class="flex items-center gap-1 md:gap-2">
+    <div class="flex shrink-0 items-center gap-1 md:gap-2">
       <a
         href="{{ routes.search_url }}"
         data-dialog-open="jxe-search-drawer"

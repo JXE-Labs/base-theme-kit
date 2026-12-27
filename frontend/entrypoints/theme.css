@@ -107,8 +107,10 @@
   h3,
   h4,
   h5,
-  h6 {
-    overflow-wrap: break-word;
+  h6,
+  .variant-option__button-label {
+    /* unlike break-word, also lets flex and grid columns shrink below a long word */
+    overflow-wrap: anywhere;
   }
 
   p:empty {
@@ -330,8 +332,7 @@
     overflow: clip;
     contain: paint;
     min-height: 2.75rem;
-    min-width: fit-content;
-    white-space: nowrap;
+    max-width: 100%;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-size: 0.875rem;
