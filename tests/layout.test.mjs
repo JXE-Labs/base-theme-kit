@@ -28,6 +28,8 @@ const pages = {
 for (const [name, html] of Object.entries(pages)) {
   test(`nothing scrolls sideways on a 320px phone: ${name}`, async () => {
     const page = await open(html, { device: { viewport: { width: 320, height: 640 }, hasTouch: true } });
+    // Merchants choose the font, so test with a wide one
+    await page.addStyleTag({ content: ':root { --font-body: Verdana, "DejaVu Sans", sans-serif !important; }' });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
   });
 }
