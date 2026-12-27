@@ -5,6 +5,7 @@
   (Add / Select options / Sold out), and distinct disabled styling.
 
   @param {object} product - The Shopify product object.
+  @param {string} [loading] - 'eager' for cards in the first visible row; lazy otherwise.
 {% enddoc %}
 
 {% liquid
@@ -26,7 +27,7 @@
         width: 720,
         widths: '360, 480, 640, 800',
         sizes: '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw',
-        loading: 'lazy',
+        loading: loading,
         decoding: 'async'
       %}
     {% else %}

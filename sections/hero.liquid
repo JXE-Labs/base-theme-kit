@@ -1,3 +1,13 @@
+{% liquid
+  assign image_loading = 'eager'
+  assign image_priority = 'auto'
+  if section.index == 1
+    assign image_priority = 'high'
+  elsif section.index > 3
+    assign image_loading = 'lazy'
+  endif
+%}
+
 <section
   class="block-container {% if section.settings.override_color_scheme %}color-{{ section.settings.color_scheme }} {% endif %}jxe-section-pad"
   style="--pt: {{ section.settings.padding_top }}px; --pb: {{ section.settings.padding_bottom }}px;"
@@ -44,7 +54,9 @@
           img_class: 'h-full w-full object-cover',
           image: section.settings.image,
           width: 1200,
-          loading: 'eager'
+          sizes: '(min-width: 768px) 50vw, 100vw',
+          loading: image_loading,
+          fetchpriority: image_priority
         %}
       </div>
     {% endif %}

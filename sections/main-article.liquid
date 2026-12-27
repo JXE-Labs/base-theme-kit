@@ -18,7 +18,9 @@
           img_class: 'h-full w-full object-cover',
           image: article.image,
           width: 1200,
-          loading: 'eager'
+          sizes: '(min-width: 768px) 768px, 100vw',
+          loading: 'eager',
+          fetchpriority: 'high'
         %}
       </div>
     {% endif %}

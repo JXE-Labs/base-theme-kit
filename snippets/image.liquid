@@ -10,6 +10,7 @@
   @param {string} [sizes] - Optional responsive sizes attribute (e.g. '(min-width: 768px) 25vw, 50vw')
   @param {string} [widths] - Optional comma-separated srcset widths (e.g. '300, 480, 600')
   @param {string} [loading] - Optional loading attribute ('eager' or 'lazy')
+  @param {string} [fetchpriority] - Optional fetchpriority attribute; 'high' only for the main picture at the top of a page
   @param {string} [decoding] - Optional decoding attribute ('async', 'sync', or 'auto')
 {% enddoc %}
 
@@ -20,6 +21,7 @@
 
   assign img_loading = loading | default: 'lazy'
   assign img_decoding = decoding | default: 'async'
+  assign img_fetchpriority = fetchpriority | default: 'auto'
 
   if url
     assign wrapper = 'a'
@@ -35,10 +37,10 @@
   {% endif %}
 >
   {% if sizes and widths %}
-    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, class: img_class, widths: widths, sizes: sizes }}
+    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, fetchpriority: img_fetchpriority, class: img_class, widths: widths, sizes: sizes }}
   {% elsif sizes %}
-    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, class: img_class, sizes: sizes }}
+    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, fetchpriority: img_fetchpriority, class: img_class, sizes: sizes }}
   {% else %}
-    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, class: img_class }}
+    {{ image | image_url: width: width, height: height | image_tag: loading: img_loading, decoding: img_decoding, fetchpriority: img_fetchpriority, class: img_class }}
   {% endif %}
 </{{ wrapper }}>

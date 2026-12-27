@@ -34,7 +34,13 @@
           <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {% for result in search.results %}
               {% if result.object_type == 'product' %}
-                {% render 'product-card', product: result %}
+                {% liquid
+                  assign card_loading = 'lazy'
+                  if forloop.index <= 4
+                    assign card_loading = 'eager'
+                  endif
+                %}
+                {% render 'product-card', product: result, loading: card_loading %}
               {% else %}
                 <article class="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border p-4 text-sm">
                   <a href="{{ result.url }}" class="font-medium text-ink no-underline hover:underline">
