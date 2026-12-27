@@ -36,3 +36,17 @@ test('a store with 60 collections pages through them', async () => {
   assert.equal(await page.getByRole('link', { name: /^Collection/ }).count(), 24);
   assert.ok(await page.getByRole('link', { name: 'Next' }).isVisible());
 });
+
+test('the collection description shows under the title, with its formatting', async () => {
+  const page = await open(collectionPage({ description: '<p>Made from <a href="/linen">linen</a>.</p>' }));
+  assert.ok(await page.getByRole('link', { name: 'linen', exact: true }).isVisible());
+});
+
+test('changing the sort order goes back to page 1 and keeps the filters', async () => {
+  const page = await open(collectionPage(), { path: '/collections/shirts?filter.Color=Red&page=3' });
+  await page.getByLabel('Sort by').selectOption('price-ascending');
+  await page.waitForURL(/sort_by=price-ascending/);
+  const params = new URL(page.url()).searchParams;
+  assert.equal(params.get('page'), null);
+  assert.equal(params.get('filter.Color'), 'Red');
+});

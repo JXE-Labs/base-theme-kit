@@ -98,6 +98,7 @@ document.addEventListener('change', (event) => {
   if (!event.target.matches('[data-collection-sort]')) return;
   const url = new URL(window.location.href);
   url.searchParams.set('sort_by', event.target.value);
+  url.searchParams.delete('page');
   window.location.href = url.toString();
 });
 

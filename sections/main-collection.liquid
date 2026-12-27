@@ -10,6 +10,9 @@
             {{ 'collection.product_count_other' | t: count: collection.products_count }}
           {% endif %}
         </p>
+        {% if collection.description != blank %}
+          <div class="jxe-rte max-w-[65ch] pt-2 text-sm leading-relaxed text-muted">{{ collection.description }}</div>
+        {% endif %}
       </div>
 
       {% if collection.sort_options.size > 0 %}
