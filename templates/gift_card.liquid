@@ -43,6 +43,7 @@
         <h2>{{ shop.name }}</h2>
         <p>{{ 'gift_card.use_at_checkout' | t }}</p>
         <p>{{ gift_card.code | format_code }}</p>
+        <div id="jxe-gift-card-qr" role="img" aria-label="{{ 'gift_card.qr_code' | t }}"></div>
 
         {% if gift_card.pass_url %}
           <a href="{{ gift_card.pass_url }}">
@@ -56,5 +57,17 @@
         {% endif %}
       </div>
     </main>
+
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        if (!window.QRCode) return;
+        new QRCode(document.getElementById('jxe-gift-card-qr'), {
+          text: {{ gift_card.qr_identifier | json }},
+          width: 160,
+          height: 160,
+        });
+      });
+    </script>
   </body>
 </html>

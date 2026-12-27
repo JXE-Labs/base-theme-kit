@@ -627,4 +627,11 @@
   .template-gift-card main img {
     display: unset;
   }
+
+  /* White edge keeps the code scannable on dark color schemes */
+  #jxe-gift-card-qr {
+    display: inline-block;
+    padding: 1rem;
+    background-color: #fff;
+  }
 }
