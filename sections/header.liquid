@@ -18,11 +18,12 @@
 
       <h2 class="min-w-0 text-base font-semibold tracking-tight">
         <a class="block text-inherit no-underline" href="{{ routes.root_url }}">
-          {% if section.settings.logo %}
-            {% assign logo_alt = section.settings.logo.alt | default: shop.name | escape %}
+          {% assign logo = section.settings.logo | default: shop.brand.logo %}
+          {% if logo %}
+            {% assign logo_alt = logo.alt | default: shop.name | escape %}
             {% assign logo_width_2x = section.settings.logo_width | times: 2 %}
             <span class="block max-w-full" style="width: {{ section.settings.logo_width }}px;">
-              {{ section.settings.logo | image_url: width: logo_width_2x | image_tag: alt: logo_alt, loading: 'eager', class: 'max-h-12 w-full object-contain object-left' }}
+              {{ logo | image_url: width: logo_width_2x | image_tag: alt: logo_alt, loading: 'eager', class: 'max-h-12 w-full object-contain object-left' }}
             </span>
           {% else %}
             {{ shop.name }}
@@ -134,7 +135,7 @@
       "max": 240,
       "step": 10,
       "unit": "px",
-      "default": 120
+      "default": 160
     },
     {
       "type": "link_list",

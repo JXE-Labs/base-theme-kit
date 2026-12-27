@@ -126,14 +126,14 @@ const routes = {
 export const schemaOf = (file) => JSON.parse(read(file).match(/{% schema %}([\s\S]*?){% endschema %}/)?.[1] ?? '{}');
 const defaultsOf = (settings = []) => Object.fromEntries(settings.filter((s) => s.id).map((s) => [s.id, s.default]));
 
-/** Render a theme file. `settings` go on top of the file's own schema defaults; `submitted` is Shopify's `form` object after a submit. */
-export function render(file, { settings, blocks = [], index = 1, ...context } = {}) {
+/** Render a theme file. `settings` go on top of the file's own schema defaults and `theme` on top of the global ones; `submitted` is Shopify's `form` object after a submit. */
+export function render(file, { settings, theme, blocks = [], index = 1, ...context } = {}) {
   const values = { ...defaultsOf(schemaOf(file).settings), ...settings };
   const globals = {
     routes,
     shop: { name: 'Test shop', money_format: '${{amount}}', policies: [], enabled_payment_types: [] },
     cart: { item_count: 0, items: [], total_price: 0 },
-    settings: themeSettings,
+    settings: { ...themeSettings, ...theme },
     localization: { available_countries: [], available_languages: [] },
     section: { id: 'main', index, settings: values, blocks },
     block: { settings: values },

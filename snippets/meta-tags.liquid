@@ -6,8 +6,10 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
-  assign og_image = page_image | default: settings.social_share_image
+  assign og_description = page_description | default: shop.description | default: shop.brand.short_description | default: shop.name
+  assign og_image = page_image | default: settings.social_share_image | default: shop.brand.cover_image
+
+  assign favicon = settings.favicon | default: shop.brand.square_logo
 
   assign tag_list = current_tags | join: ', '
 
@@ -19,6 +21,10 @@
     assign og_url = request.origin
   endif
 -%}
+
+{% if favicon %}
+  <link rel="icon" href="{{ favicon | image_url: width: 32, height: 32 }}">
+{% endif %}
 
 <meta property="og:site_name" content="{{ shop.name }}">
 <meta property="og:url" content="{{ og_url }}">

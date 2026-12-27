@@ -5,14 +5,16 @@
         <a href="{{ routes.root_url }}" class="text-base font-semibold tracking-tight text-ink no-underline">
           {{ shop.name }}
         </a>
-        {% if shop.description != blank %}
-          <p class="text-sm leading-relaxed text-muted">{{ shop.description }}</p>
+        {% assign description = shop.brand.short_description | default: shop.description %}
+        {% if description != blank %}
+          <p class="text-sm leading-relaxed text-muted">{{ description }}</p>
         {% endif %}
         {% assign networks = 'instagram:Instagram,facebook:Facebook,tiktok:TikTok,youtube:YouTube,twitter:X,pinterest:Pinterest,snapchat:Snapchat,tumblr:Tumblr,vimeo:Vimeo' | split: ',' %}
         {% capture social_links %}
           {% for network in networks %}
             {% assign parts = network | split: ':' %}
-            {% assign url = shop.brand.metafields.social_links[parts[0]].value %}
+            {% assign platform = parts[0] %}
+            {% assign url = shop.brand.metafields.social_links[platform].value %}
             {% if url != blank %}
               <li>
                 <a href="{{ url | escape }}" class="inline-flex min-h-10 items-center text-ink/85 no-underline hover:text-ink hover:underline">{{ parts[1] }}</a>

@@ -26,10 +26,6 @@
       {{ settings.type_font_2 | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
     {% endif %}
 
-    {% if settings.favicon != blank %}
-      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
-    {% endif %}
-
     {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
 
     {% render 'meta-tags' %}
