@@ -42,7 +42,8 @@ Managed with `git-cliff` via `.github/workflows/release.yml` (creates/updates Gi
 
 1. Bump `version` in `package.json` and `theme_version` in `config/settings_schema.json`.
 2. Commit as `chore(release): vX.Y.Z`.
-3. Tag and push: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin jxe-base --follow-tags`.
+3. Push `jxe-base` and wait for CI to pass.
+4. Tag: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`.
 
 ## License
 
