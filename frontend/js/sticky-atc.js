@@ -44,8 +44,9 @@ export function initStickyAtc(scope = document) {
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        bar.hidden = entry.isIntersecting;
+      // A busy page can deliver several entries at once, oldest first
+      (entries) => {
+        bar.hidden = entries.at(-1).isIntersecting;
       },
       { threshold: 0 },
     );

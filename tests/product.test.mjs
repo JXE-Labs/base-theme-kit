@@ -75,3 +75,16 @@ test('the sticky add-to-cart bar never covers the end of the footer', async () =
   const last = await page.getByText('Powered by Shopify').boundingBox();
   assert.ok(last.y + last.height <= bar.y, `footer ends at ${last.y + last.height}, bar starts at ${bar.y}`);
 });
+
+test('the sticky bar follows the latest scroll position when the browser reports several at once', async () => {
+  const observer = `<script>window.IntersectionObserver = class {
+    constructor(callback) { window.report = (...seen) => callback(seen.map((isIntersecting) => ({ isIntersecting }))); }
+    observe() {}
+  };</script>`;
+  const page = await open(observer + productPage(product()), { device: phone });
+  const bar = page.locator('[data-sticky-atc]');
+  await page.evaluate(() => window.report(true, false));
+  assert.ok(await bar.isVisible(), 'button scrolled away');
+  await page.evaluate(() => window.report(false, true));
+  assert.ok(await bar.isHidden(), 'button back on screen');
+});
