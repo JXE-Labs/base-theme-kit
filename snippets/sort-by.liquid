@@ -1,0 +1,27 @@
+{% doc %}
+  Sort dropdown; theme.js reloads the page with the chosen order.
+
+  @param {object} results - The collection or search object.
+{% enddoc %}
+
+{% if results.sort_options.size > 0 %}
+  <div class="flex items-center gap-2 text-sm">
+    <label for="sort-by" class="text-muted">{{ 'collection.sort_by' | t }}</label>
+    <select
+      id="sort-by"
+      name="sort_by"
+      data-collection-sort
+      class="rounded border border-border bg-surface px-3 py-2 text-sm"
+    >
+      {% assign current_sort = results.sort_by | default: results.default_sort_by %}
+      {% for option in results.sort_options %}
+        <option
+          value="{{ option.value | escape }}"
+          {% if option.value == current_sort %}selected{% endif %}
+        >
+          {{ option.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+{% endif %}

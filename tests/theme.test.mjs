@@ -33,7 +33,7 @@ test('every rich text output sits in a .jxe-rte element', () => {
 });
 
 test('loops over lists that Shopify caps at 50 are paginated or limited', () => {
-  const capped = /{%-? for \w+ in ([\w.]*\b(?:collections|products|articles|comments|results|pages))\b([^%]*)%}/g;
+  const capped = /{%-? for \w+ in ([\w.]*\b(?:collections|products|articles|comments|results|pages))(\s[^%]*)%}/g;
   const unbounded = source.flatMap(({ file, text }) =>
     [...text.matchAll(capped)]
       // recommendations are limited by the request URL

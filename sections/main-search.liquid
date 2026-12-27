@@ -20,6 +20,9 @@
     </form>
 
     {% if search.performed %}
+      {% render 'sort-by', results: search %}
+      {% render 'facets', results: search, action: routes.search_url, terms: search.terms %}
+
       {% if search.results_count == 0 %}
         <p class="text-sm text-muted">{{ 'search.no_results' | t: terms: search.terms }}</p>
       {% else %}
