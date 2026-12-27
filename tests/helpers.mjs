@@ -48,8 +48,8 @@ const filters = {
   asset_url: (file) => `/assets/${file}`,
   shopify_asset_url: (file) => `/shopify/${file}`,
   stylesheet_tag: (url) => `<link rel="stylesheet" href="${url}">`,
-  font_modify: (font) => font,
-  font_face: () => '',
+  font_modify: (font, name, value) => ({ ...font, [name]: value }),
+  font_face: (font) => `/* face: ${font.family} ${font.weight} ${font.style ?? 'normal'} */`,
   external_video_tag: () => '<iframe></iframe>',
   video_tag: () => '<video controls></video>',
   model_viewer_tag: () => '<div></div>',
@@ -133,7 +133,7 @@ export function render(file, { settings, blocks = [], index = 1, ...context } = 
     routes,
     shop: { name: 'Test shop', money_format: '${{amount}}', policies: [], enabled_payment_types: [] },
     cart: { item_count: 0, items: [], total_price: 0 },
-    settings: {},
+    settings: themeSettings,
     localization: { available_countries: [], available_languages: [] },
     section: { id: 'main', index, settings: values, blocks },
     block: { settings: values },
@@ -144,15 +144,15 @@ export function render(file, { settings, blocks = [], index = 1, ...context } = 
 
 const font = { family: 'Arial', fallback_families: 'sans-serif', weight: 400 };
 const { color_schemes: schemes } = JSON.parse(read('config/settings_data.json')).current;
-const themeStyle = engine.parseAndRenderSync(read('snippets/css-variables.liquid'), {
-  settings: {
-    ...defaultsOf(JSON.parse(read('config/settings_schema.json')).flatMap((group) => group.settings ?? [])),
-    type_font_1: font,
-    type_font_2: font,
-    color_schemes: Object.entries(schemes).map(([id, scheme]) => ({ id, ...scheme })),
-    default_color_scheme: { id: 'scheme-1', ...schemes['scheme-1'] },
-  },
-});
+const themeSettings = {
+  ...defaultsOf(JSON.parse(read('config/settings_schema.json')).flatMap((group) => group.settings ?? [])),
+  type_font_1: font,
+  type_font_2: font,
+  type_font_mono: { family: 'Test Mono', fallback_families: 'monospace', weight: 400 },
+  color_schemes: Object.entries(schemes).map(([id, scheme]) => ({ id, ...scheme })),
+  default_color_scheme: { id: 'scheme-1', ...schemes['scheme-1'] },
+};
+export const themeStyle = engine.parseAndRenderSync(read('snippets/css-variables.liquid'), { settings: themeSettings });
 
 let browser;
 after(() => browser?.close());

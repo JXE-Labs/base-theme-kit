@@ -12,6 +12,7 @@
   --font-sans: var(--font-body);
   --font-1: var(--font-1--family);
   --font-2: var(--font-2--family);
+  --font-mono: var(--font-mono);
   --color-surface: var(--color-background);
   --color-surface-subtle: var(--color-surface-subtle);
   --color-surface-hover: var(--color-surface-hover);
@@ -227,7 +228,7 @@
   /* Merchant-written HTML: gives back what the Tailwind reset removes. Shopify renders .rte on policy pages. */
   .jxe-rte,
   .shopify-policy__body .rte {
-    * + :is(p, ul, ol, blockquote, table, figure, img, iframe) {
+    * + :is(p, ul, ol, pre, blockquote, table, figure, img, iframe) {
       margin-top: 1em;
     }
 
@@ -280,6 +281,19 @@
 
     iframe {
       max-width: 100%;
+    }
+
+    :is(code, pre) {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+
+    pre code {
+      font-size: inherit;
     }
   }
 

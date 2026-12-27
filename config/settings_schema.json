@@ -27,6 +27,12 @@
         "label": "t:labels.font_2"
       },
       {
+        "type": "font_picker",
+        "id": "type_font_mono",
+        "default": "geist_mono_n4",
+        "label": "t:labels.font_mono"
+      },
+      {
         "type": "header",
         "content": "t:general.font_assignments"
       },

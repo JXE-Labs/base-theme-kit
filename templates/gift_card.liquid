@@ -42,7 +42,7 @@
 
         <h2>{{ shop.name }}</h2>
         <p>{{ 'gift_card.use_at_checkout' | t }}</p>
-        <p>{{ gift_card.code | format_code }}</p>
+        <p class="font-mono">{{ gift_card.code | format_code }}</p>
         <div id="jxe-gift-card-qr" role="img" aria-label="{{ 'gift_card.qr_code' | t }}"></div>
 
         {% if gift_card.pass_url %}

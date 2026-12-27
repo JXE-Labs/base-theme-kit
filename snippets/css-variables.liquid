@@ -22,9 +22,12 @@
     {{ font_2 | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
   {% endif %}
 
+  {{ settings.type_font_mono | font_face: font_display: 'swap' }}
+
   :root {
     --font-1--family: {{ font_1.family }}, {{ font_1.fallback_families }};
     --font-2--family: {% if has_second_font %}{{ font_2.family }}, {{ font_2.fallback_families }}{% else %}var(--font-1--family){% endif %};
+    --font-mono: {{ settings.type_font_mono.family }}, {{ settings.type_font_mono.fallback_families }};
     --font-body: {% if settings.font_body == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
     --font-h1: {% if settings.font_h1 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};
     --font-h2: {% if settings.font_h2 == 'font_2' %}var(--font-2--family){% else %}var(--font-1--family){% endif %};

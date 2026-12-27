@@ -7,7 +7,7 @@ const picture = { src: '/img/hero.jpg', width: 2000, height: 1500 };
 const long = 'Unbleached heavyweight organic linen overshirt, Donaudampfschifffahrtsgesellschaft edition';
 const item = product([variant(1, [long, 'S']), variant(2, ['Blue', 'M'])], { title: long });
 const country = (iso_code) => ({ iso_code, name: 'South Georgia & South Sandwich Islands', currency: { iso_code: 'GBP', symbol: '£' } });
-const content = `<h2>${long}</h2><table><tr>${`<td>${long}</td>`.repeat(4)}</tr></table><img src="/img/a.jpg" width="1600" height="900"><iframe width="800"></iframe>`;
+const content = `<h2>${long}</h2><table><tr>${`<td>${long}</td>`.repeat(4)}</tr></table><img src="/img/a.jpg" width="1600" height="900"><iframe width="800"></iframe><pre><code>${long} ${long}</code></pre>`;
 
 const pages = {
   header: render('sections/header.liquid', { settings: { menu: links('Shop'), logo: picture, logo_width: 240 }, cart: { item_count: 120 } }),
