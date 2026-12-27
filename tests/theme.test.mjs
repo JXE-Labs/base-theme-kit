@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { globSync } from 'node:fs';
 import { test } from 'node:test';
-import { read } from './helpers.mjs';
+import { read, schemaOf } from './helpers.mjs';
 
 const files = globSync('{layout,sections,blocks,snippets,templates}/*.liquid', { cwd: new URL('../', import.meta.url).pathname });
 const source = files.map((file) => ({ file, text: read(file) }));
@@ -18,4 +18,16 @@ test('storefront text and locale keys match in both directions', () => {
 test('package.json and the theme settings carry the same version', () => {
   const [info] = JSON.parse(read('config/settings_schema.json'));
   assert.equal(info.theme_version, JSON.parse(read('package.json')).version);
+});
+
+test('every rich text output sits in a .jxe-rte element', () => {
+  const missing = source.flatMap(({ file, text }) => {
+    const richtext = (schemaOf(file).settings ?? []).filter((s) => s.type === 'richtext').map((s) => `settings.${s.id}`);
+    const outputs = ['page.content', 'article.content', 'product.description', 'collection.description', ...richtext];
+    return outputs
+      .flatMap((output) => [...text.matchAll(new RegExp(`{{-? *[\\w.]*\\b${output.replace('.', '\\.')} *-?}}`, 'g'))])
+      .filter((match) => !text.slice(0, match.index).match(/<\w+[^<]*$/)?.[0].includes('jxe-rte'))
+      .map((match) => `${file}: ${match[0]}`);
+  });
+  assert.deepEqual(missing, []);
 });
