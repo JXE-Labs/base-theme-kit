@@ -68,6 +68,9 @@
     "collections": "Collections",
     "search": "Search"
   },
+  "marquee": {
+    "pause": "Pause scrolling text"
+  },
   "header": {
     "skip_to_content": "Skip to content",
     "menu": "Menu",

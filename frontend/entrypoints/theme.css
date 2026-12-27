@@ -507,8 +507,15 @@
   }
 
   .jxe-marquee {
-    overflow: hidden;
+    display: flex;
+    align-items: center;
     width: 100%;
+  }
+
+  .jxe-marquee__viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
     mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
   }
@@ -519,25 +526,73 @@
     animation: jxe-marquee-scroll var(--jxe-marquee-speed, 28s) linear infinite;
   }
 
-  .jxe-marquee:hover .jxe-marquee__track {
+  /* Each half fills the screen, so the loop has no gap however few items there are */
+  .jxe-marquee__half {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2.5rem;
+    min-width: 100vw;
+    padding-inline-end: 2.5rem;
+  }
+
+  .jxe-marquee__pause {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-block: -0.875rem;
+  }
+
+  .jxe-marquee__pause input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .jxe-marquee__pause:has(:focus-visible) {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: -2px;
+  }
+
+  .jxe-marquee__pause:has(:checked) .jxe-marquee__pause-icon,
+  .jxe-marquee__pause:not(:has(:checked)) .jxe-marquee__play-icon {
+    display: none;
+  }
+
+  .jxe-marquee__viewport:hover .jxe-marquee__track,
+  .jxe-marquee:has(:checked) .jxe-marquee__track {
     animation-play-state: paused;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .jxe-marquee {
-      overflow: visible;
+    .jxe-marquee__viewport {
       mask-image: none;
       -webkit-mask-image: none;
     }
 
     .jxe-marquee__track {
       animation: none;
-      flex-wrap: wrap;
-      justify-content: center;
       width: 100%;
     }
 
-    .jxe-marquee__dup {
+    .jxe-marquee__half {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+      row-gap: 0.5rem;
+      width: 100%;
+      min-width: 0;
+      padding-inline: 1rem;
+    }
+
+    .jxe-marquee__half[aria-hidden],
+    .jxe-marquee__pause {
       display: none;
     }
   }

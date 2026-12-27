@@ -3,18 +3,27 @@
     class="jxe-marquee {% if section.settings.override_color_scheme %}color-{{ section.settings.color_scheme }} {% endif %}border-y border-border py-3.5 text-xs font-medium uppercase tracking-widest"
     style="--jxe-marquee-speed: {{ section.settings.speed }}s;"
   >
-    <div class="jxe-marquee__track">
-      <div class="flex shrink-0 items-center gap-10 pr-10">
-        {% for block in section.blocks %}
-          <span class="whitespace-nowrap" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
-        {% endfor %}
-      </div>
-      <div class="jxe-marquee__dup flex shrink-0 items-center gap-10 pr-10" aria-hidden="true">
-        {% for block in section.blocks %}
-          <span class="whitespace-nowrap">{{ block.settings.text }}</span>
-        {% endfor %}
+    <div class="jxe-marquee__viewport">
+      <div class="jxe-marquee__track">
+        <div class="jxe-marquee__half">
+          {% for block in section.blocks %}
+            <span class="whitespace-nowrap" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>
+          {% endfor %}
+        </div>
+        <div class="jxe-marquee__half" aria-hidden="true">
+          {% for block in section.blocks %}
+            <span class="whitespace-nowrap">{{ block.settings.text }}</span>
+          {% endfor %}
+        </div>
       </div>
     </div>
+    <label class="jxe-marquee__pause">
+      <input type="checkbox" aria-label="{{ 'marquee.pause' | t }}">
+      <svg class="h-4 w-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="jxe-marquee__pause-icon" d="M4 3h3v10H4zM9 3h3v10H9z" />
+        <path class="jxe-marquee__play-icon" d="M4 2.5v11l9-5.5z" />
+      </svg>
+    </label>
   </section>
 {% endif %}
 
