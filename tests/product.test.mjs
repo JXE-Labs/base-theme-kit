@@ -70,6 +70,7 @@ test('the sticky add-to-cart bar never covers the end of the footer', async () =
   const footer = render('sections/footer.liquid', { powered_by_link: 'Powered by Shopify' });
   const page = await open(`${productPage(product())}<div style="height:1000px"></div>${footer}`, { device: phone });
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.locator('[data-sticky-atc]').waitFor();
   const bar = await page.locator('[data-sticky-atc]').boundingBox();
   const last = await page.getByText('Powered by Shopify').boundingBox();
   assert.ok(last.y + last.height <= bar.y, `footer ends at ${last.y + last.height}, bar starts at ${bar.y}`);

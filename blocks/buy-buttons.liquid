@@ -1,69 +1,71 @@
-{% assign current_variant = product.selected_or_first_available_variant %}
+{% if product %}
+  {% assign current_variant = product.selected_or_first_available_variant %}
 
-<div class="space-y-4" {{ block.shopify_attributes }}>
-  {% form 'product', product, data-product-form: '', class: 'space-y-4' %}
-    <input
-      type="hidden"
-      name="id"
-      value="{{ current_variant.id }}"
-      data-variant-id-input
-    >
-
-    <div class="space-y-1.5">
-      <label for="quantity-{{ section.id }}" class="block text-sm font-medium">{{ 'product.quantity' | t }}</label>
-      <div data-qty-stepper class="inline-flex items-center rounded-[var(--radius-input)] border border-border">
-        <button
-          type="button"
-          data-qty-step="-1"
-          aria-label="{{ 'product.decrease_quantity' | t }}"
-          class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-surface-hover"
-        >
-          &minus;
-        </button>
-        <input
-          id="quantity-{{ section.id }}"
-          type="number"
-          name="quantity"
-          min="1"
-          value="1"
-          class="h-11 w-12 border-0 bg-transparent text-center text-sm"
-        >
-        <button
-          type="button"
-          data-qty-step="1"
-          aria-label="{{ 'product.increase_quantity' | t }}"
-          class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-surface-hover"
-        >
-          +
-        </button>
-      </div>
-    </div>
-
-    <p data-product-form-error role="alert" hidden class="rounded border border-error/25 bg-error-bg px-3 py-2 text-xs text-error"></p>
-
-    <div class="space-y-2.5 pt-1">
-      <button
-        type="submit"
-        data-product-submit
-        data-label-add="{{ 'product.add_to_cart' | t | escape }}"
-        data-label-sold-out="{{ 'product.sold_out' | t | escape }}"
-        data-label-unavailable="{{ 'product.unavailable' | t | escape }}"
-        class="min-h-11 w-full cursor-pointer rounded-[var(--radius-button)] bg-primary px-5 py-3 text-sm font-medium text-on-primary hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-        {% unless current_variant.available %}disabled{% endunless %}
+  <div class="space-y-4" {{ block.shopify_attributes }}>
+    {% form 'product', product, data-product-form: '', class: 'space-y-4' %}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ current_variant.id }}"
+        data-variant-id-input
       >
-        {% if current_variant.available %}
-          {{ 'product.add_to_cart' | t }}
-        {% else %}
-          {{ 'product.sold_out' | t }}
-        {% endif %}
-      </button>
 
-      <div data-payment-button-wrap {% unless current_variant.available %}hidden{% endunless %}>
-        {{ form | payment_button }}
+      <div class="space-y-1.5">
+        <label for="quantity-{{ section.id }}" class="block text-sm font-medium">{{ 'product.quantity' | t }}</label>
+        <div data-qty-stepper class="inline-flex items-center rounded-[var(--radius-input)] border border-border">
+          <button
+            type="button"
+            data-qty-step="-1"
+            aria-label="{{ 'product.decrease_quantity' | t }}"
+            class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-surface-hover"
+          >
+            &minus;
+          </button>
+          <input
+            id="quantity-{{ section.id }}"
+            type="number"
+            name="quantity"
+            min="1"
+            value="1"
+            class="h-11 w-12 border-0 bg-transparent text-center text-sm"
+          >
+          <button
+            type="button"
+            data-qty-step="1"
+            aria-label="{{ 'product.increase_quantity' | t }}"
+            class="h-11 w-11 cursor-pointer text-base leading-none hover:bg-surface-hover"
+          >
+            +
+          </button>
+        </div>
       </div>
-    </div>
-  {% endform %}
-</div>
+
+      <p data-product-form-error role="alert" hidden class="rounded border border-error/25 bg-error-bg px-3 py-2 text-xs text-error"></p>
+
+      <div class="space-y-2.5 pt-1">
+        <button
+          type="submit"
+          data-product-submit
+          data-label-add="{{ 'product.add_to_cart' | t | escape }}"
+          data-label-sold-out="{{ 'product.sold_out' | t | escape }}"
+          data-label-unavailable="{{ 'product.unavailable' | t | escape }}"
+          class="min-h-11 w-full cursor-pointer rounded-[var(--radius-button)] bg-primary px-5 py-3 text-sm font-medium text-on-primary hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          {% if current_variant.available %}
+            {{ 'product.add_to_cart' | t }}
+          {% else %}
+            {{ 'product.sold_out' | t }}
+          {% endif %}
+        </button>
+
+        <div data-payment-button-wrap {% unless current_variant.available %}hidden{% endunless %}>
+          {{ form | payment_button }}
+        </div>
+      </div>
+    {% endform %}
+  </div>
+{% endif %}
 
 {% schema %}
 {
